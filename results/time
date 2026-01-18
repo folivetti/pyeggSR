@@ -1,0 +1,240 @@
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.67, Peak Memory: 198672 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.63, Peak Memory: 197956 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.64, Peak Memory: 197688 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.65, Peak Memory: 197796 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.62, Peak Memory: 197948 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.85, Peak Memory: 197196 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.85, Peak Memory: 197260 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.85, Peak Memory: 197528 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.87, Peak Memory: 197312 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.83, Peak Memory: 198472 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.86, Peak Memory: 198012 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:01.02, Peak Memory: 197112 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:01.05, Peak Memory: 197636 KB
+Command exited with non-zero status 1
+Time: 0:01.02, Peak Memory: 197356 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:01.01, Peak Memory: 197228 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.92, Peak Memory: 197376 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:01.01, Peak Memory: 196792 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.81, Peak Memory: 197672 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.90, Peak Memory: 196568 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.91, Peak Memory: 198040 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.93, Peak Memory: 196620 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.90, Peak Memory: 198136 KB
+Command exited with non-zero status 1
+Time: 0:00.77, Peak Memory: 197552 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.82, Peak Memory: 197076 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.85, Peak Memory: 197324 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.84, Peak Memory: 197632 KB
+Command exited with non-zero status 1
+Time: 0:00.74, Peak Memory: 197732 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.63, Peak Memory: 197924 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.63, Peak Memory: 198036 KB
+Traceback (most recent call last):
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 370, in <module>
+    test_evo(100, 0.3, 0.6, 5000, 40000) # all
+  File "/home/olivetti/projects/pyeggSR/ceggp.py", line 315, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(sys.argv[1])
+IndexError: list index out of range
+Command exited with non-zero status 1
+Time: 0:00.63, Peak Memory: 197592 KB

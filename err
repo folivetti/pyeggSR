@@ -1,0 +1,723 @@
+[I 2026-01-16 17:19:44,434] A new study created in memory with name: no-name-a4ff02a0-49f9-479f-9d77-c8cf220ac65a
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 17:26:42,099] Trial 0 finished with value: 0.15793257202961558 and parameters: {'p_node': np.float64(0.8), 'p_edge': np.float64(0.1), 'n_nodes': 50}. Best is trial 0 with value: 0.15793257202961558.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 17:29:42,777] Trial 1 finished with value: 0.12017550840387818 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.1), 'n_nodes': 30}. Best is trial 0 with value: 0.15793257202961558.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 17:33:07,679] Trial 2 finished with value: 0.13919341048335254 and parameters: {'p_node': np.float64(0.2), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 0 with value: 0.15793257202961558.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 17:39:22,139] Trial 3 finished with value: 0.10821416909293814 and parameters: {'p_node': np.float64(0.1), 'p_edge': np.float64(0.1), 'n_nodes': 30}. Best is trial 0 with value: 0.15793257202961558.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-16 17:52:57,940] Trial 4 finished with value: 0.1172326071481419 and parameters: {'p_node': np.float64(0.2), 'p_edge': np.float64(0.2), 'n_nodes': 50}. Best is trial 0 with value: 0.15793257202961558.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 17:56:10,739] Trial 5 finished with value: 0.10660044975374199 and parameters: {'p_node': np.float64(0.1), 'p_edge': np.float64(0.1), 'n_nodes': 20}. Best is trial 0 with value: 0.15793257202961558.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-16 18:05:22,246] Trial 6 finished with value: 0.1568996942052632 and parameters: {'p_node': np.float64(0.4), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 0 with value: 0.15793257202961558.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 18:25:54,322] Trial 7 finished with value: 0.11444390198701866 and parameters: {'p_node': np.float64(0.4), 'p_edge': np.float64(0.1), 'n_nodes': 20}. Best is trial 0 with value: 0.15793257202961558.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-16 18:29:32,417] Trial 8 finished with value: 0.11665795129892181 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 50}. Best is trial 0 with value: 0.15793257202961558.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-16 18:56:13,046] Trial 9 finished with value: 0.1336030756012726 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.1), 'n_nodes': 20}. Best is trial 0 with value: 0.15793257202961558.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-16 19:02:17,814] Trial 10 finished with value: 0.1173098203189467 and parameters: {'p_node': np.float64(0.8), 'p_edge': np.float64(0.1), 'n_nodes': 50}. Best is trial 0 with value: 0.15793257202961558.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 19:27:47,564] Trial 11 finished with value: 0.16240182850382015 and parameters: {'p_node': np.float64(0.30000000000000004), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 11 with value: 0.16240182850382015.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-16 19:55:50,029] Trial 12 finished with value: 0.1167433482951177 and parameters: {'p_node': np.float64(0.30000000000000004), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 11 with value: 0.16240182850382015.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 20:24:27,383] Trial 13 finished with value: 0.12572018335097082 and parameters: {'p_node': np.float64(0.8), 'p_edge': np.float64(0.2), 'n_nodes': 50}. Best is trial 11 with value: 0.16240182850382015.
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 20:57:13,536] Trial 14 finished with value: 0.10521777782680687 and parameters: {'p_node': np.float64(0.30000000000000004), 'p_edge': np.float64(0.1), 'n_nodes': 100}. Best is trial 11 with value: 0.16240182850382015.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-16 21:02:58,056] Trial 15 finished with value: 0.12435590343230865 and parameters: {'p_node': np.float64(0.8), 'p_edge': np.float64(0.2), 'n_nodes': 50}. Best is trial 11 with value: 0.16240182850382015.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 21:07:12,546] Trial 16 finished with value: 0.12230561620882811 and parameters: {'p_node': np.float64(0.30000000000000004), 'p_edge': np.float64(0.1), 'n_nodes': 100}. Best is trial 11 with value: 0.16240182850382015.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 21:16:40,884] Trial 17 finished with value: 0.13553577082602744 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 30}. Best is trial 11 with value: 0.16240182850382015.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 21:21:58,225] Trial 18 finished with value: 0.14787285770910874 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.1), 'n_nodes': 50}. Best is trial 11 with value: 0.16240182850382015.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 21:36:55,198] Trial 19 finished with value: 0.16348909410946044 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 19 with value: 0.16348909410946044.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 21:41:18,024] Trial 20 finished with value: 0.10735283991313017 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 19 with value: 0.16348909410946044.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 21:47:18,467] Trial 21 finished with value: 0.1602666155906694 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 19 with value: 0.16348909410946044.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-16 22:05:55,643] Trial 22 finished with value: 0.15937680248432914 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 19 with value: 0.16348909410946044.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 22:19:18,353] Trial 23 finished with value: 0.1327017032285441 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 19 with value: 0.16348909410946044.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 22:22:44,802] Trial 24 finished with value: 0.15496488215460216 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 19 with value: 0.16348909410946044.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 22:28:01,243] Trial 25 finished with value: 0.13134042391555703 and parameters: {'p_node': np.float64(0.30000000000000004), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 19 with value: 0.16348909410946044.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-16 22:44:11,699] Trial 26 finished with value: 0.13678772528346403 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 19 with value: 0.16348909410946044.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-16 23:12:38,764] Trial 27 finished with value: 0.13361222797917174 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 19 with value: 0.16348909410946044.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 00:20:40,259] Trial 28 finished with value: 0.1352417355725448 and parameters: {'p_node': np.float64(0.30000000000000004), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 19 with value: 0.16348909410946044.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 00:26:25,643] Trial 29 finished with value: 0.10682891889024773 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 19 with value: 0.16348909410946044.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 00:31:30,168] Trial 30 finished with value: 0.10956830917346784 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 30}. Best is trial 19 with value: 0.16348909410946044.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 00:40:28,242] Trial 31 finished with value: 0.19067819446180892 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 00:45:14,830] Trial 32 finished with value: 0.14844344561586117 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 00:53:52,897] Trial 33 finished with value: 0.1273877310407934 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 01:14:58,992] Trial 34 finished with value: 0.11014270814199938 and parameters: {'p_node': np.float64(0.2), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 01:20:04,649] Trial 35 finished with value: 0.12526771357737804 and parameters: {'p_node': np.float64(0.1), 'p_edge': np.float64(0.2), 'n_nodes': 30}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 01:23:24,621] Trial 36 finished with value: 0.1463397639765581 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 20}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 01:30:11,411] Trial 37 finished with value: 0.12362364511023011 and parameters: {'p_node': np.float64(0.2), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 01:39:58,889] Trial 38 finished with value: 0.13950494024318577 and parameters: {'p_node': np.float64(0.4), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 01:42:53,998] Trial 39 finished with value: 0.13736130066170163 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 20}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 01:51:30,271] Trial 40 finished with value: 0.1400949804881308 and parameters: {'p_node': np.float64(0.1), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 01:54:53,980] Trial 41 finished with value: 0.1447036377441484 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 01:59:18,271] Trial 42 finished with value: 0.11797251901674194 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 02:11:22,888] Trial 43 finished with value: 0.14150624586391697 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 02:38:07,769] Trial 44 finished with value: 0.11778890289296134 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 02:55:12,873] Trial 45 finished with value: 0.1569435543706362 and parameters: {'p_node': np.float64(0.4), 'p_edge': np.float64(0.2), 'n_nodes': 30}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 03:00:47,388] Trial 46 finished with value: 0.14267183500275668 and parameters: {'p_node': np.float64(0.30000000000000004), 'p_edge': np.float64(0.1), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 03:02:30,433] Trial 47 finished with value: 0.11199686474494933 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 20}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 03:08:32,583] Trial 48 finished with value: 0.129198029015087 and parameters: {'p_node': np.float64(0.8), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 03:13:08,867] Trial 49 finished with value: 0.14164071084099983 and parameters: {'p_node': np.float64(0.30000000000000004), 'p_edge': np.float64(0.1), 'n_nodes': 50}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 03:17:07,170] Trial 50 finished with value: 0.17635401028321793 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 03:20:06,684] Trial 51 finished with value: 0.1445525831694237 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 03:22:44,380] Trial 52 finished with value: 0.14268681954112242 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 03:38:37,822] Trial 53 finished with value: 0.12862022054033123 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 03:49:25,112] Trial 54 finished with value: 0.16839685235028484 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 03:54:52,464] Trial 55 finished with value: 0.17360431056933817 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 04:04:34,658] Trial 56 finished with value: 0.13187008550367277 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 04:12:33,777] Trial 57 finished with value: 0.15626580163244577 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.1), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 04:17:47,405] Trial 58 finished with value: 0.12885083546633377 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 50}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 04:47:51,506] Trial 59 finished with value: 0.13529025248265555 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 30}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 05:02:13,554] Trial 60 finished with value: 0.13252618396189766 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 20}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 05:12:10,828] Trial 61 finished with value: 0.16048231865371204 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 05:19:07,012] Trial 62 finished with value: 0.14926771071268582 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 05:23:21,287] Trial 63 finished with value: 0.13643183473614312 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 05:27:06,629] Trial 64 finished with value: 0.1495170380579408 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 05:31:40,001] Trial 65 finished with value: 0.15467692302353703 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 05:36:03,767] Trial 66 finished with value: 0.11403668257720677 and parameters: {'p_node': np.float64(0.30000000000000004), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 05:53:48,772] Trial 67 finished with value: 0.13718954596860222 and parameters: {'p_node': np.float64(0.8), 'p_edge': np.float64(0.1), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 05:56:59,472] Trial 68 finished with value: 0.16063142383635265 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 06:01:39,481] Trial 69 finished with value: 0.10683991380789905 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 50}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 06:07:26,218] Trial 70 finished with value: 0.13013240509062143 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 06:14:08,530] Trial 71 finished with value: 0.14364240955180632 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 06:26:27,388] Trial 72 finished with value: 0.12855516153613672 and parameters: {'p_node': np.float64(0.2), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 06:36:10,265] Trial 73 finished with value: 0.11012140710772106 and parameters: {'p_node': np.float64(0.1), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 06:54:39,836] Trial 74 finished with value: 0.12819864271595732 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 07:17:38,691] Trial 75 finished with value: 0.1594499743086314 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 07:56:50,372] Trial 76 finished with value: 0.14213267478468355 and parameters: {'p_node': np.float64(0.4), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 08:03:43,807] Trial 77 finished with value: 0.12443779409112833 and parameters: {'p_node': np.float64(0.30000000000000004), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 08:33:39,000] Trial 78 finished with value: 0.11090259603042138 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 30}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 08:39:39,310] Trial 79 finished with value: 0.12668779383212714 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 08:43:08,303] Trial 80 finished with value: 0.11484674496585238 and parameters: {'p_node': np.float64(0.2), 'p_edge': np.float64(0.1), 'n_nodes': 20}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 08:54:56,269] Trial 81 finished with value: 0.1501127677912934 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 09:05:35,066] Trial 82 finished with value: 0.1435362202186949 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 09:15:40,031] Trial 83 finished with value: 0.1841697378043936 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 09:23:37,774] Trial 84 finished with value: 0.15019523098185064 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 10:03:35,139] Trial 85 finished with value: 0.11424703646111303 and parameters: {'p_node': np.float64(0.1), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 11:56:24,438] Trial 86 finished with value: 0.14168187085471426 and parameters: {'p_node': np.float64(0.30000000000000004), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 12:05:54,963] Trial 87 finished with value: 0.15315183510935285 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 12:10:49,260] Trial 88 finished with value: 0.13716912505376952 and parameters: {'p_node': np.float64(0.8), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 12:21:29,683] Trial 89 finished with value: 0.11860234217894218 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 12:57:22,629] Trial 90 finished with value: 0.16372773537203983 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 50}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 13:05:45,566] Trial 91 finished with value: 0.14525612336388286 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 50}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 13:10:01,787] Trial 92 finished with value: 0.14265626914676535 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 100}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 13:16:44,822] Trial 93 finished with value: 0.10822028734679032 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 50}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 13:22:21,163] Trial 94 finished with value: 0.14722924379871233 and parameters: {'p_node': np.float64(0.4), 'p_edge': np.float64(0.2), 'n_nodes': 50}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 13:27:22,726] Trial 95 finished with value: 0.13706649181020095 and parameters: {'p_node': np.float64(0.7000000000000001), 'p_edge': np.float64(0.2), 'n_nodes': 50}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 13:43:00,618] Trial 96 finished with value: 0.14650150170767268 and parameters: {'p_node': np.float64(0.6), 'p_edge': np.float64(0.2), 'n_nodes': 50}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 13:46:02,485] Trial 97 finished with value: 0.141227886634656 and parameters: {'p_node': np.float64(0.5), 'p_edge': np.float64(0.2), 'n_nodes': 30}. Best is trial 31 with value: 0.19067819446180892.
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:596: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  kur = np.mean(kurtosis(img, fisher=True))
+/home/olivetti/projects/pyeggSR/evaluate.py:597: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew1 = np.mean(skew(img))
+[I 2026-01-17 14:23:45,065] Trial 98 finished with value: 0.19280909884059821 and parameters: {'p_node': np.float64(0.30000000000000004), 'p_edge': np.float64(0.1), 'n_nodes': 100}. Best is trial 98 with value: 0.19280909884059821.
+/home/olivetti/projects/pyeggSR/evaluate.py:561: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
+/home/olivetti/projects/pyeggSR/evaluate.py:562: RuntimeWarning: invalid value encountered in cast
+  return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+[I 2026-01-17 14:51:40,514] Trial 99 finished with value: 0.11111653073534393 and parameters: {'p_node': np.float64(0.30000000000000004), 'p_edge': np.float64(0.1), 'n_nodes': 20}. Best is trial 98 with value: 0.19280909884059821.
