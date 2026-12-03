@@ -6,7 +6,7 @@ Equality saturation in Python 3.10+
 #
 # License: MIT
 
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from typing import Any
 
 from expr import *
@@ -65,6 +65,7 @@ class DataBase:
         
         '''
         self.database = {}  # operator -> IntTrie
+        self.egraph = egraph
         for enode, eclass_id in egraph.hashcon.items():
             self.addToDB(enode, eclass_id)
 
@@ -98,6 +99,8 @@ class DataBase:
             for every child.
             '''
             trie.keys |= {ids[0]}
+            if len(ids) == 1:
+                return trie
             next_trie = trie.trie.get(ids[1], None)
             trie.trie[ids[0]] = self.populate(next_trie, ids[1:])
             return trie
@@ -162,6 +165,7 @@ def getBest(costFun, egraph, eclassId):
         c = costFun(node)  # calculates the cost of that node
         new_children = []
         for child in children(node):
+            child = egraph.find(child)
             # for every child of that node
             if child in cd:
                 # retrieve the cost and best sub-tree
@@ -371,20 +375,69 @@ class Atom:
 
 
 def ematch(db, source):
-    '''
-    1. Create a query from the source pattern, returning also the root variable
-    2. Find the possible substitutions for the variables
-    3. For each substitution map, append the map and the root e-class into the matches
-    '''
-    (q, root) = compileToQuery(source)
-    substs = genericJoin(db, q)
+    """Match a pattern directly against canonical e-classes.
+
+    The trie/query implementation remains available for diagnostics, but its
+    joins could bind a nested pattern root to a child e-class. This recursive
+    matcher preserves repeated-variable constraints and exact leaf payloads.
+    """
+    egraph = db.egraph
+
+    def match_class(class_id, pattern, subst):
+        class_id = egraph.find(class_id)
+        if isinstance(pattern, str):
+            var_id = VarId(hashstr(pattern))
+            if var_id in subst:
+                if egraph.find(subst[var_id].cid) != class_id:
+                    return []
+                return [subst]
+            updated = subst.copy()
+            updated[var_id] = ClassId(class_id)
+            return [updated]
+
+        eclass = egraph.map_class.get(class_id)
+        if eclass is None:
+            return []
+        matches = []
+        for enode in eclass.enodes:
+            if type(enode) is not type(pattern):
+                continue
+            states = [subst]
+            valid = True
+            for field in fields(pattern):
+                pattern_value = getattr(pattern, field.name)
+                node_value = getattr(enode, field.name)
+                if field.type is Any:
+                    next_states = []
+                    for state in states:
+                        next_states.extend(
+                            match_class(node_value, pattern_value, state)
+                        )
+                    states = next_states
+                    if not states:
+                        valid = False
+                        break
+                elif pattern_value != node_value:
+                    valid = False
+                    break
+            if valid:
+                matches.extend(states)
+        return matches
+
     matches = []
-    for s in substs:
-        if len(s) > 0:
-            if root in s:
-                matches.append((s, s[root]))
-            else:
-                print("ROOT NOT IN S!")
+    seen = set()
+    for class_id in list(egraph.map_class):
+        root_id = egraph.find(class_id)
+        if root_id != class_id:
+            continue
+        for subst in match_class(root_id, source, {}):
+            key = (
+                root_id,
+                tuple(sorted((var.vid, egraph.find(value.cid)) for var, value in subst.items())),
+            )
+            if key not in seen:
+                seen.add(key)
+                matches.append((subst, ClassId(root_id)))
     return matches
 
 

@@ -1,0 +1,199 @@
+# Role and goal
+
+You are working inside an existing research codebase. Your job is to discover,
+verify, implement, and benchmark REWRITE (EQUIVALENCE) RULES for image-processing
+functions, so that equality saturation can collapse equivalent programs in a
+CGP-based image segmentation system.
+
+Analogy: in algebra, x + x + 0 = x + x = 2x. Here, we want the same for image
+operators, e.g. invert(invert(x)) = x, or erode(erode(x,3),3) = erode(x,5).
+We want small sequences (2 to 4 functions) that are equivalent to other
+sequences of DIFFERENT length (ideally shorter), because those are the
+rules that actually shrink the search space.
+
+# Project context
+
+Image segmentation with Cartesian Genetic Programming (CGP) + equality
+saturation (e-graphs). Equivalent individuals are merged in the e-graph so that
+fitness is evaluated once per equivalence class instead of once per genotype.
+
+Files:
+- run_ceggp.sh : example execution / CLI parameters
+- ceggp.py     : CGP algorithm integrated with equality saturation
+- egraph.py    : main e-graph class
+- db.py        : equality-saturation algorithm; DEFINES THE RULE FORMAT
+- expr.py      : current grammar (available functions/terminals)
+- evaluate.py  : interpreter for the grammar (ground truth for semantics)
+
+Project facts (fill in or discover; ask me if you cannot infer them):
+- Image type: [binary | grayscale uint8 | float | multichannel]
+- Fitness metric: [IoU | Dice | ...]
+- Dataset location: in datasets
+
+# Ground rules
+
+1. The ground truth is evaluate.py, NOT textbook theory. A rule is valid only if
+   it holds in the actual implementation (border mode, dtype, clipping,
+   rounding, kernel shape).
+2. Exact rules first. Approximate rules are separate, off by default.
+3. Do not change the semantics of expr.py / evaluate.py without telling me first.
+4. If something is ambiguous, ask me before assuming. Batch your questions
+   into one message.
+5. Work in stages. At the end of Stage 0, save the summary
+   before moving on in the summary folder. Report briefly after each later stage.
+
+# Stage 0: Understand the code (read-only, no edits)
+
+Produce a short document (docs/rules_stage0.md) answering:
+
+a) Grammar: table of every function in expr.py with name, arity, input/output
+   types, parameter domain (e.g. kernel sizes, thresholds, sigma), and whether
+   parameters are terminals/constants or evolved children.
+b) Semantics: for each function in evaluate.py, the exact library call
+   (OpenCV/skimage/scipy/numpy), border handling, dtype, saturation/clipping,
+   rounding, structuring element shape, and anchor. Flag anything that breaks
+   textbook identities (e.g. uint8 saturating add, rounding in blur,
+   non-flat or even-sized kernels).
+c) Rule format: how db.py represents rules (patterns, pattern variables,
+   constant/parameter wildcards, conditions/guards, one-way vs bidirectional),
+   how matching and application work, and how the e-graph handles
+   constants. Include one existing rule as a worked example.
+d) Format limitations: can rules express (i) parameter arithmetic such as
+   k1+k2-1, (ii) guards such as k1<=k2 or "x is binary", (iii) rules
+   whose RHS is shorter than the LHS? If not, propose the SMALLEST
+   extension and wait for my approval.
+e) Integration: where in ceggp.py the e-graph and rules are used, what the
+   run_ceggp.sh parameters mean, and how fitness caching currently works.
+
+# Stage 1: Empirical discovery of equivalences
+
+Write find_equivalences.py. Use observational equivalence (as in Ruler-style
+rule inference), not just manual guessing:
+
+1. Enumerate bottom-up all programs of size 1 to 4 over the grammar's
+   unary functions (and binary functions where both operands are the same
+   variable, or one operand is a constant image like zeros/ones/x),
+   with parameters drawn from a small grid
+   (e.g. kernel 3,5,7,9; sigma 1,2,3; thresholds 64,128,192; adapt to the grammar).
+   Prune during enumeration: if a new program's signature equals an
+   already-seen smaller program's signature, record it as an equivalence
+   instead of expanding it further.
+2. Signature = hash of the outputs over a diverse test suite ("characteristic vector"):
+   - random noise (several seeds), random binary images, constant images
+     (all 0, all 255), gradients, checkerboards, single-pixel/thin structures,
+     small images (e.g. 7x7, 16x16) to expose border effects, and N real
+     images from the project dataset.
+   Keep binary and grayscale suites separate so you can report validity per domain.
+3. Classify each equivalence group:
+   - EXACT-ALL: identical on every test image
+   - EXACT-BINARY: identical only on binary inputs
+   - EXACT-INTERIOR: identical except within a border band (record the width)
+   - APPROX: max abs diff <= tolerance (record max/mean diff)
+4. Compare programs of different sizes and rank by usefulness:
+   largest size reduction first, then frequency of the LHS pattern in
+   CGP-generated individuals (sample from the real grammar).
+5. Generalize: lift grouped instances into parametric rules
+   (e.g. erode(erode(x,a),b) -> erode(x, a+b-1)), fit the parameter relation
+   from the data, then VALIDATE on parameters OUTSIDE the grid
+   (including even sizes, large sizes, edge cases like k=1).
+   Reject a generalization if any counterexample exists, and keep the counterexample.
+6. Mine the negatives: record near-miss "obvious" rules that FAIL
+   (e.g. median composition, threshold before/after blur, anything that
+   fails because of saturation or rounding) with a counterexample each.
+   These go in the report so no one adds them later.
+7. Output reports/equivalences.md and reports/equivalences.csv with columns:
+   lhs, rhs, class (exact-all / binary / interior / approx), conditions,
+   #tests, max_diff, size_reduction, counterexample (if any).
+
+Make the script deterministic (fixed seeds), cache signatures, and keep runtime
+reasonable (report enumeration counts per size).
+
+# Stage 2: Theoretical candidates (verify, don't trust)
+
+Use these as additional hypotheses and as a sanity check on Stage 1.
+Each one must be confirmed or refuted against evaluate.py:
+- Involution / idempotence: invert∘invert = id; open∘open = open;
+  close∘close = close; max(x,x) = min(x,x) = x; repeated identical threshold.
+- Parameter composition: erode∘erode and dilate∘dilate with square SE
+  (k1+k2-1); Gaussian blur (sigma = sqrt(s1²+s2²)); box blur composition;
+  chained thresholds (t1<t2 -> keep the stricter).
+- Duality: erode(x) = invert(dilate(invert(x))) and the reverse;
+  open = dilate(erode(x)); close = erode(dilate(x)); morphological gradient;
+  top-hat / black-hat.
+- Lattice laws: dilate(max(a,b)) = max(dilate(a),dilate(b));
+  erode(min(a,b)) = min(erode(a),erode(b)); invert swaps max and min
+  (De Morgan); monotone point operations commute with max/min.
+- Binary-operator algebra: commutativity, associativity, idempotence,
+  identities and absorbers (x-x=0, max(x,0)=x for non-negative, absdiff(x,x)=0,
+  and(x,x)=x, or(x,0)=x, ...).
+- Commutations: threshold with invert (with limiter flip), pointwise ops with
+  each other, linear ops with each other.
+- Extensivity/anti-extensivity facts that give absorption rules, e.g.
+  open(erode(x)) = erode(open(x))-type identities, erode(open(x)) = ... ; verify which ones hold.
+
+# Stage 3: Implement rules
+
+- Put the rules in the db.py format, in a separate module (e.g. rules_image.py)
+  organized by category: involution, idempotence, parameter composition,
+  duality, lattice, binary algebra, commutation.
+- Provide: EXACT_RULES (on by default), BINARY_ONLY_RULES (enabled only if
+  the project image type is binary), APPROX_RULES (off by default, enabled by flag).
+- Each rule gets a comment with: justification, validity domain, border and dtype
+  assumptions, and the Stage-1 evidence (test count).
+- Prefer rules that shrink or normalize (canonical forms). For rules that
+  only rearrange (commutativity, associativity), ensure they cannot blow up
+  the e-graph: add iteration/node limits, and report e-graph growth with
+  and without the rearranging rules.
+- Check for rule loops and ping-pong pairs; document how termination is bounded.
+
+# Stage 4: Correctness tests (pytest)
+
+For every rule:
+- Generate random expressions matching the LHS (random subtrees, random valid
+  parameters INCLUDING ones outside the discovery grid), apply the rule,
+  and compare the evaluate.py outputs on diverse images (binary,
+  grayscale, small, real). Respect the rule's declared domain.
+- On failure, print the rule name, the concrete parameters, the image, and the diff.
+- Add a test that runs the whole saturation on random programs and asserts
+  that all members of each e-class evaluate identically.
+
+# Stage 5: Benchmark with vs without rules
+
+Add flags (e.g. --rules {none,exact,exact+approx}) to ceggp.py and
+run_ceggp.sh, or create compare_rules.py, that runs the SAME experiment under
+each mode with identical seeds (at least 10 seeds; configurable).
+
+Measure:
+- Quality: best fitness per generation and final (mean, std, median), with a
+  Wilcoxon signed-rank or Mann-Whitney U test and effect size.
+- Efficiency: real fitness evaluations vs. evaluations avoided via
+  equivalence, wall-clock time, time spent in saturation, e-graph size
+  (e-nodes, e-classes), duplicate/equivalent individual rate per generation.
+- Fairness: report results at equal number of evaluations AND at equal
+  wall-clock time, since saturation has overhead.
+- Rule impact: per-rule hit counts; optional ablation by rule category
+  (leave-one-category-out).
+Outputs: a summary table (CSV + markdown), convergence plots
+(fitness vs generation, vs evaluations, vs time, with confidence bands),
+saved to disk. Also verify that, for exact rules, final fitness is not worse
+for a stated reason, not by chance (check that enabling rules never changes the
+phenotype's output).
+
+# Deliverables
+
+1. find_equivalences.py + reports/equivalences.{md,csv} (including the
+   negative-results section)
+2. rules_image.py (or edits in db.py) with the categorized rules
+3. pytest suite
+4. Benchmark script/flags + results tables and plots
+5. docs/rules_summary.md: what was found, what failed, format limitations,
+   how to enable/disable rules, and suggested next steps
+6. docs/rules_summary.md: what rules were used
+
+# Working style
+
+- Be skeptical: a rule that passes 10 tests but fails on a 7x7 image or an
+  all-255 image is not a rule.
+- Prefer a few verified, high-impact rules over many dubious ones.
+- Keep diffs small and reviewable; do not refactor unrelated code.
+- After Stage 0, wait for my confirmation before continuing.
