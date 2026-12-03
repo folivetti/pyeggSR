@@ -87,7 +87,8 @@ class EGraph:
             self.map_class[eclass_id] = EClass(eclass_id, enode, consts, h+1)
             self.union_find[eclass_id] = eclass_id
             for eclass in children(enode):
-                self.map_class[eclass].parents.append((eclass_id, enode))
+                # repair() and repair_anaylsis() consume (enode, eclass_id).
+                self.map_class[eclass].parents.append((enode, eclass_id))
             self.hashcon[enode] = eclass_id
             self.worklist.append((enode, eclass_id))
             # TODO: makeA node egraph
@@ -107,8 +108,10 @@ class EGraph:
         The union_find will still keep the reference 
         to the sub e-class id so we can reach their info.
         '''
-        if self.find(eclass_id_1) == self.find(eclass_id_2):
-            return self.find(eclass_id_1)
+        eclass_id_1 = self.find(eclass_id_1)
+        eclass_id_2 = self.find(eclass_id_2)
+        if eclass_id_1 == eclass_id_2:
+            return eclass_id_1
         # must put something on worklist. Check paper
         eclass_1 = self.map_class[eclass_id_1]
         eclass_2 = self.map_class[eclass_id_2]
