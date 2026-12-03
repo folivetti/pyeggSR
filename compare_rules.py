@@ -344,8 +344,8 @@ def write_results(out_dir, fixed_records, summary_rows, wall_rows, tests):
             "## Limitations",
             "",
             "- This compares fixed random CGP-grammar candidate batches, not the "
-            "project's mutation/acceptance loop. It is an isolated rewrite/cache "
-            "benchmark because `ceggp.py` currently does not use `db.py` saturation.",
+            "project's mutation/acceptance loop. The live `ceggp.py` path now "
+            "supports saturation; this harness isolates candidate/cache effects.",
             "- `APPROX_RULES` is empty; `exact+approx` therefore currently matches `exact`.",
             "- Dataset and seeds are recorded in the CSV outputs. This run does "
             "not establish that saturation improves segmentation quality.",

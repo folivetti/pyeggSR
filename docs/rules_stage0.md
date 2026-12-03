@@ -2,7 +2,9 @@
 
 Read-only inspection of `expr.py`, `evaluate.py`, `db.py`, `egraph.py`,
 `ceggp.py`, `readimage.py`, `run_ceggp.sh`, dataset manifests, and `test.py`.
-No source or evaluator semantics were changed.
+No source or evaluator semantics were changed during Stage 0. This document's
+sections A–E record the Stage 0 baseline; later integration changes are noted
+at the end.
 
 ## Project facts
 
@@ -271,3 +273,14 @@ the format.
 This was the requested read-only inventory before Stage 1. Later stages are
 tracked in `docs/rules_summary.md`; evaluator and grammar semantics remain
 unchanged.
+
+## Post-Stage-0 integration note
+
+The later implementation adds `EXACT_RULES` saturation at each CGP output
+before fitness evaluation, extracts the lowest-cost representative, and
+caches fitness by canonical expression with one shared sampled parameter
+vector per output/equivalence class. `ceggp.py` now accepts
+`DATASET [optuna] --rules {none,exact,exact+approx} --seed N` plus population
+limits. `run_ceggp.sh START END DATASET [RULES]` defaults to `exact`, passes
+the loop index as the seed, and writes under `results_test/DATASET`; it uses
+GNU `gtime -f` when installed and macOS `/usr/bin/time` otherwise.
