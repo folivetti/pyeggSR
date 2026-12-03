@@ -93,9 +93,12 @@ Use the installed environment containing the evaluator dependencies:
 
 `find_equivalences.py --datasets ...` selects manifests; `--max-size` and
 `--max-candidates-per-size` bound enumeration and are recorded in the report.
+`ceggp.py DATASET --rules exact --seed 1` runs the live CGP search with
+saturation enabled; `--rules none` disables it. The batch runner accepts
+`START END DATASET [RULES]`, for example `bash run_ceggp.sh 1 10 dent exact`.
 `compare_rules.py --modes none exact exact+approx --seeds 10` controls the
-benchmark. Approximate mode currently equals exact mode because
-`APPROX_RULES` is empty.
+separate candidate-batch benchmark. Approximate mode currently equals exact
+mode because `APPROX_RULES` is empty.
 
 ## Benchmark interpretation
 
@@ -120,10 +123,21 @@ rules; at equal wall time it sampled 24.8 candidates/seed and averaged 0.0376
 best IoU (paired Wilcoxon `p=0.015625`, effect `-1`). The cache avoided two
 image-level evaluations in all modes in this run.
 
+The live integration was smoke-tested with
+`ceggp.py dent --rules exact --seed 1 --nodes 5 --evals 6 --max-iter 1`:
+it saturated three distinct roots and completed training/test evaluation.
+That tiny run validates wiring only, not segmentation quality.
+
 This is a fixed random CGP-grammar candidate-batch benchmark, not the
-`ceggp.py` mutation/acceptance loop. `ceggp.py` still does not invoke
-`db.runEqSat`; this benchmark isolates rewrite and caching effects without
-claiming a full evolutionary comparison. It uses a fixed parameter vector per
+`ceggp.py` mutation/acceptance loop. The live `ceggp.py` path now invokes
+`eqSat` per root and caches by canonical expression, reusing one sampled
+parameter vector per output/class because parameters are not AST fields.
+It does not overwrite the CGP genome: saturation builds a root-local
+phenotype view for fitness, while original nodes and edges remain intact for
+mutation. This preserves introns and allows later mutations to reactivate
+material removed from the current phenotype.
+The benchmark isolates rewrite/cache effects without claiming a full
+evolutionary comparison. It uses a fixed parameter vector per
 seed so the external-parameter limitation does not silently turn an
 equivalence-cache hit into a different phenotype.
 

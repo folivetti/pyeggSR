@@ -17,6 +17,7 @@ from egraph import EGraph, expr_to_egraph
 from evaluate import evaluate_egraph
 from expr import *
 from find_equivalences import eval_tree as search_eval_tree
+import ceggp as cegg
 from readimage import _read_inputs
 from rules_image import BINARY_ONLY_RULES, EXACT_RULES
 
@@ -313,3 +314,42 @@ def test_full_saturation_preserves_random_program_outputs():
         case = cases[rng.randrange(len(cases))]
         extracted = eqSat({}, expr, EXACT_RULES, costFun)
         _assert_same("full-saturation", expr, extracted, params, case)
+
+
+def test_ceggp_caches_by_saturated_representative(monkeypatch):
+    """Equivalent CGP roots share one fitness evaluation under exact mode."""
+    monkeypatch.setattr(cegg, "RULE_MODE", "exact")
+    monkeypatch.setattr(cegg, "ACTIVE_RULES", EXACT_RULES)
+    monkeypatch.setattr(cegg, "cache_fitness", [{}])
+    monkeypatch.setattr(cegg, "cache_params", [{}])
+    monkeypatch.setattr(cegg, "cache_equivalent_fitness", [{}])
+    monkeypatch.setattr(cegg, "canonical_expr_cache", {})
+    monkeypatch.setattr(cegg, "compiled_expr_cache", {})
+    monkeypatch.setattr(cegg, "count", 0)
+    monkeypatch.setattr(cegg, "SATURATION_SECONDS", 0.0)
+    monkeypatch.setattr(cegg, "SATURATION_CALLS", 0)
+
+    graph = EGraph()
+    variable = graph.add(Var(0))
+    inner_not = graph.add(BitwiseNot(variable))
+    double_not = graph.add(BitwiseNot(inner_not))
+    genome_nodes_before = set(graph.hashcon)
+    genome_classes_before = {
+        class_id: set(eclass.enodes)
+        for class_id, eclass in graph.map_class.items()
+    }
+    images = [[np.full((7, 7), 255, np.uint8) for _ in range(cegg.DIM)]]
+    masks = [[np.zeros((7, 7), np.uint8)]]
+
+    first = cegg.calc_score(graph, [double_not], images, masks)
+    assert cegg.count == 1
+    second = cegg.calc_score(graph, [variable], images, masks)
+    assert first == second
+    assert cegg.count == 1
+    assert variable in cegg.cache_fitness[0]
+    assert cegg.canonical_expr_cache
+    assert set(graph.hashcon) == genome_nodes_before
+    assert {
+        class_id: set(eclass.enodes)
+        for class_id, eclass in graph.map_class.items()
+    } == genome_classes_before
