@@ -141,6 +141,44 @@ evolutionary comparison. It uses a fixed parameter vector per
 seed so the external-parameter limitation does not silently turn an
 equivalence-cache hit into a different phenotype.
 
+### Live-loop measurement and budget behavior
+
+A controlled run of the real `ceggp.py` loop (`dent`, 100 nodes, 200 budget,
+seeds 1–3, everything else identical) exposed a bug in how the budget was
+counted. `count` was changed from "one unit per iteration that actually spent
+evaluations" to "one unit per evaluated root". Because both modes then measure
+the same thing — how many `fitness` calls were made — every evaluation skipped
+by the equivalence cache was refunded as an extra iteration. The cache saved
+nothing and only the mutation/reification overhead was paid twice:
+
+| budget behavior | mode | iterations | fitness calls | wall | test IoU |
+|---|---|---:|---:|---:|---:|
+| per-root (current) | none | 132 avg | 2877 avg | 14.8 s | 0.0952 |
+| per-root (current) | exact | 199 avg | **2854 avg (identical)** | 17.9 s (+21%) | 0.1003 |
+| per-iteration (measured alternative) | none | 260 avg | 5640 avg | 25.1 s | 0.1047 |
+| per-iteration (measured alternative) | exact | 261 avg | **3773 avg (−33%)** | 23.0 s | 0.1051 |
+
+The current code uses per-root counting, as requested. The table shows its
+tradeoff: skipped fitness evaluations are exchanged for additional search
+iterations. The alternative per-iteration behavior saved evaluations and was
+slightly faster in this small experiment. In both cases, `eqSat` itself cost
+only 0.05–0.13 s per run (under 0.5% of wall time).
+
+Other robustness fixes:
+
+- `Equality saturation: ...` is now printed *before* the two score lines,
+  because `parse.sh` reads the last line as the test score and the
+  second-to-last as the training score.
+- `compiled_expr` graphs passed through `clean_cache` after evaluation.
+  `evaluate_egraph` stores one image-sized array per e-class unconditionally,
+  and those graphs are long-lived, so without this each distinct canonical
+  expression retained its arrays for the lifetime of the run.
+- As requested, forced reevaluation continues to consult the equivalence
+  cache, and canonical expressions are cached by graph identity and root.
+- Dataset label columns are detected case-insensitively (`Label1` and `label`
+  both work). Other small loop fixes handle restarts, outputs sharing a CGP
+  column, empty intron sets, and outputs with no training fitness.
+
 ## Suggested next steps
 
 1. Review the truncated search scope and decide whether a longer exhaustive

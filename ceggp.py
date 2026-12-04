@@ -96,11 +96,17 @@ def compiled_expr(expr):
 
 def fitness(eg, eclass, params, image, target, useCache=False, expr=None):
     if expr is None:
-        result, _ = evaluate_egraph(eclass, eg, params, image, useCache)
-        eg.cache = {}
+        try:
+            result, _ = evaluate_egraph(eclass, eg, params, image, useCache)
+        finally:
+            clean_cache(eg)
     else:
         eval_graph, root = compiled_expr(expr)
-        result, _ = evaluate_egraph(root, eval_graph, params, image, useCache)
+        try:
+            result, _ = evaluate_egraph(root, eval_graph, params, image, useCache)
+        finally:
+            # Keep the compiled graph, but release its image-sized results.
+            clean_cache(eval_graph)
     iou = compute_iou(target, result)
     return iou
 
@@ -159,6 +165,17 @@ def check_novelty(egraph, old_eids, column, outs, new_enode, active):
     old_eid = old_eids[column][0]
     new_eid = egraph.hashcon[new_enode]
 
+    def output_is_new(output_column, output_root):
+        indexes = [
+            ix for ix, output in enumerate(outs) if output == output_column
+        ]
+        return any(
+            output_root not in cache_fitness[ix] for ix in indexes
+        )
+
+    if column in outs and output_is_new(column, new_eid):
+        return True
+
     replacements = {}
     replacements[old_eid] = new_eid 
 
@@ -177,12 +194,9 @@ def check_novelty(egraph, old_eids, column, outs, new_enode, active):
             return True 
         old_eid = old_eids[d][0]
         new_eid = egraph.hashcon[n]
-        replacements[old_eid] = new_eid 
+        replacements[old_eid] = new_eid
         if d in outs:
-            ix = outs.index(d)
-            if new_eid in cache_fitness[ix]:
-                return False
-            else:
+            if output_is_new(d, new_eid):
                 return True
     return False
 
@@ -212,7 +226,7 @@ def apply_change(egraph, old_eids, column, new_enode):
 def mutation(egraph, eids, outs, atNode=True):
     terminals, operators = get_terminals_and_operators(Expr)
     active, inactive = get_active_nodes(egraph, eids, outs)
-    if random.random() < P_INTRON:
+    if random.random() < P_INTRON and inactive:
         column = np.random.choice(inactive)
         isActive = False
     else:
@@ -263,8 +277,8 @@ def mutate_edge(egraph, eids, outs):
 def mutate_out(egraph, eids, outs):
     ix = np.random.choice(len(outs))
     outs[ix] = np.random.choice(len(eids)-1)+1
-    enode = get_enode(egraph, eids[outs[ix]][0])
-    if enode in cache_fitness[ix] and DEBUG:
+    root = eids[outs[ix]][0]
+    if root in cache_fitness[ix] and DEBUG:
         print("out in cache")
     return egraph, eids, outs
 
@@ -277,6 +291,9 @@ def get_n_params(egraph, root):
 
 def calc_score(egraph, roots, imgs, masks, recalc=False):
     global count, cache_fitness, cache_params, cache_equivalent_fitness
+
+    if not roots:
+        raise ValueError("Cannot calculate fitness without output roots.")
 
     scores = []
     noeval = 0
@@ -313,8 +330,9 @@ def calc_score(egraph, roots, imgs, masks, recalc=False):
         cache_params[ix][root] = params
         if expr_key is not None:
             cache_equivalent_fitness[ix][expr_key] = (local_scores, params)
-        clean_cache(egraph)
         scores += local_scores
+        if expr_key is not None:
+            compiled_expr_cache.pop(expr_key, None)
     count += len(roots) - noeval
     scores.sort(reverse = True)
     fit = 0
@@ -327,9 +345,15 @@ def calc_score(egraph, roots, imgs, masks, recalc=False):
 
 def calc_test_score(egraph, imgs, masks):
     # root is the key of the greatest value in cache_fitness 
+    if not cache_fitness:
+        raise ValueError("Cannot score test data without output fitness.")
     ix = 0
     scores = []
     for c, p in zip(cache_fitness, cache_params):
+        if not c:
+            raise ValueError(
+                "Cannot score test data: an output has no training fitness."
+            )
         score = 0.0
         root = max(c, key=lambda k: sum(c.get(k)))
         params = p[root]
@@ -346,6 +370,8 @@ def calc_test_score(egraph, imgs, masks):
                     expr=expr,
                 )
             )
+        if expr is not None:
+            compiled_expr_cache.pop(showTree(expr), None)
         ix += 1
     scores.sort(reverse = True)
     fit = 0
@@ -376,7 +402,6 @@ def step(egraph, eids, outs, imgs, masks, best_score, it, p_node = 0.25, p_edge 
         recalc = True
 
     roots = [eids[out][0] for out in outs] # [v[0] for k,v in eids.items() if len(v)>0 and k <= d]
-    new_best = False
     score = calc_score(egraph, roots, imgs, masks, recalc)
     if score >= best_score: # or out != orig_out:
         if score >= best_score:
@@ -387,29 +412,56 @@ def step(egraph, eids, outs, imgs, masks, best_score, it, p_node = 0.25, p_edge 
                 print(">>", root, showEGraph(egraph, root))
         #if score > best_score or egraph.map_class[egraph.find(root)].height <= egraph.map_class[egraph.find(max(cache_fitness, key=cache_fitness.get))].height:
             best_score = score
-            new_best = True
     if score < best_score and np.random.random() >= p_accept:
         return egraph, orig_eids, best_score, orig_outs
     return egraph, eids, best_score, outs
 
 def load_datasets(dirname):
-    df = pd.read_csv(f"datasets/{dirname}/dataset.csv", sep=";")
-    imgs = [_read_inputs(f"datasets/{dirname}/{v}") for v in df[df.set == "training"].input.to_list()]
-    szs = [img[1] for img in imgs]
-    imgs = [img[0] for img in imgs]
-    labels = [c for c in df.columns if "Label" in c]
-    masks = [[_read_mask(f"datasets/{dirname}/{v}", szs[i]) for i,v in enumerate(df[df.set == "training"][l].to_list())] for l in labels]
+    manifest = f"datasets/{dirname}/dataset.csv"
+    df = pd.read_csv(manifest, sep=";")
+    labels = [c for c in df.columns if c.lower().startswith("label")]
+    if not labels:
+        raise ValueError(f"Dataset '{dirname}' has no label columns.")
 
-    test_imgs = [_read_inputs(f"datasets/{dirname}/{v}", True) for v in df[df.set == "testing"].input.to_list()]
-    szs_test = [img[1] for img in test_imgs]
-    test_imgs = [img[0] for img in test_imgs]
-    test_masks = [[_read_mask(f"datasets/{dirname}/{v}", szs_test[i], True) for i,v in enumerate(df[df.set == "testing"][l].to_list())] for l in labels]
+    training = df[df["set"] == "training"]
+    testing = df[df["set"] == "testing"]
+    if training.empty or testing.empty:
+        raise ValueError(f"Dataset '{dirname}' needs training and testing rows.")
+
+    training_data = [
+        _read_inputs(f"datasets/{dirname}/{path}")
+        for path in training["input"].to_list()
+    ]
+    imgs = [channels for channels, _ in training_data]
+    training_sizes = [size for _, size in training_data]
+    masks = [
+        [
+            _read_mask(f"datasets/{dirname}/{path}", training_sizes[i])
+            for i, path in enumerate(training[label].to_list())
+        ]
+        for label in labels
+    ]
+
+    testing_data = [
+        _read_inputs(f"datasets/{dirname}/{path}", True)
+        for path in testing["input"].to_list()
+    ]
+    test_imgs = [channels for channels, _ in testing_data]
+    testing_sizes = [size for _, size in testing_data]
+    test_masks = [
+        [
+            _read_mask(f"datasets/{dirname}/{path}", testing_sizes[i], True)
+            for i, path in enumerate(testing[label].to_list())
+        ]
+        for label in labels
+    ]
 
     return imgs, masks, test_imgs, test_masks, len(labels)
 
 def test_evo(n_nodes, p_node, p_edge, n_evals, max_iter, dataset=None):
     global count, cache_fitness, cache_params, cache_equivalent_fitness
-    global canonical_expr_cache, compiled_expr_cache, SATURATION_SECONDS, SATURATION_CALLS
+    global canonical_expr_cache, compiled_expr_cache
+    global SATURATION_SECONDS, SATURATION_CALLS
     dataset = dataset or DATASET_NAME
     count = 0
     canonical_expr_cache = {}
@@ -439,7 +491,7 @@ def test_evo(n_nodes, p_node, p_edge, n_evals, max_iter, dataset=None):
     #while count < 5000 and iteration < 5550:
     while count < n_evals and iteration < max_iter:
         if last_restart > 10000:
-            egraph, eids, out = get_fst_rnd_egraph(n_nodes, n_outputs, egraph)
+            egraph, eids, outs = get_fst_rnd_egraph(n_nodes, n_outputs, egraph)
             last_restart = 0
             best_score = 0.0
         else:
@@ -451,14 +503,16 @@ def test_evo(n_nodes, p_node, p_edge, n_evals, max_iter, dataset=None):
             print(iteration, count)
     roots = [max(c, key=lambda k: sum(c.get(k))) for c in cache_fitness]
     best_score = calc_score(egraph, roots, imgs, masks)
-    print(f"Final training score: {best_score}")
-    test_score = calc_test_score(egraph, test_imgs, test_masks)
-    print(f"Final test score: {test_score} with {count} evaluations")
+    # Must stay above the two score lines: parse.sh reads the last line as the
+    # test score and the second-to-last as the training score.
     if RULE_MODE != "none":
         print(
             f"Equality saturation: {SATURATION_CALLS} roots, "
             f"{SATURATION_SECONDS:.3f}s total ({RULE_MODE})"
         )
+    print(f"Final training score: {best_score}")
+    test_score = calc_test_score(egraph, test_imgs, test_masks)
+    print(f"Final test score: {test_score} with {count} evaluations")
     return best_score
 
 def objective(trial):
