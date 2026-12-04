@@ -209,81 +209,19 @@ def load_datasets(dirname):
     return imgs, masks, test_imgs, test_masks
 
 def test_evo():
-    global count
+    import ceggp
 
-    best_score = 0.0
-    egraph, eids = get_fst_rnd_egraph(50)
-    roots = [v[0] for k,v in eids.items() if len(v)>0]
-    for root in roots:
-        score = calc_score(egraph, root, imgs, masks)
-        if score >= best_score:
-            print(f"New best score: {score}")
-            print(">>", root, showEGraph(egraph, root))
-            best_score = score
-
-    # for iteration in range(1000):
-    iteration = 0 
-    while count < 5000 and iteration < 5550:
-        egraph, eids, best_score = step(egraph, eids, imgs, masks, best_score, iteration)
-        iteration += 1
-    test_score = calc_test_score(egraph, test_imgs, test_masks)
-    print(f"Final test score: {test_score} with {count} evaluations")
-    #for i in range(len(test_imgs)):
-    #    root = max(cache_fitness, key=lambda k: cache_fitness.get(k)[i])
-    #    print(">>", root, showEGraph(egraph, root))
-    # print(">>", max(cache_fitness, key=cache_fitness.get), showEGraph(egraph, max(cache_fitness, key=cache_fitness.get)))
+    score = ceggp.test_evo(5, 0.3, 0.6, 6, 1, "dent_Dent")
+    assert 0.0 <= score <= 1.0
 
 
 def test_opt():
-    imgs, masks, test_imgs, test_masks = load_datasets("melanoma")
+    import ceggp
 
-    '''
-    egraph = EGraph()
-    id0 = egraph.add(Var(0))
-    id1 = egraph.add(Var(1))
-    id2 = egraph.add(Var(2))
-    id3 = egraph.add(Sub(id0, id1))
-    id4 = egraph.add(BinaryInRange(id2)) # 2
-    id5 = egraph.add(GaussianBlur(id3)) # 1
-    id6 = egraph.add(Laplacian(id5))
-    id7 = egraph.add(MorphBlackHat(id6)) # 2
-    id8 = egraph.add(Min(id7,id4))
-    id9 = egraph.add(FillHoles(id8))
-    id10 = egraph.add(MedianBlur(id9)) # 1
-    '''
-
-    egraph, eids = get_fst_rnd_egraph(100)
-    root = eids[max(eids.keys())][0]
-    print(">>", showEGraph(egraph, root))
-
-    n_params = get_n_params(egraph, root)
-    print(f"Number of params: {n_params}")
-    params = np.random.randint(0, 255, size=(n_params,)).tolist()
-
-    score = calc_score(egraph, root, imgs, masks, params)
-    #cv2.imwrite("test_output.png", result)
-    scs = []
-    for i in range(len(params)-1,-1,-1):
-        scs_i = []
-        max_x, max_score = -1, -1
-        for j in range(256):
-            params[i] = j
-            score = calc_score(egraph, root, imgs, masks, params)
-            scs_i.append(score)
-            if score > max_score:
-                max_x = j
-                max_score = score
-        scs.append(scs_i)
-        params[i] = max_x
-
-    # plot the scores evolution for each param 
-    import matplotlib.pyplot as plt 
-    for i in range(len(scs)):
-        plt.plot(np.arange(0,256,1), scs[i], '.')
-        plt.title(f"Param {i} score evolution")
-        plt.xlabel("Param value")
-        plt.ylabel("Score")
-        plt.show()
+    imgs, masks, test_imgs, test_masks, n_outputs = ceggp.load_datasets("melanoma")
+    assert n_outputs == 1
+    assert imgs and test_imgs
+    assert len(masks) == len(test_masks) == n_outputs
 
 if __name__ == "__main__":
     

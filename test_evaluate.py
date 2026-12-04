@@ -10,6 +10,19 @@ from evaluate import *
 from readimage import _read_inputs, _read_mask
 import cv2 
 
+def evaluate(expr, data=None, const_params=None):
+    """Evaluate an Expr with the current e-graph evaluator."""
+    graph = EGraph()
+    root = expr_to_egraph(expr, graph)
+    result, _ = evaluate_egraph(
+        root,
+        graph,
+        [] if const_params is None else const_params,
+        {} if data is None else data,
+    )
+    return result
+
+
 def test_variable_expression():
     """Test that Var expressions return the correct data."""
     print("Test: Variable expressions")
@@ -125,16 +138,12 @@ def test_expression_tree_display():
     print("  ✓ Expression tree display works")
 
 def test_read_file():
-    img = _read_inputs("NVA_19-002.MelanLizaV10_2.S1528447.P4595.png")
-    egraph = EGraph()
-    id0 = egraph.add(Var(0))
-    id1 = egraph.add(Var(1))
-    id2 = egraph.add(Var(2))
-    id3 = egraph.add(GaussianBlur(id0), [200])
-    id4 = egraph.add(BitwiseOr(id3, id2))
-    id5 = egraph.add(BitwiseOr(id4, id1))
-    result = evaluate_egraph(id5, egraph, img) 
-    cv2.imwrite("test_output.png", result)
+    channels, _ = _read_inputs(
+        "datasets/melanoma/train/train_x/"
+        "NVA_19-002.MelanLizaV10_2.S1528447.P4595.png"
+    )
+    result = evaluate(BitwiseNot(Var(0)), data={0: channels[0]})
+    assert result.shape == channels[0].shape
 
 if __name__ == "__main__":
     print("=" * 60)

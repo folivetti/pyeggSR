@@ -323,11 +323,18 @@ def test_ceggp_caches_by_saturated_representative(monkeypatch):
     monkeypatch.setattr(cegg, "cache_fitness", [{}])
     monkeypatch.setattr(cegg, "cache_params", [{}])
     monkeypatch.setattr(cegg, "cache_equivalent_fitness", [{}])
-    monkeypatch.setattr(cegg, "canonical_expr_cache", {})
     monkeypatch.setattr(cegg, "compiled_expr_cache", {})
     monkeypatch.setattr(cegg, "count", 0)
     monkeypatch.setattr(cegg, "SATURATION_SECONDS", 0.0)
     monkeypatch.setattr(cegg, "SATURATION_CALLS", 0)
+    fitness_calls = []
+    original_fitness = cegg.fitness
+
+    def count_fitness_calls(*args, **kwargs):
+        fitness_calls.append(1)
+        return original_fitness(*args, **kwargs)
+
+    monkeypatch.setattr(cegg, "fitness", count_fitness_calls)
 
     graph = EGraph()
     variable = graph.add(Var(0))
@@ -346,10 +353,135 @@ def test_ceggp_caches_by_saturated_representative(monkeypatch):
     second = cegg.calc_score(graph, [variable], images, masks)
     assert first == second
     assert cegg.count == 1
+    assert len(fitness_calls) == 1
     assert variable in cegg.cache_fitness[0]
-    assert cegg.canonical_expr_cache
+    assert cegg.SATURATION_CALLS == 2
+    assert not cegg.compiled_expr_cache
     assert set(graph.hashcon) == genome_nodes_before
     assert {
         class_id: set(eclass.enodes)
         for class_id, eclass in graph.map_class.items()
     } == genome_classes_before
+
+    cegg.calc_score(graph, [variable], images, masks, recalc=True)
+    # Keep the existing behavior: recalc bypasses the root cache but still
+    # allows the equivalence cache to reuse its score and parameters.
+    assert len(fitness_calls) == 1
+    assert cegg.count == 1
+
+
+def test_fitness_clears_temporary_egraph_arrays(monkeypatch):
+    """Evaluating a compiled phenotype must not retain image arrays."""
+    monkeypatch.setattr(cegg, "compiled_expr_cache", {})
+    graph = EGraph()
+    image = np.full((7, 7), 255, np.uint8)
+    cegg.fitness(
+        graph,
+        0,
+        [],
+        [image for _ in range(cegg.DIM)],
+        np.zeros((7, 7), np.uint8),
+        expr=BitwiseNot(Var(0)),
+    )
+    assert len(cegg.compiled_expr_cache) == 1
+    eval_graph, _ = next(iter(cegg.compiled_expr_cache.values()))
+    assert all(eclass.cache is None for eclass in eval_graph.map_class.values())
+
+
+def test_mutation_falls_back_to_active_nodes_when_no_introns(monkeypatch):
+    """The intron branch must not choose from an empty list."""
+    graph = EGraph()
+    variable = graph.add(Var(0))
+    node = graph.add(BitwiseNot(variable))
+    monkeypatch.setattr(cegg, "get_active_nodes", lambda *args: ([1], []))
+    monkeypatch.setattr(cegg.random, "random", lambda: 0.0)
+    monkeypatch.setattr(cegg, "cache_fitness", [{}])
+    result_graph, result_eids, column, outs = cegg.mutation(
+        graph, {0: [variable], 1: [node]}, [1]
+    )
+    assert result_graph is graph
+    assert 1 in result_eids
+    assert column == 1
+    assert outs == [1]
+
+
+def test_test_score_reports_outputs_without_training_fitness(monkeypatch):
+    monkeypatch.setattr(cegg, "cache_fitness", [{}])
+    monkeypatch.setattr(cegg, "cache_params", [{}])
+    with pytest.raises(ValueError, match="output has no training fitness"):
+        cegg.calc_test_score(EGraph(), [], [])
+
+
+def test_load_datasets_accepts_lowercase_label_column(monkeypatch):
+    frame = pd.DataFrame(
+        [
+            {"set": "training", "input": "train.png", "label": "train-mask.png"},
+            {"set": "testing", "input": "test.png", "label": "test-mask.png"},
+        ]
+    )
+    channels = [np.zeros((4, 4), np.uint8) for _ in range(cegg.DIM)]
+    monkeypatch.setattr(cegg.pd, "read_csv", lambda *args, **kwargs: frame)
+    monkeypatch.setattr(
+        cegg, "_read_inputs", lambda path, isTest=False: (channels, (4, 4))
+    )
+    monkeypatch.setattr(
+        cegg, "_read_mask", lambda path, size, isTest=False: np.zeros(size)
+    )
+
+    imgs, masks, test_imgs, test_masks, n_outputs = cegg.load_datasets("fake")
+
+    assert n_outputs == 1
+    assert len(imgs) == len(masks[0]) == 1
+    assert len(test_imgs) == len(test_masks[0]) == 1
+
+
+def test_novelty_checks_every_output_using_the_same_column(monkeypatch):
+    graph = EGraph()
+    variable = graph.add(Var(0))
+    node = graph.add(BitwiseNot(variable))
+    root = graph.add(BitwiseNot(node))
+    eids = {0: [variable], 1: [node], 2: [root]}
+    monkeypatch.setattr(cegg, "cache_fitness", [{root: [0.1]}, {}])
+
+    # Both outputs use column 2. It is cached for output 0 but not output 1.
+    assert cegg.check_novelty(
+        graph,
+        eids,
+        1,
+        [2, 2],
+        BitwiseNot(variable),
+        [1, 2],
+    )
+
+    monkeypatch.setattr(cegg, "cache_fitness", [{root: [0.1]}, {root: [0.2]}])
+    assert not cegg.check_novelty(
+        graph,
+        eids,
+        1,
+        [2, 2],
+        BitwiseNot(variable),
+        [1, 2],
+    )
+
+
+def test_novelty_checks_later_outputs_after_a_cached_output(monkeypatch):
+    graph = EGraph()
+    variable = graph.add(Var(0))
+    first = graph.add(BitwiseNot(variable))
+    middle = graph.add(BitwiseNot(first))
+    last = graph.add(BitwiseNot(middle))
+    eids = {0: [variable], 1: [first], 2: [middle], 3: [last]}
+
+    # The first output is already cached, but the changed node also feeds a
+    # second output whose root has not been evaluated yet.
+    monkeypatch.setattr(cegg, "cache_fitness", [{first: [0.1]}, {}])
+    assert cegg.check_novelty(
+        graph, eids, 1, [1, 3], BitwiseNot(variable), [1, 2, 3]
+    )
+
+    monkeypatch.setattr(
+        cegg, "cache_fitness", [{first: [0.1]}, {last: [0.2]}]
+    )
+    assert not cegg.check_novelty(
+        graph, eids, 1, [1, 3], BitwiseNot(variable), [1, 2, 3]
+    )

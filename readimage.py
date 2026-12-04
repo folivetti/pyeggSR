@@ -11,6 +11,8 @@ def _read_inputs(input_filename, isTest=False):
     scale = TEST_SCALE if isTest else TRAIN_SCALE
 
     in_image_origin = cv2.imread(input_filename)
+    if in_image_origin is None:
+        raise FileNotFoundError(f"Could not read input image: {input_filename}")
     in_image_origin_size = in_image_origin.shape
 
     in_image_origin_hsv = cv2.resize(cv2.cvtColor(in_image_origin.copy(), cv2.COLOR_BGR2HSV), (0, 0), fx=scale, fy=scale)
@@ -28,18 +30,22 @@ def _read_mask(roi_filename, img_size, isTest=False):
         polygons = read_polygons_from_roi(roi_filename)
         fill_polygons_as_labels(mask, polygons)
     elif roi_filename[-4:]=='.zip':
-        zip = zipfile.ZipFile(roi_filename)
-        zip.extractall(roi_filename[:-4])
+        with zipfile.ZipFile(roi_filename) as archive:
+            archive.extractall(roi_filename[:-4])
         for f in os.listdir(roi_filename[:-4]):
             polygons = read_polygons_from_roi(roi_filename[:-4]+'/'+f)
             fill_polygons_as_labels(mask, polygons)
     elif roi_filename[-4:]=='.png':
         mask = cv2.imread(roi_filename)
+        if mask is None:
+            raise FileNotFoundError(f"Could not read mask image: {roi_filename}")
 
     if mask.max() <= 1.0:
         mask = mask * 255
     mask = mask.astype(np.uint8)
-    mask = cv2.resize(mask, (0,0), fx=scale, fy=scale)[:,:,0]
+    mask = cv2.resize(mask, (0,0), fx=scale, fy=scale)
+    if mask.ndim == 3:
+        mask = mask[:, :, 0]
     return mask
 
 def read_polygons_from_roi(filename, scale=1.0):
