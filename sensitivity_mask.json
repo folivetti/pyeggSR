@@ -1,0 +1,1735 @@
+{
+  "method": "SALib sobol",
+  "N": 1024,
+  "seed": 42,
+  "thresholds": {
+    "high": "ST > 0.05",
+    "low": "ST < 0.01"
+  },
+  "expressions": {
+    "dent_Dent_01": {
+      "decision": "full",
+      "constants": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "baseline": [
+        22,
+        198,
+        167,
+        112
+      ],
+      "bounds": [
+        [
+          11.0,
+          33.0
+        ],
+        [
+          99.0,
+          255.0
+        ],
+        [
+          83.5,
+          250.5
+        ],
+        [
+          56.0,
+          168.0
+        ]
+      ],
+      "S1": [
+        0.0478126656762953,
+        0.7116386008797673,
+        0.0,
+        0.0
+      ],
+      "ST": [
+        0.2988264861899036,
+        0.949059842008379,
+        0.0,
+        0.0
+      ],
+      "ST_conf": [
+        0.06484197214780345,
+        0.14485622352958238,
+        0.0,
+        0.0
+      ],
+      "mask_high": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "range": [
+        [
+          11,
+          33
+        ],
+        [
+          99,
+          255
+        ],
+        null,
+        null
+      ],
+      "failed_fraction": 0.0,
+      "expr_str": "(RobertCross(X2)) - (ThresholdAt1(MorphBlackHat(Kirsch(X2))))",
+      "dataset": "dent_Dent",
+      "dist": [
+        "logunif",
+        "unif",
+        "unif",
+        "unif"
+      ],
+      "S1_conf": [
+        0.049353469643609676,
+        0.14525324858166588,
+        0.0,
+        0.0
+      ],
+      "class": [
+        "high",
+        "high",
+        "low",
+        "low"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "forced_high": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "S2_pairs": [
+        {
+          "pair": [
+            "p0",
+            "p1"
+          ],
+          "S2": 0.2463655958931873
+        }
+      ],
+      "constant_usage": {
+        "p0": [
+          "r.1:ThresholdAt1.0",
+          "r.1.0:MorphBlackHat.0"
+        ],
+        "p1": [
+          "r.1:ThresholdAt1.1",
+          "r.1.0:MorphBlackHat.1"
+        ],
+        "p2": [],
+        "p3": []
+      },
+      "loss": "1 - mean IoU (train split)",
+      "L0_train": 0.7883581256272714,
+      "L0_test": 0.8221019353026658,
+      "output_transform": "none",
+      "N_used": 1024,
+      "decision_reason": "sum(ST)=1.248 > 1.5 x sum(S1)=0.759: constants act mainly through interactions, tune jointly",
+      "failure_examples": [],
+      "test": {
+        "S1": [
+          0.04414564879076129,
+          0.7336794202937081,
+          0.0,
+          0.0
+        ],
+        "ST": [
+          0.27621808504077466,
+          0.9525725178724042,
+          0.0,
+          0.0
+        ],
+        "ST_conf": [
+          0.05964110318235177,
+          0.1416271227074485,
+          0.0,
+          0.0
+        ],
+        "output_transform": "none",
+        "failed_fraction": 0.0
+      },
+      "source_run": "results/dent_Dent_100k/run_9.csv",
+      "final_train_score": 0.9382255950942324
+    },
+    "dent_Dent_02": {
+      "decision": "tune_high_only",
+      "constants": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "baseline": [
+        110,
+        219,
+        22,
+        178
+      ],
+      "bounds": [
+        [
+          55.0,
+          165.0
+        ],
+        [
+          109.5,
+          255.0
+        ],
+        [
+          11.0,
+          33.0
+        ],
+        [
+          89.0,
+          255.0
+        ]
+      ],
+      "S1": [
+        0.30555044398905384,
+        0.673157368205456,
+        0.0,
+        0.0
+      ],
+      "ST": [
+        0.32889214586097804,
+        0.7003729371379814,
+        0.0,
+        0.0
+      ],
+      "ST_conf": [
+        0.026332233025649156,
+        0.05543532123829528,
+        0.0,
+        0.0
+      ],
+      "mask_high": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "range": [
+        [
+          55,
+          165
+        ],
+        [
+          192,
+          255
+        ],
+        null,
+        null
+      ],
+      "failed_fraction": 0.0,
+      "expr_str": "MedianBlur(ThresholdOtsu(Denoizing(Sharpen(Erode(X4)))))",
+      "dataset": "dent_Dent",
+      "dist": [
+        "logunif",
+        "unif",
+        "unif",
+        "unif"
+      ],
+      "S1_conf": [
+        0.04268341137535319,
+        0.05441047017342973,
+        0.0,
+        0.0
+      ],
+      "class": [
+        "high",
+        "high",
+        "low",
+        "low"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "forced_high": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "S2_pairs": [],
+      "constant_usage": {
+        "p0": [
+          "r:MedianBlur.0",
+          "r.0.0:Denoizing.0",
+          "r.0.0.0.0:Erode.0"
+        ],
+        "p1": [
+          "r.0.0.0.0:Erode.1"
+        ],
+        "p2": [],
+        "p3": []
+      },
+      "loss": "1 - mean IoU (train split)",
+      "L0_train": 0.4873539986823989,
+      "L0_test": 0.5203297859517148,
+      "output_transform": "none",
+      "N_used": 1024,
+      "decision_reason": "only 2/4 constants are high",
+      "failure_examples": [],
+      "test": {
+        "S1": [
+          0.2200460750321998,
+          0.7203239727331132,
+          0.0,
+          0.0
+        ],
+        "ST": [
+          0.27715567389006385,
+          0.777519605370287,
+          0.0,
+          0.0
+        ],
+        "ST_conf": [
+          0.02522319577086817,
+          0.06596979788035849,
+          0.0,
+          0.0
+        ],
+        "output_transform": "none",
+        "failed_fraction": 0.0
+      },
+      "source_run": "results/dent_Dent/run_6.csv",
+      "final_train_score": 0.93466583263098
+    },
+    "dent_Dent_03": {
+      "decision": "tune_high_only",
+      "constants": [
+        "p0",
+        "p1",
+        "p2"
+      ],
+      "baseline": [
+        51,
+        24,
+        134
+      ],
+      "bounds": [
+        [
+          25.5,
+          76.5
+        ],
+        [
+          12.0,
+          36.0
+        ],
+        [
+          67.0,
+          201.0
+        ]
+      ],
+      "S1": [
+        1.0001365962122435,
+        0.0,
+        0.0
+      ],
+      "ST": [
+        0.9997658230536055,
+        0.0,
+        0.0
+      ],
+      "ST_conf": [
+        0.057201003932871,
+        0.0,
+        0.0
+      ],
+      "mask_high": [
+        true,
+        false,
+        false
+      ],
+      "range": [
+        [
+          26,
+          76
+        ],
+        null,
+        null
+      ],
+      "failed_fraction": 0.0,
+      "expr_str": "Denoizing(GaussianBlur(Min(X4, DistanceTransformAndThresh(Square(X4)))))",
+      "dataset": "dent_Dent",
+      "dist": [
+        "logunif",
+        "unif",
+        "unif"
+      ],
+      "S1_conf": [
+        0.07158995570550138,
+        0.0,
+        0.0
+      ],
+      "class": [
+        "high",
+        "low",
+        "low"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "forced_high": [
+        false,
+        false,
+        false
+      ],
+      "S2_pairs": [],
+      "constant_usage": {
+        "p0": [
+          "r:Denoizing.0",
+          "r.0:GaussianBlur.0",
+          "r.0.0.1:DistanceTransformAndThresh.0"
+        ],
+        "p1": [],
+        "p2": []
+      },
+      "loss": "1 - mean IoU (train split)",
+      "L0_train": 0.6190121690933064,
+      "L0_test": 0.6853780627604658,
+      "output_transform": "none",
+      "N_used": 1024,
+      "decision_reason": "only 1/3 constants are high",
+      "failure_examples": [],
+      "test": {
+        "S1": [
+          1.000131393436575,
+          0.0,
+          0.0
+        ],
+        "ST": [
+          0.9998630330755381,
+          0.0,
+          0.0
+        ],
+        "ST_conf": [
+          0.05786930878923866,
+          0.0,
+          0.0
+        ],
+        "output_transform": "none",
+        "failed_fraction": 0.0
+      },
+      "source_run": "results/dent_Dent_100k/run_16.csv",
+      "final_train_score": 0.9338636139917629
+    },
+    "dent_Dent_04": {
+      "decision": "tune_high_only",
+      "constants": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9"
+      ],
+      "baseline": [
+        249,
+        188,
+        194,
+        183,
+        201,
+        131,
+        32,
+        214,
+        115,
+        128
+      ],
+      "bounds": [
+        [
+          124.5,
+          255.0
+        ],
+        [
+          94.0,
+          255.0
+        ],
+        [
+          97.0,
+          255.0
+        ],
+        [
+          91.5,
+          255.0
+        ],
+        [
+          100.5,
+          255.0
+        ],
+        [
+          65.5,
+          196.5
+        ],
+        [
+          16.0,
+          48.0
+        ],
+        [
+          107.0,
+          255.0
+        ],
+        [
+          57.5,
+          172.5
+        ],
+        [
+          64.0,
+          192.0
+        ]
+      ],
+      "S1": [
+        0.017415200724649346,
+        0.8269465160999867,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ST": [
+        0.1828213415853793,
+        1.0115954210367772,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ST_conf": [
+        0.0250275326689095,
+        0.07410658159642275,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_high": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "range": [
+        [
+          125,
+          255
+        ],
+        [
+          94,
+          255
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "failed_fraction": 0.0,
+      "expr_str": "BitwiseAnd(Threshold(Embossing(BinaryInRange(exp(BitwiseAndMask(MorphGradient(X0), Close(X3)))))), AbsoluteDifference2(MorphGradient(X0), X4))",
+      "dataset": "dent_Dent",
+      "dist": [
+        "logunif",
+        "unif",
+        "unif",
+        "unif",
+        "unif",
+        "unif",
+        "unif",
+        "unif",
+        "unif",
+        "unif"
+      ],
+      "S1_conf": [
+        0.03799262669359038,
+        0.09487443526215837,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "class": [
+        "high",
+        "high",
+        "low",
+        "low",
+        "low",
+        "low",
+        "low",
+        "low",
+        "low",
+        "low"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "forced_high": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "S2_pairs": [
+        {
+          "pair": [
+            "p0",
+            "p1"
+          ],
+          "S2": 0.16931136598603658
+        }
+      ],
+      "constant_usage": {
+        "p0": [
+          "r.0:Threshold.0",
+          "r.0.0.0:BinaryInRange.0",
+          "r.0.0.0.0.0.0:MorphGradient.0",
+          "r.0.0.0.0.0.1:Close.0",
+          "r.1.0:MorphGradient.0"
+        ],
+        "p1": [
+          "r.0:Threshold.1",
+          "r.0.0.0:BinaryInRange.1",
+          "r.0.0.0.0.0.0:MorphGradient.1",
+          "r.0.0.0.0.0.1:Close.1",
+          "r.1.0:MorphGradient.1"
+        ],
+        "p2": [],
+        "p3": [],
+        "p4": [],
+        "p5": [],
+        "p6": [],
+        "p7": [],
+        "p8": [],
+        "p9": []
+      },
+      "loss": "1 - mean IoU (train split)",
+      "L0_train": 0.9969869643127234,
+      "L0_test": 0.9933055109571642,
+      "output_transform": "none",
+      "N_used": 1024,
+      "decision_reason": "only 2/10 constants are high",
+      "failure_examples": [],
+      "test": {
+        "S1": [
+          0.028356228442062505,
+          0.8117741349535954,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ST": [
+          0.19792572880718248,
+          0.9978952723809716,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ST_conf": [
+          0.02245409001467092,
+          0.06788705371787307,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output_transform": "none",
+        "failed_fraction": 0.0
+      },
+      "source_run": "results/dent_Dent_100k/run_25.csv",
+      "final_train_score": 0.9318697186783951
+    },
+    "dent_Dent_05": {
+      "decision": "tune_high_only",
+      "constants": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "baseline": [
+        94,
+        46,
+        237,
+        200,
+        164,
+        103
+      ],
+      "bounds": [
+        [
+          47.0,
+          141.0
+        ],
+        [
+          23.0,
+          69.0
+        ],
+        [
+          118.5,
+          255.0
+        ],
+        [
+          100.0,
+          255.0
+        ],
+        [
+          82.0,
+          246.0
+        ],
+        [
+          51.5,
+          154.5
+        ]
+      ],
+      "S1": [
+        0.9840225990044995,
+        0.0026736473524376055,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ST": [
+        0.9961464607102775,
+        0.01414230577962682,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ST_conf": [
+        0.066002966351769,
+        0.0027468915950901057,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_high": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "range": [
+        [
+          47,
+          141
+        ],
+        [
+          23,
+          69
+        ],
+        null,
+        null,
+        null,
+        null
+      ],
+      "failed_fraction": 0.0,
+      "expr_str": "RemoveSmallHoles(BinaryInRange(Pyr(Open(Embossing(X5)))))",
+      "dataset": "dent_Dent",
+      "dist": [
+        "logunif",
+        "unif",
+        "unif",
+        "unif",
+        "unif",
+        "unif"
+      ],
+      "S1_conf": [
+        0.10484815451453726,
+        0.013549232636730362,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "class": [
+        "high",
+        "high",
+        "low",
+        "low",
+        "low",
+        "low"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "forced_high": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "S2_pairs": [],
+      "constant_usage": {
+        "p0": [
+          "r:RemoveSmallHoles.0",
+          "r.0:BinaryInRange.0",
+          "r.0.0:Pyr.0",
+          "r.0.0.0:Open.0"
+        ],
+        "p1": [
+          "r.0:BinaryInRange.1",
+          "r.0.0.0:Open.1"
+        ],
+        "p2": [],
+        "p3": [],
+        "p4": [],
+        "p5": []
+      },
+      "loss": "1 - mean IoU (train split)",
+      "L0_train": 0.992043653411777,
+      "L0_test": 0.9941405708446613,
+      "output_transform": "none",
+      "N_used": 1024,
+      "decision_reason": "only 2/6 constants are high",
+      "failure_examples": [],
+      "test": {
+        "S1": [
+          0.9682320021483434,
+          0.009452876127332345,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ST": [
+          0.9900598490544787,
+          0.029258465833185993,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ST_conf": [
+          0.07153736955464012,
+          0.006202242439472468,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output_transform": "none",
+        "failed_fraction": 0.0
+      },
+      "source_run": "results/dent_Dent_100k/run_22.csv",
+      "final_train_score": 0.9301303707122074
+    },
+    "dent_Dent_06": {
+      "decision": "tune_high_only",
+      "constants": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "baseline": [
+        210,
+        139,
+        113,
+        115,
+        58,
+        23,
+        141,
+        227,
+        16,
+        219,
+        211
+      ],
+      "bounds": [
+        [
+          105.0,
+          255.0
+        ],
+        [
+          69.5,
+          208.5
+        ],
+        [
+          56.5,
+          169.5
+        ],
+        [
+          57.5,
+          172.5
+        ],
+        [
+          29.0,
+          87.0
+        ],
+        [
+          11.5,
+          34.5
+        ],
+        [
+          70.5,
+          211.5
+        ],
+        [
+          113.5,
+          255.0
+        ],
+        [
+          8.0,
+          24.0
+        ],
+        [
+          109.5,
+          255.0
+        ],
+        [
+          105.5,
+          255.0
+        ]
+      ],
+      "S1": [
+        0.10664092875211117,
+        0.8387690716779181,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ST": [
+        0.16159092202375666,
+        0.8862590100125046,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ST_conf": [
+        0.017522616994420568,
+        0.06251779590961597,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_high": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "range": [
+        [
+          105,
+          255
+        ],
+        [
+          70,
+          208
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "failed_fraction": 0.0,
+      "expr_str": "Pyr(Mean(Open(Square(BitwiseXor(Sharpen(X3), FluoTopHat(X4)))), GaborFilter(BitwiseXor(Sobel(X2), Sobel(X2)))))",
+      "dataset": "dent_Dent",
+      "dist": [
+        "logunif",
+        "unif",
+        "unif",
+        "unif",
+        "unif",
+        "unif",
+        "unif",
+        "unif",
+        "unif",
+        "unif",
+        "unif"
+      ],
+      "S1_conf": [
+        0.03440039577301717,
+        0.0571002169313857,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "class": [
+        "high",
+        "high",
+        "low",
+        "low",
+        "low",
+        "low",
+        "low",
+        "low",
+        "low",
+        "low",
+        "low"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "forced_high": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "S2_pairs": [
+        {
+          "pair": [
+            "p0",
+            "p1"
+          ],
+          "S2": 0.06018525018910259
+        }
+      ],
+      "constant_usage": {
+        "p0": [
+          "r:Pyr.0",
+          "r.0.0:Open.0",
+          "r.0.0.0.0.1:FluoTopHat.0",
+          "r.0.1:GaborFilter.0",
+          "r.0.1.0.0:Sobel.0",
+          "r.0.1.0.1:Sobel.0"
+        ],
+        "p1": [
+          "r.0.0:Open.1",
+          "r.0.0.0.0.1:FluoTopHat.1",
+          "r.0.1:GaborFilter.1",
+          "r.0.1.0.0:Sobel.1",
+          "r.0.1.0.1:Sobel.1"
+        ],
+        "p2": [],
+        "p3": [],
+        "p4": [],
+        "p5": [],
+        "p6": [],
+        "p7": [],
+        "p8": [],
+        "p9": [],
+        "p10": []
+      },
+      "loss": "1 - mean IoU (train split)",
+      "L0_train": 0.7324889654129052,
+      "L0_test": 0.7083062627843673,
+      "output_transform": "none",
+      "N_used": 1024,
+      "decision_reason": "only 2/11 constants are high",
+      "failure_examples": [],
+      "test": {
+        "S1": [
+          0.08379878838462294,
+          0.9013590169585135,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ST": [
+          0.10022550510124816,
+          0.9163569612832954,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ST_conf": [
+          0.00961329911588984,
+          0.0607383440496762,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output_transform": "none",
+        "failed_fraction": 0.0
+      },
+      "source_run": "results/dent_Dent/run_1.csv",
+      "final_train_score": 0.9262781994661063
+    },
+    "dent_Dent_07": {
+      "decision": "full",
+      "constants": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "baseline": [
+        70,
+        161,
+        42,
+        194
+      ],
+      "bounds": [
+        [
+          35.0,
+          105.0
+        ],
+        [
+          80.5,
+          241.5
+        ],
+        [
+          21.0,
+          63.0
+        ],
+        [
+          97.0,
+          255.0
+        ]
+      ],
+      "S1": [
+        0.25634588596399566,
+        0.06917048615840218,
+        0.0,
+        0.0
+      ],
+      "ST": [
+        0.9143142841536946,
+        0.730776682310076,
+        0.0,
+        0.0
+      ],
+      "ST_conf": [
+        0.10978171704868717,
+        0.0871919942057232,
+        0.0,
+        0.0
+      ],
+      "mask_high": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "range": [
+        [
+          35,
+          105
+        ],
+        [
+          81,
+          241
+        ],
+        null,
+        null
+      ],
+      "failed_fraction": 0.0,
+      "expr_str": "Open(FluoTopHat(Mean(X5, Sharpen(DistanceTransform(X0)))))",
+      "dataset": "dent_Dent",
+      "dist": [
+        "logunif",
+        "unif",
+        "unif",
+        "unif"
+      ],
+      "S1_conf": [
+        0.09234376057441764,
+        0.0887691164107744,
+        0.0,
+        0.0
+      ],
+      "class": [
+        "high",
+        "high",
+        "low",
+        "low"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "forced_high": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "S2_pairs": [
+        {
+          "pair": [
+            "p0",
+            "p1"
+          ],
+          "S2": 0.6599728649391132
+        }
+      ],
+      "constant_usage": {
+        "p0": [
+          "r:Open.0",
+          "r.0:FluoTopHat.0"
+        ],
+        "p1": [
+          "r:Open.1",
+          "r.0:FluoTopHat.1"
+        ],
+        "p2": [],
+        "p3": []
+      },
+      "loss": "1 - mean IoU (train split)",
+      "L0_train": 0.8198068381927912,
+      "L0_test": 0.8347074532843037,
+      "output_transform": "none",
+      "N_used": 1024,
+      "decision_reason": "sum(ST)=1.645 > 1.5 x sum(S1)=0.326: constants act mainly through interactions, tune jointly",
+      "failure_examples": [],
+      "test": {
+        "S1": [
+          0.4376784827689984,
+          0.20841562566058003,
+          0.0,
+          0.0
+        ],
+        "ST": [
+          0.7733024614263823,
+          0.5678579309992072,
+          0.0,
+          0.0
+        ],
+        "ST_conf": [
+          0.09292183739765496,
+          0.09855537286142668,
+          0.0,
+          0.0
+        ],
+        "output_transform": "none",
+        "failed_fraction": 0.0
+      },
+      "source_run": "results/dent_Dent_100k/run_28.csv",
+      "final_train_score": 0.9257335341923246
+    },
+    "dent_Dent_08": {
+      "decision": "tune_high_only",
+      "constants": [
+        "p0",
+        "p1"
+      ],
+      "baseline": [
+        179,
+        90
+      ],
+      "bounds": [
+        [
+          89.5,
+          255.0
+        ],
+        [
+          45.0,
+          135.0
+        ]
+      ],
+      "S1": [
+        0.9996515672010751,
+        0.0
+      ],
+      "ST": [
+        1.0001737925815677,
+        0.0
+      ],
+      "ST_conf": [
+        0.06488072814397089,
+        0.0
+      ],
+      "mask_high": [
+        true,
+        false
+      ],
+      "range": [
+        [
+          90,
+          255
+        ],
+        null
+      ],
+      "failed_fraction": 0.0,
+      "expr_str": "(X4) - (MedianBlur(MedianBlur(Sharpen(log(X3)))))",
+      "dataset": "dent_Dent",
+      "dist": [
+        "logunif",
+        "unif"
+      ],
+      "S1_conf": [
+        0.06758127296090867,
+        0.0
+      ],
+      "class": [
+        "high",
+        "low"
+      ],
+      "uncertain": [
+        false,
+        false
+      ],
+      "forced_high": [
+        false,
+        false
+      ],
+      "S2_pairs": [],
+      "constant_usage": {
+        "p0": [
+          "r.1:MedianBlur.0",
+          "r.1.0:MedianBlur.0"
+        ],
+        "p1": []
+      },
+      "loss": "1 - mean IoU (train split)",
+      "L0_train": 0.7635552562623853,
+      "L0_test": 0.7969838308588052,
+      "output_transform": "none",
+      "N_used": 1024,
+      "decision_reason": "only 1/2 constants are high",
+      "failure_examples": [],
+      "test": {
+        "S1": [
+          1.0002350155013273,
+          0.0
+        ],
+        "ST": [
+          1.0005199965476723,
+          0.0
+        ],
+        "ST_conf": [
+          0.06411220645890191,
+          0.0
+        ],
+        "output_transform": "none",
+        "failed_fraction": 0.0
+      },
+      "source_run": "results/dent_Dent_100k/run_30.csv",
+      "final_train_score": 0.9257335341923246
+    },
+    "dent_Dent_09": {
+      "decision": "tune_high_only",
+      "constants": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "baseline": [
+        17,
+        248,
+        114,
+        228,
+        173,
+        199
+      ],
+      "bounds": [
+        [
+          8.5,
+          25.5
+        ],
+        [
+          124.0,
+          255.0
+        ],
+        [
+          57.0,
+          171.0
+        ],
+        [
+          114.0,
+          255.0
+        ],
+        [
+          86.5,
+          255.0
+        ],
+        [
+          99.5,
+          255.0
+        ]
+      ],
+      "S1": [
+        0.6168356500701261,
+        0.2742478783034192,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ST": [
+        0.7656099201656719,
+        0.3881158274109852,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ST_conf": [
+        0.08770569191041754,
+        0.06840557926975517,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_high": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "range": [
+        [
+          9,
+          25
+        ],
+        [
+          124,
+          255
+        ],
+        null,
+        null,
+        null,
+        null
+      ],
+      "failed_fraction": 0.0,
+      "expr_str": "DistanceTransform(Erode(FluoTopHat(BitwiseXor(Max(Min(GaborFilter(X1), X2), X0), X2))))",
+      "dataset": "dent_Dent",
+      "dist": [
+        "logunif",
+        "unif",
+        "unif",
+        "unif",
+        "unif",
+        "unif"
+      ],
+      "S1_conf": [
+        0.09874929117279367,
+        0.058154336089633975,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "class": [
+        "high",
+        "high",
+        "low",
+        "low",
+        "low",
+        "low"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "forced_high": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "S2_pairs": [
+        {
+          "pair": [
+            "p0",
+            "p1"
+          ],
+          "S2": 0.10324704578264171
+        }
+      ],
+      "constant_usage": {
+        "p0": [
+          "r.0:Erode.0",
+          "r.0.0:FluoTopHat.0",
+          "r.0.0.0.0.0.0:GaborFilter.0"
+        ],
+        "p1": [
+          "r.0:Erode.1",
+          "r.0.0:FluoTopHat.1",
+          "r.0.0.0.0.0.0:GaborFilter.1"
+        ],
+        "p2": [],
+        "p3": [],
+        "p4": [],
+        "p5": []
+      },
+      "loss": "1 - mean IoU (train split)",
+      "L0_train": 0.8103853552296921,
+      "L0_test": 0.8420576360915513,
+      "output_transform": "none",
+      "N_used": 1024,
+      "decision_reason": "only 2/6 constants are high",
+      "failure_examples": [],
+      "test": {
+        "S1": [
+          0.5308333212105719,
+          0.4366482215286464,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ST": [
+          0.5860736845139339,
+          0.47334971327575526,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ST_conf": [
+          0.05933442802906674,
+          0.05775005380457346,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output_transform": "none",
+        "failed_fraction": 0.0
+      },
+      "source_run": "results/dent_Dent_100k/run_8.csv",
+      "final_train_score": 0.9243682922067338
+    },
+    "dent_Dent_10": {
+      "decision": "full",
+      "constants": [
+        "p0"
+      ],
+      "baseline": [
+        194
+      ],
+      "bounds": [
+        [
+          97.0,
+          255.0
+        ]
+      ],
+      "S1": [
+        1.0002606348538376
+      ],
+      "ST": [
+        1.0000759455166717
+      ],
+      "ST_conf": [
+        0.05931352889422517
+      ],
+      "mask_high": [
+        true
+      ],
+      "range": [
+        [
+          97,
+          255
+        ]
+      ],
+      "failed_fraction": 0.0,
+      "expr_str": "Embossing(BitwiseAndMask(DistanceTransformAndThresh(X3), X1))",
+      "dataset": "dent_Dent",
+      "dist": [
+        "unif"
+      ],
+      "S1_conf": [
+        0.07063828597152241
+      ],
+      "class": [
+        "high"
+      ],
+      "uncertain": [
+        false
+      ],
+      "forced_high": [
+        false
+      ],
+      "S2_pairs": [],
+      "constant_usage": {
+        "p0": [
+          "r.0.0:DistanceTransformAndThresh.0"
+        ]
+      },
+      "loss": "1 - mean IoU (train split)",
+      "L0_train": 0.9466773563964517,
+      "L0_test": 0.9668546658163663,
+      "output_transform": "none",
+      "N_used": 1024,
+      "decision_reason": "1/1 constants are high",
+      "failure_examples": [],
+      "test": {
+        "S1": [
+          1.0003169753420618
+        ],
+        "ST": [
+          1.000164977602737
+        ],
+        "ST_conf": [
+          0.05882210761895322
+        ],
+        "output_transform": "none",
+        "failed_fraction": 0.0
+      },
+      "source_run": "results/dent_Dent_100k/run_19.csv",
+      "final_train_score": 0.9238964050818229
+    }
+  },
+  "dataset": "dent_Dent",
+  "loss": "1 - mean IoU (train split)",
+  "salib_version": "1.5.1",
+  "n_train_images": 14,
+  "n_test_images": 9
+}
