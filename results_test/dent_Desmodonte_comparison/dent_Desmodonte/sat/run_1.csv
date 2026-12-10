@@ -42,3 +42,6 @@ score: 0.0
 >> 18789 DistanceTransformAndThresh(MorphGradient(AbsoluteDifference2(Laplacian(X4), X4)))
 9000 4123
 10000 4802
+5386,0.19641706483898308
+>> 26602 exp(DistanceTransformAndThresh(RemoveSmallHoles(FluoTopHat(BitwiseOr(X0, Mean(X2, X4))))))
+11000 5480

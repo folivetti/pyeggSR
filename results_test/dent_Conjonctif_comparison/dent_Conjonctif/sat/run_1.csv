@@ -45,3 +45,7 @@ score: 0.0
 >> 7230 FillHoles(ThresholdOtsu(MorphTopHat(X1)))
 4000 2163
 5000 2743
+6000 3224
+7000 3586
+3732,0.4604449289877402
+>> 18305 log(MorphTopHat((Mean(MorphTopHat(X2), X4)) - (X4)))
