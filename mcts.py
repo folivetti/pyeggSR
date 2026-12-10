@@ -55,7 +55,7 @@ newnode.rewards = [0.3]
 def select(node):
     current_node = node
     path = []
-    eids = node.eids
+    eids = list(node.eids)  # copy: never mutate node.eids (the global list) below
     while current_node.children and len(path) < MAX_NODES-3:
         total_simulations = sum(child.visits for child in current_node.children)
         uct_scores = [child.uct_score(total_simulations) for child in current_node.children]
@@ -97,15 +97,14 @@ def simulation(node, eids, imgs, masks):
         op = np.random.choice(operators)
         field_values = {}
         for f in fields(op):
-            field_values[f.name] = np.random.choice(eids)
+            field_values[f.name] = np.random.choice(eids_copy)
         new_op = op(**field_values)
         new_eid = egraph.add(new_op)
 
+        if new_eid in cache_fitness:
+            continue
+        eids_copy.append(new_eid)
         is_out = (len(eids_copy) - N_TERMS) >= MAX_NODES or random.random() < P_OUT
-        if is_out and new_eid not in cache_fitness:
-            eids_copy.append(new_eid)
-        else:
-            is_out = False
     root = new_eid
     score = calc_score(egraph, root, imgs, masks)
     #print("LEN: ", len(eids_copy)-N_TERMS, " SCORE: ", score)
@@ -142,14 +141,14 @@ def calc_score(egraph, root, imgs, masks):
         for img, mask in zip(imgs, masks):
             score += fitness(egraph, root, params, img, mask)
         score /= len(imgs)
-        if score > best_score:
+        if best_params is None or score > best_score:
             best_score = score
             best_params = copy(params)
     #scores = [fitness(egraph, root, params, img, mask) for img, mask in zip(imgs, masks)]
     cache_fitness[root] = best_score
     cache_params[root] = best_params
     count = count + 1
-    return score
+    return best_score
 
 def backpropagation(score, root, path):
     n = root

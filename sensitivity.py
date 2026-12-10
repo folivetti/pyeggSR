@@ -428,8 +428,8 @@ def search_ranges(expr, baseline, bounds, names, mask_high, L0_train, L0_test):
     for j, high in enumerate(mask_high):
         if not high:
             continue
-        lo = int(np.ceil(bounds[j][0]))
-        hi = int(np.floor(bounds[j][1]))
+        lo = min(int(np.ceil(bounds[j][0])), baseline[j])
+        hi = max(int(np.floor(bounds[j][1])), baseline[j])
         for v in range(lo, hi + 1):
             row = list(baseline)
             row[j] = v
@@ -448,8 +448,8 @@ def search_ranges(expr, baseline, bounds, names, mask_high, L0_train, L0_test):
     for j, high in enumerate(mask_high):
         if not high:
             continue
-        lo = int(np.ceil(bounds[j][0]))
-        hi = int(np.floor(bounds[j][1]))
+        lo = min(int(np.ceil(bounds[j][0])), baseline[j])
+        hi = max(int(np.floor(bounds[j][1])), baseline[j])
         b = baseline[j]
 
         def ok(v):

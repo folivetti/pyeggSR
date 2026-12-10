@@ -4,8 +4,8 @@ from roifile import ImagejRoi
 import numpy as np 
 import os 
 
-TRAIN_SCALE = 0.1
-TEST_SCALE = 0.1
+TRAIN_SCALE = 0.25
+TEST_SCALE = 1.0
 
 def _read_inputs(input_filename, isTest=False):
     scale = TEST_SCALE if isTest else TRAIN_SCALE
@@ -39,6 +39,8 @@ def _read_mask(roi_filename, img_size, isTest=False):
         mask = cv2.imread(roi_filename)
         if mask is None:
             raise FileNotFoundError(f"Could not read mask image: {roi_filename}")
+    else:
+        raise ValueError(f"Unsupported mask format: {roi_filename}")
 
     if mask.max() <= 1.0:
         mask = mask * 255

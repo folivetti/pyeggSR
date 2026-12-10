@@ -341,10 +341,12 @@ def summarize(runs):
         raw_p[o] = p
     # Holm-Bonferroni correction over the 2 challenger comparisons
     ordered = sorted(raw_p, key=raw_p.get)
+    running = 0.0
     for i, o in enumerate(ordered):
-        comparisons[o]["wilcoxon_p_holm"] = float(
-            min(1.0, raw_p[o] * (len(ordered) - i))
-        )
+        # Holm adjusted p-values must be monotone in rank: take the
+        # cumulative max over the step-down multipliers
+        running = max(running, min(1.0, raw_p[o] * (len(ordered) - i)))
+        comparisons[o]["wilcoxon_p_holm"] = float(running)
 
     # ranking stability: order of expressions under each tuner
     rank_orders = {}
@@ -518,7 +520,8 @@ def fd_check():
     for eid in ["dent_Dent_01", "dent_Dent_03", "dent_Dent_06", "dent_Dent_10"]:
         e = mask["expressions"][eid]
         expr = sens.parse_expr(e["expr_str"])
-        dims = [j for j, m in enumerate(e["mask_high"]) if m]
+        dims = [j for j, m in enumerate(e["mask_high"])
+                if m and e["range"] is not None and e["range"][j] is not None]
         lo = np.array([e["range"][j][0] for j in dims], float)
         hi = np.array([e["range"][j][1] for j in dims], float)
         base = e["baseline"]

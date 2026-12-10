@@ -33,9 +33,10 @@ from rules_image import APPROX_RULES, EXACT_RULES
 def load_benchmark_images(dataset: str, count: int):
     manifest = Path("datasets") / dataset / "dataset.csv"
     frame = pd.read_csv(manifest, sep=";")
-    labels = [column for column in frame.columns if "Label" in column]
+    labels = [column for column in frame.columns
+              if column.lower().startswith("label")]
     if not labels:
-        raise ValueError(f"{manifest} has no 'Label' columns")
+        raise ValueError(f"{manifest} has no label columns")
     frame = frame.loc[frame["set"] == "training"].head(count)
     if frame.empty:
         raise ValueError(f"{manifest} has no training rows")

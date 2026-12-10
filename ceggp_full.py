@@ -158,14 +158,14 @@ def calc_score(egraph, root, imgs, masks):
         for img, mask in zip(imgs, masks):
             score += fitness(egraph, root, params, img, mask)
         score /= len(imgs)
-        if score > best_score:
+        if best_params is None or score > best_score:
             best_score = score
             best_params = copy(params)
     #scores = [fitness(egraph, root, params, img, mask) for img, mask in zip(imgs, masks)]
     cache_fitness[root] = best_score
     cache_params[root] = best_params
     count = count + 1
-    return score
+    return best_score
 
 def calc_test_score(egraph, imgs, masks):
     # root is the key of the greatest value in cache_fitness 

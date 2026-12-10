@@ -14,6 +14,7 @@ from rules_image import APPROX_RULES, EXACT_RULES
 import cv2 
 import random
 import argparse
+import json
 import time
 from dataclasses import dataclass, fields, is_dataclass
 from copy import copy 
@@ -29,8 +30,8 @@ cache_params = []
 cache_equivalent_fitness = []
 canonical_expr_cache = {}
 compiled_expr_cache = {}
-RULE_MODE = "exact"
-ACTIVE_RULES = EXACT_RULES
+RULE_MODE = "none"
+ACTIVE_RULES = []
 DATASET_NAME = None
 SATURATION_SECONDS = 0.0
 SATURATION_CALLS = 0
@@ -194,7 +195,8 @@ def check_novelty(egraph, old_eids, column, outs, new_enode, active):
             return True 
         old_eid = old_eids[d][0]
         new_eid = egraph.hashcon[n]
-        replacements[old_eid] = new_eid
+        if old_eid != new_eid:
+            replacements[old_eid] = new_eid
         if d in outs:
             if output_is_new(d, new_eid):
                 return True
@@ -275,7 +277,9 @@ def mutate_edge(egraph, eids, outs):
     return mutation(egraph, eids, outs, atNode=False)
     
 def mutate_out(egraph, eids, outs):
-    ix = np.random.choice(len(outs))
+    # Preserve the original single-output RNG path; the historical code
+    # selected an output column directly without first sampling its index.
+    ix = 0 if len(outs) == 1 else np.random.choice(len(outs))
     outs[ix] = np.random.choice(len(eids)-1)+1
     root = eids[outs[ix]][0]
     if root in cache_fitness[ix] and DEBUG:
@@ -334,14 +338,7 @@ def calc_score(egraph, roots, imgs, masks, recalc=False):
         if expr_key is not None:
             compiled_expr_cache.pop(expr_key, None)
     count += len(roots) - noeval
-    scores.sort(reverse = True)
-    fit = 0
-    div = 0
-    for i in range(len(scores)):
-        fit += scores[i] * (i+1) * (i+1)
-        div += (i+1)*(i+1)
-    fit = fit / div
-    return fit
+    return float(np.mean(scores))
 
 def calc_test_score(egraph, imgs, masks):
     # root is the key of the greatest value in cache_fitness 
@@ -373,13 +370,7 @@ def calc_test_score(egraph, imgs, masks):
         if expr is not None:
             compiled_expr_cache.pop(showTree(expr), None)
         ix += 1
-    scores.sort(reverse = True)
-    fit = 0
-    div = 0
-    for i in range(len(scores)):
-        fit += scores[i] * (i+1) * (i+1)
-        div += (i+1)*(i+1)
-    return fit / div
+    return float(np.mean(scores))
 
 def step(egraph, eids, outs, imgs, masks, best_score, it, p_node = 0.25, p_edge = 0.5, p_accept = 0.0):
     global count
@@ -403,15 +394,11 @@ def step(egraph, eids, outs, imgs, masks, best_score, it, p_node = 0.25, p_edge 
 
     roots = [eids[out][0] for out in outs] # [v[0] for k,v in eids.items() if len(v)>0 and k <= d]
     score = calc_score(egraph, roots, imgs, masks, recalc)
-    if score >= best_score: # or out != orig_out:
-        if score >= best_score:
-            #if count > old_count:
-            print(f"{count},{score}")
-            #print(f"New best score: {score} at iteration {it} with {count} evaluations")
-            for root in roots:
-                print(">>", root, showEGraph(egraph, root))
-        #if score > best_score or egraph.map_class[egraph.find(root)].height <= egraph.map_class[egraph.find(max(cache_fitness, key=cache_fitness.get))].height:
-            best_score = score
+    if score >= best_score and outs != orig_outs:
+        print(f"{count},{score}")
+        for root in roots:
+            print(">>", root, showEGraph(egraph, root))
+        best_score = score
     if score < best_score and np.random.random() >= p_accept:
         return egraph, orig_eids, best_score, orig_outs
     return egraph, eids, best_score, outs
@@ -487,22 +474,28 @@ def test_evo(n_nodes, p_node, p_edge, n_evals, max_iter, dataset=None):
 
     # for iteration in range(1000):
     iteration = 0 
-    last_restart = 0
     #while count < 5000 and iteration < 5550:
     while count < n_evals and iteration < max_iter:
-        if last_restart > 10000:
-            egraph, eids, outs = get_fst_rnd_egraph(n_nodes, n_outputs, egraph)
-            last_restart = 0
-            best_score = 0.0
-        else:
-            old_score = best_score
-            egraph, eids, best_score, outs = step(egraph, eids, outs, imgs, masks, best_score, iteration, p_node, p_edge)
-            last_restart += 1 if best_score == old_score else 0
+        egraph, eids, best_score, outs = step(egraph, eids, outs, imgs, masks, best_score, iteration, p_node, p_edge)
         iteration += 1
         if iteration % 1000 == 0:
             print(iteration, count)
-    roots = [max(c, key=lambda k: sum(c.get(k))) for c in cache_fitness]
-    best_score = calc_score(egraph, roots, imgs, masks)
+    final_roots = [
+        max(output_cache, key=lambda root: sum(output_cache[root]))
+        for output_cache in cache_fitness
+    ]
+    for ix, root in enumerate(final_roots):
+        expr = (
+            canonicalize_root(egraph, root)
+            if RULE_MODE != "none"
+            else egraph_to_expr(egraph, root)
+        )
+        print("FINAL_MODEL " + json.dumps({
+            "output": ix,
+            "root": int(root),
+            "expr": showTree(expr),
+            "params": list(map(int, cache_params[ix][root])),
+        }))
     # Must stay above the two score lines: parse.sh reads the last line as the
     # test score and the second-to-last as the training score.
     if RULE_MODE != "none":
@@ -531,15 +524,15 @@ if __name__ == "__main__":
     parser.add_argument(
         "--rules",
         choices=("none", "exact", "exact+approx"),
-        default="exact",
-        help="rewrite rules to use (default: exact)",
+        default="none",
+        help="rewrite rules to use (default: none, matching the original runs)",
     )
     parser.add_argument("--seed", type=int, default=None)
-    parser.add_argument("--nodes", type=int, default=100)
-    parser.add_argument("--p-node", type=float, default=0.3)
-    parser.add_argument("--p-edge", type=float, default=0.6)
-    parser.add_argument("--evals", type=int, default=5000)
-    parser.add_argument("--max-iter", type=int, default=40000)
+    parser.add_argument("--nodes", type=int, default=20)
+    parser.add_argument("--p-node", type=float, default=0.5)
+    parser.add_argument("--p-edge", type=float, default=0.3)
+    parser.add_argument("--evals", type=int, default=50000)
+    parser.add_argument("--max-iter", type=int, default=200000)
     args = parser.parse_args()
 
     DATASET_NAME = args.dataset

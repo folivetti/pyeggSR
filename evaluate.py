@@ -80,8 +80,7 @@ def gabor_kernel(ksize, theta, sigma):
 def compute_iou(y_true, y_pred):
     # MetricIOU
     _y_true = y_true
-    _y_pred = y_pred
-    _y_pred[_y_pred > 0] = 1
+    _y_pred = np.where(y_pred > 0, 1, y_pred)
     if np.sum(_y_true) == 0:
         _y_true = 1 - _y_true
         _y_pred = 1 - _y_pred
@@ -535,7 +534,9 @@ def f_square(args, const_params):
 
 
 def f_exp(args, const_params):
-	return (cv2.exp((args[0] / 255.0).astype(np.float32)) * 255).astype(np.uint8)
+	x = (args[0] / 255.0).astype(np.float32)
+	# exp([0, 1]) is [1, e]; map it monotonically back into uint8 range.
+	return (((cv2.exp(x) - 1.0) / (np.e - 1.0)) * 255).astype(np.uint8)
 
 def f_log(args, const_params):
 	return np.log1p(args[0]).astype(np.uint8)
@@ -552,14 +553,17 @@ def f_gaussian_blur(args, const_params):
 	return cv2.GaussianBlur(args[0], (ksize, ksize), 0)
 
 def f_laplacian(args, const_params):
-	return cv2.Laplacian(args[0], cv2.CV_64F).astype(np.uint8)
+	response = cv2.Laplacian(args[0], cv2.CV_64F)
+	return np.clip(response, 0, 255).astype(np.uint8)
 
 
 def f_sobel(args, const_params):
 	ksize = correct_ksize(const_params[0])
 	if const_params[1] < 128:
-		return cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize).astype(np.uint8)
-	return cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize).astype(np.uint8)
+		response = cv2.Sobel(args[0], cv2.CV_64F, 1, 0, ksize=ksize)
+	else:
+		response = cv2.Sobel(args[0], cv2.CV_64F, 0, 1, ksize=ksize)
+	return np.clip(response, 0, 255).astype(np.uint8)
 
 
 def f_robert_cross(args, const_params):
@@ -585,7 +589,10 @@ def f_gabor_filter(args, const_params):
 def f_absolute_difference(args, const_params):
 	ksize = correct_ksize(const_params[0])
 	image = args[0].copy()
-	return image - cv2.GaussianBlur(image, (ksize, ksize), 0) + const_params[1]
+	blurred = cv2.GaussianBlur(image, (ksize, ksize), 0)
+	# Preserve the signed local residual, but avoid uint8 modulo wraparound.
+	residual = image.astype(np.int16) - blurred.astype(np.int16)
+	return np.clip(residual + int(const_params[1]), 0, 255).astype(np.uint8)
 
 def f_absolute_difference2(args, const_params):
     return 255 - cv2.absdiff(args[0], args[1])
@@ -596,13 +603,15 @@ def f_fluo_top_hat(args, const_params):
 	kur = np.mean(kurtosis(img, fisher=True))
 	skew1 = np.mean(skew(img))
 	if kur > 1 and skew1 > 1:
-		p2, p98 = np.percentile(img, (15, 99.5), interpolation="linear")
+		p2, p98 = np.percentile(img, (15, 99.5))
 	else:
-		p2, p98 = np.percentile(img, (15, 100), interpolation="linear")
+		p2, p98 = np.percentile(img, (15, 100))
 	# rescale intensity
 	output_img = np.clip(img, p2, p98)
 	if p98 - p2 == 0:
-		return (output_img * 255).astype(np.uint8)
+		# flat image: the rescale below would divide by zero and every pixel
+		# sits at the bottom of the window (the v == 0 case returned zeros)
+		return np.zeros_like(output_img, dtype=np.uint8)
 	output_img = (output_img - p2) / (p98 - p2) * 255
 	return output_img.astype(np.uint8)
 
@@ -756,15 +765,13 @@ def f_kirsch(args, const_params):
         for kernel in KERNEL_KIRSCH_COMPASS
     ]
     res = np.max(compass_gradients, axis=0)
-    res[res > 255] = 255
-    return res.astype(np.uint8)
+    return np.clip(res, 0, 255).astype(np.uint8)
 
 def f_embossing(args, const_params):
     x = args[0].copy()
     x = x.astype(np.uint8)
     res = cv2.filter2D(x, ddepth=cv2.CV_32F, kernel=KERNEL_EMBOSS)
-    res[res > 255] = 255
-    return res.astype(np.uint8)
+    return np.clip(res, 0, 255).astype(np.uint8)
 
 def f_normalization(args, const_params):
     return cv2.normalize(args[0],  None, 0, 255, cv2.NORM_MINMAX)

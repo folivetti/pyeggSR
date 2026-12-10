@@ -260,8 +260,7 @@ def getBest(costFun, egraph, eclassId):
 def runEqSat(egraph, scheduler, rules):
     rule_sched = {}
     for i in range(30):
-        old_map_class = egraph.map_class
-        old_hashcon = egraph.hashcon
+        egraph.changed = False
         db = DataBase(egraph)
 
         # step 1: match the rules
@@ -275,22 +274,21 @@ def runEqSat(egraph, scheduler, rules):
             applyMatch(egraph, *match)
         egraph.rebuild()
 
-        new_map_class = egraph.map_class
-        new_hashcon = egraph.hashcon
-        # if nothing changed, just return
-        if (new_map_class == old_map_class) and (new_hashcon == old_hashcon):
+        # if the round added no e-nodes and performed no merges, we are done
+        if not egraph.changed:
             return egraph
     return egraph
 
 
 def matchWithScheduler(db, i, rule_sched, j, rule):
     # if the rule is banned inside the scheduler, do not return any matches
-    if j in rule_sched and rule_sched[j] <= i:
+    if j in rule_sched and rule_sched[j] >= i:
         return []
     # find the matches and ban the rule for 5 iterations
     # this should be customized by the scheduler parameter
     matches = ematch(db, rule.source)
-    rule_sched[j] = i + 5
+    if matches:
+        rule_sched[j] = i + 5
     return [(rule, match) for match in matches]
 
 

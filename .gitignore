@@ -127,3 +127,10 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Local study inputs, checked-out upstream baselines, and generated outputs
+.DS_Store
+/baselines/pyCGP/
+/baselines/w2s/
+/datasets/w2s/
+/reports/studies*/

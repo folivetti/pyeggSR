@@ -3,7 +3,7 @@
 START=${1:?Usage: run_ceggp.sh START END DATASET [RULES]}
 END=${2:?Usage: run_ceggp.sh START END DATASET [RULES]}
 DATASET=${3:?Usage: run_ceggp.sh START END DATASET [RULES]}
-RULES=${4:-exact}
+RULES=${4:-none}
 
 mkdir -p "results_test/${DATASET}"
 

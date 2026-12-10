@@ -1,0 +1,3 @@
+mahotas
+scikit-image
+roifile

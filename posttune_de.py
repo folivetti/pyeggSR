@@ -1,39 +1,41 @@
 """
 posttune_de.py - post-CGP constant tuning with Differential Evolution.
 
-Takes the final expressions of a ceggp run (a run log printed by ceggp.py) or
-a bare expression string, and tunes their numeric constants with DE - the
-challenger from the optimizer benchmark, using the best configuration found
-by de_config_search.py ('currenttobest1bin') - against the loss "1 - mean IoU"
-(train split).
+Takes final models from a ceggp run log or a bare expression string, and tunes
+their numeric constants with DE - the challenger from the optimizer benchmark,
+using the best configuration found by de_config_search.py
+('currenttobest1bin') - against the loss "1 - mean IoU" (train split).
 
-Multi-output datasets (e.g. 'dent' with 6 labels) are supported: ceggp prints
-every improvement as a block of one '>> <root> <expr>' line per output label
-(in label order), and this script tunes the final expression of EVERY output,
-each against its own label mask.
+Multi-output datasets (e.g. 'dent' with 6 labels) are supported. New ceggp
+logs contain one ``FINAL_MODEL`` JSON record per output with its exact
+evaluated parameters; older logs fall back to the last complete block of
+``>> <root> <expr>`` lines and use a seeded parameter vector when the original
+constants were not recorded.
 
 If an expression is one of the sensitivity_mask.json entries, only its
 mask_high constants are tuned, inside their recommended `range` bounds,
 starting from the recorded baseline (this is the benchmarked configuration).
-Otherwise all constant slots are tuned in the full domain [0, 255] starting
-from a seeded random vector (mirroring ceggp.calc_score; run logs do not store
-the constants CGP used).
+Otherwise all constant slots are tuned in the full domain [0, 255]. If the
+input log contains the evolved parameter vector, tuning starts from it;
+otherwise it uses a seeded random vector.
 
 Usage:
-    /usr/local/anaconda3/bin/python3 posttune_de.py results_test/dent/run_7.csv
-    /usr/local/anaconda3/bin/python3 posttune_de.py "<expression string>" [dataset] [seed] [budget]
+    python posttune_de.py results_test/dent/run_7.csv --budget 300
+    python posttune_de.py "<expression string>" dent_Dent 42 300
+    python posttune_de.py reports/studies/<id>/logs/dent_Dent__segmentation__pyegg__0.log
 
 Arguments:
-    log-or-expr : run log path or expression string (required)
-    dataset     : dataset directory under datasets/ (default: inferred from
-                  the log path, else "dent_Dent")
-    seed        : random seed for the DE start point/RNG (default: 42)
-    budget      : loss evaluations per output (default: 300)
+    input       : run log path or quoted expression string
+    dataset     : optional dataset override (also available as --dataset)
+    seed        : optional DE RNG seed (also available as --seed; default 42)
+    budget      : loss evaluations per output (also available as --budget; default 300)
+    --json-out  : optionally save tuned constants and before/after scores
 
 A bare expression string is tuned against output label 1 (the only label of
 single-output datasets).
 """
 
+import argparse
 import json
 import os
 import sys
@@ -47,29 +49,60 @@ import de_config_search as dsc
 import sensitivity as sens
 
 
-def parse_log_exprs(path):
-    """Final expression per output label of a ceggp run log.
+def parse_log_models(path, expected_count=None):
+    """Read final phenotype + exact evaluated parameter vector from a run log.
 
-    ceggp prints every improvement as a block of n_outputs '>> <root> <expr>'
-    lines in output-label order, so the k-th line of the last block is the
-    final expression of label k.
+    New logs have explicit ``FINAL_MODEL`` JSON records. Older logs fall back
+    to the last complete block of ``>> <root> <expr>`` lines; their original
+    random constant vector was not recorded and must be reconstructed.
     """
-    final, block = [], []
+    models, blocks, block = [], [], []
     with open(path) as fh:
         for line in fh:
             line = line.strip()
+            if line.startswith("FINAL_MODEL "):
+                try:
+                    models.append(json.loads(line[len("FINAL_MODEL "):]))
+                except json.JSONDecodeError as exc:
+                    raise ValueError(f"invalid FINAL_MODEL record in {path}") from exc
+                continue
             if line.startswith(">> "):
                 parts = line.split(maxsplit=2)
                 if len(parts) == 3 and not parts[2].startswith("score:"):
                     block.append(parts[2])
                 continue
             if block:
-                final, block = block, []
+                blocks.append(block)
+                block = []
     if block:
-        final = block
-    if not final:
-        raise SystemExit(f"no '>> <root> <expr>' line found in {path}")
-    return final
+        blocks.append(block)
+    if models:
+        models.sort(key=lambda item: int(item.get("output", 0)))
+        if expected_count is not None and len(models) != expected_count:
+            raise ValueError(
+                f"{path}: found {len(models)} FINAL_MODEL records, expected "
+                f"{expected_count}"
+            )
+        return models
+
+    if expected_count is not None:
+        complete = [b for b in blocks if len(b) == expected_count]
+        if not complete:
+            raise ValueError(
+                f"{path}: no complete expression block for "
+                f"{expected_count} outputs"
+            )
+        block = complete[-1]
+    elif blocks:
+        block = blocks[-1]
+    else:
+        raise ValueError(f"no final model or '>> <root> <expr>' block in {path}")
+    return [{"expr": expr, "params": None} for expr in block]
+
+
+def parse_log_exprs(path):
+    """Backward-compatible helper returning only expressions."""
+    return [model["expr"] for model in parse_log_models(path)]
 
 
 def load_splits(dataset):
@@ -84,11 +117,17 @@ def load_splits(dataset):
 
 def infer_dataset(path):
     parent = os.path.basename(os.path.dirname(os.path.abspath(path)))
-    return parent if os.path.isdir(os.path.join("datasets", parent)) else sens.DATASET
+    if os.path.isdir(os.path.join("datasets", parent)):
+        return parent
+    # Study-runner logs are stored as <dataset>__<task>__<method>__<seed>.log.
+    filename_dataset = os.path.basename(path).split("__", 1)[0]
+    if os.path.isdir(os.path.join("datasets", filename_dataset)):
+        return filename_dataset
+    return sens.DATASET
 
 
 def tune_one(expr_str, label, n_labels, base_dataset, seed, budget,
-             train_split, test_split):
+             train_split, test_split, initial_params=None):
     expr = sens.parse_expr(expr_str)
     n_params = ceggp.count_expr_params(expr)
 
@@ -102,88 +141,140 @@ def tune_one(expr_str, label, n_labels, base_dataset, seed, budget,
              if e.get("expr_str") == expr_str), None
         )
     rng = np.random.default_rng(seed)
-    if known:
-        base_full = list(known["baseline"])
-        dims = [j for j, h in enumerate(known["mask_high"])
-                if h and known["range"][j] and known["range"][j][1] > known["range"][j][0]]
-        lo = [int(known["range"][j][0]) for j in dims]
-        hi = [int(known["range"][j][1]) for j in dims]
-        note = f"mask entry: {len(dims)}/{n_params} high constants in range bounds"
+    if initial_params is not None:
+        base_full = list(map(int, initial_params))
+        if len(base_full) != n_params:
+            raise ValueError(
+                f"output {label + 1}: logged {len(base_full)} constants, "
+                f"expression has {n_params}"
+            )
+    elif known:
+        base_full = list(map(int, known["baseline"]))
     else:
         base_full = [int(v) for v in rng.integers(0, 256, size=n_params)]
+    if len(base_full) != n_params:
+        raise ValueError(
+            f"output {label + 1}: baseline has {len(base_full)} constants, "
+            f"expression has {n_params}"
+        )
+
+    if known:
+        ranges = known.get("range") or []
+        high_mask = known.get("mask_high") or []
+        dims = [
+            j for j in range(min(n_params, len(high_mask), len(ranges)))
+            if high_mask[j] and ranges[j] is not None
+            and len(ranges[j]) == 2 and int(ranges[j][1]) > int(ranges[j][0])
+        ]
+        lo = [int(ranges[j][0]) for j in dims]
+        hi = [int(ranges[j][1]) for j in dims]
+        note = f"mask entry: tuning {len(dims)}/{n_params} high constants"
+    else:
         dims = list(range(n_params))
         lo = [0] * n_params
         hi = [255] * n_params
-        note = f"unknown expression: all {n_params} constants in [0, 255]"
-    x0 = [base_full[j] for j in dims]
+        note = f"unknown expression: tuning all {n_params} constants in [0, 255]"
+    x0 = [
+        min(max(base_full[j], lo[d]), hi[d])
+        for d, j in enumerate(dims)
+    ]
 
-    # objective/evaluation: same loss and penalty as the benchmark
-    B.BUDGET = budget
     B._W["train"], B._W["test"] = train_split, test_split
-    obj, st, _curve = B.make_objective(expr, base_full, dims, lo, hi)
-
     loss_before = sens._loss_on(expr, base_full, B._W["train"])
     test_before = sens._loss_on(expr, base_full, B._W["test"])
-    t0 = time.time()
-    try:
-        dsc.run_de_cfg(obj, x0, lo, hi, seed, dsc.BEST_DE_CFG)
-    except B.BudgetExceeded:
-        pass
-    wall = time.time() - t0
-
     tuned = list(base_full)
-    if st["best_x"] is not None:
-        for d, j in enumerate(dims):
-            tuned[j] = st["best_x"][d]
+    n_evals = n_failed = violations = 0
+    best_loss = loss_before
+    wall = 0.0
+    if dims and budget > 0:
+        # objective/evaluation: same loss and penalty as the benchmark
+        B.BUDGET = budget
+        B._W["train"], B._W["test"] = train_split, test_split
+        obj, st, _curve = B.make_objective(expr, base_full, dims, lo, hi)
+        t0 = time.time()
+        try:
+            dsc.run_de_cfg(obj, x0, lo, hi, seed, dsc.BEST_DE_CFG)
+        except B.BudgetExceeded:
+            pass
+        wall = time.time() - t0
+        n_evals, n_failed = st["n"], st["failed"]
+        violations = st["violations"]
+        # Never replace the incumbent with a worse candidate (e.g. if its
+        # logged constants lie outside the sensitivity bounds and x0 clips).
+        if st["best"] < loss_before and st["best_x"] is not None:
+            best_loss = float(st["best"])
+            for d, j in enumerate(dims):
+                tuned[j] = st["best_x"][d]
     test_after = sens._loss_on(expr, tuned, B._W["test"])
 
     print(f"output {label + 1}/{n_labels}: {expr_str}")
     print(f"dataset:    {base_dataset}   ({note})")
     print(f"constants:  {base_full} -> {tuned}")
-    print(f"train loss: {loss_before:.6f} -> {st['best']:.6f}")
+    print(f"train loss: {loss_before:.6f} -> {best_loss:.6f}")
     print(f"test  loss: {test_before:.6f} -> {test_after:.6f}")
-    print(f"DE: seed={seed} budget={budget} evals={st['n']} "
-          f"failed={st['failed']} bound_violations={st['violations']} "
+    print(f"DE: seed={seed} budget={budget} evals={n_evals} "
+          f"failed={n_failed} bound_violations={violations} "
           f"wall={wall:.1f}s")
     print()
+    return {
+        "output": label,
+        "expression": expr_str,
+        "constants_before": base_full,
+        "constants_after": tuned,
+        "train_loss_before": float(loss_before),
+        "train_loss_after": float(best_loss),
+        "test_loss_before": float(test_before),
+        "test_loss_after": float(test_after),
+        "seed": seed,
+        "budget": budget,
+        "evals": int(n_evals),
+        "note": note,
+    }
 
 
 def main():
-    if len(sys.argv) < 2:
-        raise SystemExit(__doc__)
-    arg = sys.argv[1]
-    looks_like_path = ("/" in arg or os.sep in arg
-                       or arg.endswith((".csv", ".log", ".txt")))
-    if os.path.exists(arg):
-        expr_strs = parse_log_exprs(arg)
-        dataset = infer_dataset(arg)
-    elif looks_like_path:
-        # a path-looking argument must never be parsed as an expression:
-        # "a/b/c.csv" is valid Python division and fails confusingly.
-        raise SystemExit(
-            f"posttune_de.py: run log not found: {arg}\n"
-            "Generate one first, e.g.:\n"
-            "    ./run_ceggp.sh <seed> <seed> <dataset> [rules] [evals]\n"
-            "(the final expressions are the last '>> <root> <expr>' block of "
-            "the log),\nor pass an expression string instead of a path."
-        )
-    else:
-        expr_strs = [arg]
-        dataset = sens.DATASET
-    if len(sys.argv) > 2:
-        dataset = sys.argv[2]
-    seed = int(sys.argv[3]) if len(sys.argv) > 3 else B.MASTER_SEED
-    budget = int(sys.argv[4]) if len(sys.argv) > 4 else B.BUDGET
-
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", help="run log path or quoted expression")
+    parser.add_argument("legacy_dataset", nargs="?")
+    parser.add_argument("legacy_seed", nargs="?", type=int)
+    parser.add_argument("legacy_budget", nargs="?", type=int)
+    parser.add_argument("--dataset", dest="dataset")
+    parser.add_argument("--seed", type=int)
+    parser.add_argument("--budget", type=int)
+    parser.add_argument("--json-out")
+    args = parser.parse_args()
+    arg = args.input
+    is_log = os.path.isfile(arg)
+    if not is_log and arg.endswith((".csv", ".log", ".txt")):
+        raise SystemExit(f"run log not found: {arg}")
+    dataset = args.dataset or args.legacy_dataset or (
+        infer_dataset(arg) if is_log else sens.DATASET
+    )
+    seed = args.seed if args.seed is not None else (
+        args.legacy_seed if args.legacy_seed is not None else B.MASTER_SEED
+    )
+    budget = args.budget if args.budget is not None else (
+        args.legacy_budget if args.legacy_budget is not None else B.BUDGET
+    )
+    if budget < 1:
+        parser.error("--budget must be positive")
     train_all, test_all = load_splits(dataset)
-    for label, expr_str in enumerate(expr_strs):
-        if label >= len(train_all):
-            raise SystemExit(
-                f"{arg}: {len(expr_strs)} final expressions but dataset "
-                f"'{dataset}' has {len(train_all)} labels")
-        tune_one(expr_str, label, len(expr_strs), dataset, seed, budget,
-                 train_all[min(label, len(train_all) - 1)],
-                 test_all[min(label, len(test_all) - 1)])
+    if is_log:
+        models = parse_log_models(arg, expected_count=len(train_all))
+    else:
+        models = [{"expr": arg, "params": None}]
+    if len(models) > len(train_all):
+        raise SystemExit(f"{arg}: too many outputs for dataset {dataset!r}")
+
+    results = []
+    for label, model in enumerate(models):
+        results.append(tune_one(
+            model["expr"], label, len(models), dataset, seed, budget,
+            train_all[label], test_all[label], model.get("params"),
+        ))
+    if args.json_out:
+        with open(args.json_out, "w") as fh:
+            json.dump(results, fh, indent=2)
 
 
 if __name__ == "__main__":
