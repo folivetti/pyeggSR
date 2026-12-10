@@ -60,3 +60,9 @@ score: 0.0
 14000 5792
 15000 6132
 16000 6502
+17000 6939
+7176,0.4711214266515391
+>> 40550 Min((X1) + ((X3) + (X5)), (Mean(AbsoluteDifference2((X1) + ((X3) + (X5)), X4), ThresholdOtsu(MorphTopHat(X2)))) - (AbsoluteDifference2((X1) + ((X3) + (X5)), X4)))
+7177,0.4727116470437931
+>> 40543 (Mean(AbsoluteDifference2((X1) + ((X3) + (X5)), X4), ThresholdOtsu(MorphTopHat(X2)))) - (AbsoluteDifference2((X1) + ((X3) + (X5)), X4))
+18000 7544

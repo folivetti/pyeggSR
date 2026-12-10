@@ -53,3 +53,6 @@ score: 0.0
 >> 21482 Dilate(DistanceTransformAndThresh(BitwiseXor(X5, X0)))
 4697,0.5828809938627569
 >> 21482 Dilate(DistanceTransformAndThresh(BitwiseXor(X5, X0)))
+8000 5113
+9000 5490
+10000 5842
