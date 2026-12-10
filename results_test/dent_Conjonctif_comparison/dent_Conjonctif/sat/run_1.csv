@@ -37,3 +37,10 @@ score: 0.0
 1000 693
 2000 1083
 3000 1524
+1728,0.4126664373760836
+>> 6812 FillHoles(ThresholdOtsu(MorphTopHat(BitwiseAnd(X0, FillHoles(X0)))))
+1772,0.4197301540169935
+>> 698 ThresholdOtsu(MorphTopHat(X1))
+1796,0.436198054027667
+>> 7230 FillHoles(ThresholdOtsu(MorphTopHat(X1)))
+4000 2163

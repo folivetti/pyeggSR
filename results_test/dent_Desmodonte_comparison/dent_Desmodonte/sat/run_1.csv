@@ -37,3 +37,7 @@ score: 0.0
 >> 8634 Kirsch(Threshold(RobertCross(Mean(Mean(X3, X3), BinaryInRange(X2)))))
 6000 2077
 7000 2764
+8000 3446
+3451,0.15184100388375
+>> 18789 DistanceTransformAndThresh(MorphGradient(AbsoluteDifference2(Laplacian(X4), X4)))
+9000 4123
