@@ -1,0 +1,22 @@
+Function set: old_new
+Training image scale: 0.2
+score: 0.13589190215850241
+>> 19 Sobel(X1)
+6,0.16346600850451293
+>> 10 AbsoluteDifference(FillHoles(X0))
+10,0.16346600850451293
+>> 6 RemoveSmallHoles(X5)
+19,0.16667217436023532
+>> 24 Min(X4, SquareRoot(X0))
+53,0.16828493329676056
+>> 128 Kirsch(Embossing(X5))
+113,0.183942605209696
+>> 351 MorphTopHat(X3)
+131,0.19966890811416246
+>> 395 RobertCross(AbsoluteDifference(X5))
+141,0.20416992006489468
+>> 451 FluoTopHat(X4)
+182,0.2167676657557709
+>> 574 RobertCross(Square(X3))
+184,0.24677276455712951
+>> 568 Kirsch(Denoizing(X2))

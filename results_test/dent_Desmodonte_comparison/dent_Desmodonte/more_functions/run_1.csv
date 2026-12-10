@@ -90,3 +90,50 @@ score: 0.03480026353337469
 38000 22774
 39000 23464
 40000 23970
+41000 24295
+42000 24570
+43000 25124
+44000 25579
+45000 26085
+46000 26404
+47000 26614
+48000 26754
+49000 26908
+50000 27496
+51000 27851
+52000 28083
+53000 28264
+54000 28398
+55000 28522
+56000 28633
+57000 28736
+58000 28846
+59000 28969
+60000 29054
+61000 29156
+62000 29255
+63000 29358
+29366,0.3261434415540658
+>> 225683 Max((BitwiseOr(Canny((FluoTopHat(SquareRoot(X4))) + (X1)), Close(Canny((FluoTopHat(SquareRoot(X4))) + (X1))))) - (ContourArea(BitwiseXor(X4, BitwiseAnd(X2, Min(X2, SquareRoot(X4)))))), BitwiseOr(Canny((FluoTopHat(SquareRoot(X4))) + (X1)), Close(Canny((FluoTopHat(SquareRoot(X4))) + (X1)))))
+29396,0.32671347162586784
+>> 211862 (BitwiseOr(Canny((FluoTopHat(SquareRoot(X4))) + (X1)), Close(Canny((FluoTopHat(SquareRoot(X4))) + (X1))))) - (ContourArea(BitwiseXor(X4, BitwiseAnd(X2, Min(X2, SquareRoot(X4))))))
+64000 29491
+65000 29587
+66000 30147
+67000 30507
+68000 30806
+30993,0.3290175770784099
+>> 235192 FluoTopHat(BitwiseAnd(BitwiseOr(BitwiseNot(Max(FluoTopHat(SquareRoot(X4)), Min(SquareRoot(X4), SquareRoot(X4)))), Canny((FluoTopHat(SquareRoot(X4))) + (X1))), (BitwiseOr(Canny((FluoTopHat(SquareRoot(X4))) + (X1)), Close(Canny((FluoTopHat(SquareRoot(X4))) + (X1))))) - ((Min(SquareRoot(X4), SquareRoot(X4))) - (Min(SquareRoot(X4), SquareRoot(X4))))))
+69000 31039
+70000 31709
+71000 32337
+72000 32962
+73000 33540
+74000 34174
+34282,0.3343593587767327
+>> 252133 MedianBlur(Close(Sharpen(BitwiseOr(Canny((FluoTopHat(SquareRoot(X4))) + (X1)), Close(Canny((FluoTopHat(SquareRoot(X4))) + (X1)))))))
+75000 34786
+76000 35418
+77000 36069
+78000 36693
+79000 37321

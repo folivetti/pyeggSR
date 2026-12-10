@@ -62,3 +62,17 @@ score: 0.0
 28000 16046
 29000 16701
 30000 17375
+31000 17998
+18293,0.6967891078967912
+>> 71052 ThresholdAt1(FillHoles(RemoveSmallObjects(ThresholdOtsu(BitwiseAnd(FluoTopHat((X2) - (X1)), FluoTopHat((X2) - (X1)))))))
+18296,0.7117409529160462
+>> 71053 Square(ThresholdAt1(FillHoles(RemoveSmallObjects(ThresholdOtsu(BitwiseAnd(FluoTopHat((X2) - (X1)), FluoTopHat((X2) - (X1))))))))
+32000 18649
+33000 19246
+34000 19855
+35000 20382
+36000 21052
+37000 21686
+38000 22325
+39000 22929
+40000 23476
