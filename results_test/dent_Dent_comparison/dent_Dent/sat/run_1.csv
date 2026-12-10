@@ -46,3 +46,10 @@ score: 0.0
 3666,0.5290067715370289
 >> 15566 DistanceTransformAndThresh(BitwiseAndMask(BitwiseXor(X5, X0), X4))
 6000 3882
+7000 4562
+4597,0.5709842245677563
+>> 20942 BitwiseAnd(DistanceTransformAndThresh(BitwiseXor(X5, X0)), RemoveSmallObjects(DistanceTransformAndThresh(BitwiseXor(X5, X0))))
+4681,0.5828809938627569
+>> 21482 Dilate(DistanceTransformAndThresh(BitwiseXor(X5, X0)))
+4697,0.5828809938627569
+>> 21482 Dilate(DistanceTransformAndThresh(BitwiseXor(X5, X0)))
