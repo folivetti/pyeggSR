@@ -2,16 +2,34 @@
 set -eu
 
 usage() {
-    echo "Usage: run_comparison.sh START END DATASET [EVALS] [DE_BUDGET] [OUT_DIR]" >&2
+    echo "Usage: run_comparison.sh DATASET [EVALS] [DE_BUDGET] [OUT_DIR]" >&2
+    echo "   or: run_comparison.sh START END DATASET [EVALS] [DE_BUDGET] [OUT_DIR]" >&2
 }
 
-START=${1:?}
-END=${2:?}
-DATASET=${3:?}
-EVALS=${4:-50000}
-DE_BUDGET=${5:-150}
-DEFAULT_OUT="results_test/${DATASET}_comparison"
-OUT_DIR=${6:-$DEFAULT_OUT}
+case "${1:-}" in
+    "")
+        usage
+        exit 2
+        ;;
+    *[!0-9]*)
+        START=1
+        END=30
+        DATASET=$1
+        EVALS=${2:-50000}
+        DE_BUDGET=${3:-150}
+        DEFAULT_OUT="results_test/${DATASET}_comparison"
+        OUT_DIR=${4:-$DEFAULT_OUT}
+        ;;
+    *)
+        START=$1
+        END=${2:?}
+        DATASET=${3:?}
+        EVALS=${4:-50000}
+        DE_BUDGET=${5:-150}
+        DEFAULT_OUT="results_test/${DATASET}_comparison"
+        OUT_DIR=${6:-$DEFAULT_OUT}
+        ;;
+esac
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 cd "$SCRIPT_DIR"
 
@@ -32,6 +50,8 @@ DATASET_OUT="$OUT_DIR/$DATASET"
 mkdir -p "$DATASET_OUT/sat" "$DATASET_OUT/more_functions" "$DATASET_OUT/tuned"
 
 TIME_LOG="$DATASET_OUT/time"
+OLD_FUNCTIONS=old
+NEW_FUNCTIONS=new
 
 run_arm() {
     arm=$1
@@ -64,10 +84,11 @@ run_arm() {
 i=$START
 while [ "$i" -le "$END" ]; do
     # SAT-only baseline using the old function set.
-    run_arm sat exact old "$i"
+    run_arm sat exact "$OLD_FUNCTIONS" "$i"
 
-    # Keep SAT fixed and add the new image operators.
-    run_arm more_functions exact new "$i"
+    # Keep SAT fixed and add denoisers, CLAHE, adaptive thresholding,
+    # LBP/GLCM texture operators, and bilateral filtering.
+    run_arm more_functions exact "$NEW_FUNCTIONS" "$i"
 
     # Expanded grammar -> tuned: paired run seed, with DE over the same model.
     tuned_csv="$DATASET_OUT/tuned/run_${i}_tuned.csv"
