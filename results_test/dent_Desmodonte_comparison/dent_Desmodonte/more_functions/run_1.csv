@@ -137,3 +137,8 @@ score: 0.03480026353337469
 77000 36069
 78000 36693
 79000 37321
+37727,0.3412972257007687
+>> 272297 Close(ThresholdOtsu(Denoizing(Embossing(Canny((FluoTopHat(SquareRoot(X4))) + (X1))))))
+37727,0.35627862323108656
+>> 273498 Open(ThresholdOtsu(Denoizing(Embossing(Canny((FluoTopHat(SquareRoot(X4))) + (X1))))))
+80000 37962

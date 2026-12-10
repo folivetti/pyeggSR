@@ -20,3 +20,16 @@ score: 0.13589190215850241
 >> 574 RobertCross(Square(X3))
 184,0.24677276455712951
 >> 568 Kirsch(Denoizing(X2))
+267,0.2561225897263056
+>> 845 MedianBlur(Laplacian(X3))
+273,0.2838489700282821
+>> 826 Pyr(Canny(X2))
+277,0.30390245201327326
+>> 887 Min(Pyr(Canny(X2)), BitwiseAndMask(X1, X4))
+320,0.33394870031809737
+>> 1035 Close(BitwiseAnd(X0, Canny(X0)))
+380,0.35605453828423694
+>> 1036 Close(Canny(X0))
+708,0.3622411038728965
+>> 2378 Mean(SquareRoot(ThresholdAt1(X1)), GaussianBlur(ContourArea(ThresholdOtsu(X0))))
+1000 724
