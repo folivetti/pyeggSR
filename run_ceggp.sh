@@ -1,9 +1,10 @@
 #!/bin/bash
 
-START=${1:?Usage: run_ceggp.sh START END DATASET [RULES]}
-END=${2:?Usage: run_ceggp.sh START END DATASET [RULES]}
-DATASET=${3:?Usage: run_ceggp.sh START END DATASET [RULES]}
+START=${1:?Usage: run_ceggp.sh START END DATASET [RULES] [EVALS]}
+END=${2:?Usage: run_ceggp.sh START END DATASET [RULES] [EVALS]}
+DATASET=${3:?Usage: run_ceggp.sh START END DATASET [RULES] [EVALS]}
 RULES=${4:-none}
+EVALS=${5:-50000}
 
 mkdir -p "results_test/${DATASET}"
 
@@ -17,5 +18,5 @@ fi
 
 for ((i=START; i<=END; i++));
 do
-	{ "${TIME_CMD[@]}" python ceggp.py "${DATASET}" --rules "${RULES}" --seed "${i}" >> "results_test/${DATASET}/run_${i}.csv"; } 2>> "results_test/${DATASET}/time"
+	{ "${TIME_CMD[@]}" python -u ceggp.py "${DATASET}" --rules "${RULES}" --seed "${i}" --evals "${EVALS}" >> "results_test/${DATASET}/run_${i}.csv"; } 2>> "results_test/${DATASET}/time"
 done
