@@ -163,3 +163,12 @@ score: 0.0
 109000 44350
 110000 44718
 111000 45384
+112000 45934
+46045,0.835387949637839
+>> 225055 ContourArea(Max(FillHoles(BitwiseAndMask(BitwiseAnd(X4, BitwiseAnd(X1, ContourArea(BitwiseOr(BitwiseAnd(X3, X1), Pyr(BitwiseOr(X3, X0)))))), InRange(Pyr(BitwiseOr(X3, X0))))), BitwiseAnd(X0, InRange(Pyr(BitwiseOr(X3, X0))))))
+113000 46497
+114000 47142
+115000 47633
+116000 48262
+117000 48903
+118000 49439
