@@ -70,3 +70,10 @@ score: 0.0
 20000 7990
 21000 8101
 22000 8204
+23000 8312
+24000 8406
+8439,0.5180616556712351
+>> 50824 DistanceTransform(RemoveSmallHoles(Min((Mean(AbsoluteDifference2(((X3) + (X5)) + ((X3) + (X5)), X4), ThresholdOtsu(MorphTopHat(X2)))) - (AbsoluteDifference2(((X3) + (X5)) + ((X3) + (X5)), X4)), X4)))
+8457,0.5685234963179385
+>> 50828 Sharpen(Open(DistanceTransform(RemoveSmallHoles(Min((Mean(AbsoluteDifference2(((X3) + (X5)) + ((X3) + (X5)), X4), ThresholdOtsu(MorphTopHat(X2)))) - (AbsoluteDifference2(((X3) + (X5)) + ((X3) + (X5)), X4)), X4)))))
+25000 8904

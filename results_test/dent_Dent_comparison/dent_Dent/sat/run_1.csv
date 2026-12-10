@@ -58,3 +58,7 @@ score: 0.0
 10000 5842
 11000 6164
 12000 6484
+6691,0.5883499296005976
+>> 28287 RelativeDifference(Dilate(DistanceTransformAndThresh(BitwiseXor(X5, X0))))
+13000 6942
+14000 7482
