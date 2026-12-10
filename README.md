@@ -17,3 +17,7 @@ operators except `MedianBlur`, `GaussianBlur`, and `Denoizing`. Use
 python ceggp.py melanoma --functions new
 sh run_ceggp.sh 1 30 melanoma exact 50000 new
 ```
+
+Direct `ceggp.py` runs resize training data to `0.25` for melanoma and `0.20`
+for `dent*` datasets; `--train-scale` overrides these defaults. Test images
+continue to use the configured test scale.

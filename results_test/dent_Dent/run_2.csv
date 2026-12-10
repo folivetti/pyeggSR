@@ -1,0 +1,9 @@
+Function set: old
+score: 0.17154748379051404
+>> 15 Erode(X5)
+2,0.2623463137429546
+>> 12 ThresholdOtsu(X4)
+FINAL_MODEL {"output": 0, "root": 12, "expr": "ThresholdOtsu(X4)", "params": [], "function_set": "old"}
+Equality saturation: 10 roots, 0.001s total (exact)
+Final training score: 0.2623463137429546
+Final test score: 0.2571477517858161 with 10 evaluations

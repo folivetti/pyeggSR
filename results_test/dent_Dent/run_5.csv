@@ -1,0 +1,7 @@
+Function set: old
+score: 0.18457723186670366
+>> 20 Close(Kirsch(SquareRoot(X3)))
+FINAL_MODEL {"output": 0, "root": 27, "expr": "Close(Kirsch(MorphTopHat(SquareRoot(X3))))", "params": [47, 144, 133, 162], "function_set": "old"}
+Equality saturation: 10 roots, 0.002s total (exact)
+Final training score: 0.18457723186670366
+Final test score: 0.14507664241410248 with 10 evaluations

@@ -498,3 +498,13 @@ def test_cegg_function_sets_select_old_and_new_grammars(monkeypatch):
     monkeypatch.setattr(cegg, "FUNCTION_SET", "new")
     _, new_operators = cegg.get_search_functions()
     assert set(new_operators) == set(all_operators)
+
+
+def test_training_scale_defaults_follow_dataset_collection():
+    assert cegg.default_train_scale("melanoma") == 0.25
+    for dataset in (
+        "dent", "dent_Conjonctif", "dent_Dent",
+        "dent_Desmodonte", "dent_Epithelium", "dent_os",
+    ):
+        assert cegg.default_train_scale(dataset) == 0.20
+    assert cegg.default_train_scale("other_dataset") is None

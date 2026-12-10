@@ -10,6 +10,7 @@ from egraph import *
 from db import eqSat
 from evaluate import *
 from readimage import _read_inputs, _read_mask
+import readimage
 from rules_image import APPROX_RULES, EXACT_RULES
 import cv2 
 import random
@@ -117,6 +118,15 @@ def create_operator(op, children):
     for f, c in zip(fields(op), children):
         field_values[f.name] = c 
     return op(**field_values)
+
+def default_train_scale(dataset):
+    """Return the documented training scale for known dataset collections."""
+    name = dataset.lower()
+    if name == "melanoma":
+        return 0.25
+    if name == "dent" or name.startswith("dent_"):
+        return 0.20
+    return None
 
 def get_search_functions():
     """Return terminals and operators for the selected function grammar."""
@@ -508,6 +518,7 @@ def test_evo(n_nodes, p_node, p_edge, n_evals, max_iter, dataset=None):
             "expr": showTree(expr),
             "params": list(map(int, cache_params[ix][root])),
             "function_set": FUNCTION_SET,
+            "train_scale": readimage.TRAIN_SCALE,
         }))
     # Must stay above the two score lines: parse.sh reads the last line as the
     # test score and the second-to-last as the training score.
@@ -556,11 +567,24 @@ if __name__ == "__main__":
     parser.add_argument("--p-edge", type=float, default=0.3)
     parser.add_argument("--evals", type=int, default=50000)
     parser.add_argument("--max-iter", type=int, default=200000)
+    parser.add_argument(
+        "--train-scale", type=float,
+        help="override training resize scale (defaults: melanoma 0.25, dent* 0.20)",
+    )
     args = parser.parse_args()
 
     DATASET_NAME = args.dataset
     RULE_MODE = args.rules
     FUNCTION_SET = "old_new" if args.function_set == "new" else args.function_set
+    selected_train_scale = (
+        args.train_scale
+        if args.train_scale is not None
+        else default_train_scale(args.dataset)
+    )
+    if selected_train_scale is not None:
+        if not 0 < selected_train_scale <= 1:
+            parser.error("--train-scale must be in (0, 1]")
+        readimage.TRAIN_SCALE = selected_train_scale
     ACTIVE_RULES = (
         []
         if RULE_MODE == "none"
@@ -572,6 +596,7 @@ if __name__ == "__main__":
         random.seed(args.seed)
         np.random.seed(args.seed)
     print(f"Function set: {FUNCTION_SET}")
+    print(f"Training image scale: {readimage.TRAIN_SCALE}")
 
     if args.mode == "optuna":
         try:

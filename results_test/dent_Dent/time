@@ -1,0 +1,20 @@
+        3.84 real         4.12 user         3.33 sys
+        3.50 real         3.90 user         3.12 sys
+        3.27 real         3.67 user         3.12 sys
+        3.67 real         3.99 user         2.92 sys
+        6.46 real         6.14 user         3.89 sys
+        3.47 real         3.96 user         3.19 sys
+Traceback (most recent call last):
+  File "/Users/yurilavinas/Documents/coding/pyeggSR/ceggp.py", line 585, in <module>
+    test_evo(
+  File "/Users/yurilavinas/Documents/coding/pyeggSR/ceggp.py", line 470, in test_evo
+    imgs, masks, test_imgs, test_masks, n_outputs = load_datasets(dataset)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yurilavinas/Documents/coding/pyeggSR/ceggp.py", line 452, in load_datasets
+    _read_mask(f"datasets/{dirname}/{path}", testing_sizes[i], True)
+  File "/Users/yurilavinas/Documents/coding/pyeggSR/readimage.py", line 39, in _read_mask
+    mask = cv2.imread(roi_filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+time: command terminated abnormally
+        2.51 real         2.93 user         2.96 sys

@@ -1,0 +1,11 @@
+Function set: old
+score: 0.0
+>> 24 RobertCross(FillHoles(X2))
+6,0.17154748379051404
+>> 48 RelativeDifference(Max(X0, X5))
+10,0.17154748379051404
+>> 41 Max(X0, X5)
+FINAL_MODEL {"output": 0, "root": 40, "expr": "RobertCross(Max(X0, X1))", "params": [], "function_set": "old"}
+Equality saturation: 10 roots, 0.002s total (exact)
+Final training score: 0.17154748379051404
+Final test score: 0.16947985512121874 with 10 evaluations
