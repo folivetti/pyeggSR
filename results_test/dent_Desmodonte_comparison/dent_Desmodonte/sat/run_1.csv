@@ -41,3 +41,4 @@ score: 0.0
 3451,0.15184100388375
 >> 18789 DistanceTransformAndThresh(MorphGradient(AbsoluteDifference2(Laplacian(X4), X4)))
 9000 4123
+10000 4802
