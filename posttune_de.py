@@ -36,6 +36,7 @@ single-output datasets).
 """
 
 import argparse
+import csv
 import json
 import os
 import sys
@@ -186,11 +187,12 @@ def tune_one(expr_str, label, n_labels, base_dataset, seed, budget,
     n_evals = n_failed = violations = 0
     best_loss = loss_before
     wall = 0.0
+    curve = []
     if dims and budget > 0:
         # objective/evaluation: same loss and penalty as the benchmark
         B.BUDGET = budget
         B._W["train"], B._W["test"] = train_split, test_split
-        obj, st, _curve = B.make_objective(expr, base_full, dims, lo, hi)
+        obj, st, curve = B.make_objective(expr, base_full, dims, lo, hi)
         t0 = time.time()
         try:
             dsc.run_de_cfg(obj, x0, lo, hi, seed, dsc.BEST_DE_CFG)
@@ -217,6 +219,7 @@ def tune_one(expr_str, label, n_labels, base_dataset, seed, budget,
           f"wall={wall:.1f}s")
     print()
     return {
+        "dataset": base_dataset,
         "output": label,
         "expression": expr_str,
         "constants_before": base_full,
@@ -229,6 +232,7 @@ def tune_one(expr_str, label, n_labels, base_dataset, seed, budget,
         "budget": budget,
         "evals": int(n_evals),
         "note": note,
+        "curve": [[int(step), float(loss)] for step, loss in curve],
     }
 
 
@@ -242,6 +246,10 @@ def main():
     parser.add_argument("--seed", type=int)
     parser.add_argument("--budget", type=int)
     parser.add_argument("--json-out")
+    parser.add_argument(
+        "--csv-out",
+        help="write a tuning summary CSV and companion per-evaluation history CSV",
+    )
     args = parser.parse_args()
     arg = args.input
     is_log = os.path.isfile(arg)
@@ -268,13 +276,46 @@ def main():
 
     results = []
     for label, model in enumerate(models):
-        results.append(tune_one(
+        result = tune_one(
             model["expr"], label, len(models), dataset, seed, budget,
             train_all[label], test_all[label], model.get("params"),
-        ))
+        )
+        result["source_run"] = os.path.basename(arg)
+        results.append(result)
     if args.json_out:
         with open(args.json_out, "w") as fh:
             json.dump(results, fh, indent=2)
+    if args.csv_out:
+        write_tuning_csvs(results, args.csv_out)
+
+
+def write_tuning_csvs(results, summary_path):
+    fields = [
+        "dataset", "source_run", "output", "expression",
+        "constants_before", "constants_after",
+        "train_loss_before", "train_loss_after", "test_loss_before",
+        "test_loss_after", "seed", "budget", "evals", "note",
+    ]
+    with open(summary_path, "w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields)
+        writer.writeheader()
+        for result in results:
+            writer.writerow({
+                key: json.dumps(result[key]) if key.startswith("constants_")
+                else result[key]
+                for key in fields
+            })
+    base, ext = os.path.splitext(summary_path)
+    convergence_path = f"{base}_convergence{ext or '.csv'}"
+    with open(convergence_path, "w", newline="") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["output", "evaluation", "best_train_loss"])
+        for result in results:
+            writer.writerows(
+                [result["output"], step, loss]
+                for step, loss in result["curve"]
+            )
+    return convergence_path
 
 
 if __name__ == "__main__":

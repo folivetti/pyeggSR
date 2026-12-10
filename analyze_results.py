@@ -82,7 +82,10 @@ def _read_legacy_run(
     rel_parts = path.relative_to(root).parts
     known_method = next(
         (part for part in rel_parts[:-1]
-         if part.lower() in {"pyegg", "pyeggsr", "pycgp", "cgp"}),
+         if part.lower() in {
+             "pyegg", "pyeggsr", "pycgp", "cgp",
+             "paper", "sat", "more_functions",
+         }),
         None,
     )
     if known_method:
