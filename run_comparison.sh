@@ -40,9 +40,15 @@ run_arm() {
     seed=$4
     run_log="$DATASET_OUT/$arm/run_${seed}.csv"
     if [ -e "$run_log" ]; then
-        echo "Refusing to overwrite existing result: $run_log" >&2
+        if grep -q '^Final test score:' "$run_log"; then
+            echo "[$arm] seed $seed already complete; reusing $run_log"
+            return 0
+        fi
+        echo "Incomplete result exists; refusing to overwrite: $run_log" >&2
+        echo "Use a new OUT_DIR or remove that incomplete run before resuming." >&2
         exit 1
     fi
+    echo "[$arm] starting independent run seed $seed"
     if command -v gtime >/dev/null 2>&1; then
         gtime -f "Time: %E, Peak Memory: %M KB" \
             python -u ceggp.py "$DATASET" --rules "$rules" \
@@ -65,14 +71,16 @@ while [ "$i" -le "$END" ]; do
 
     # Expanded grammar -> tuned: paired run seed, with DE over the same model.
     tuned_csv="$DATASET_OUT/tuned/run_${i}_tuned.csv"
-    if [ -e "$tuned_csv" ]; then
-        echo "Refusing to overwrite existing tuning: $tuned_csv" >&2
-        exit 1
+    tuned_curve="${tuned_csv%.csv}_convergence.csv"
+    if [ -e "$tuned_csv" ] && [ -e "$tuned_curve" ]; then
+        echo "[tuned] seed $i already complete; reusing $tuned_csv"
+    else
+        echo "[tuned] starting DE tuning for seed $i"
+        python posttune_de.py "$DATASET_OUT/more_functions/run_${i}.csv" \
+            --dataset "$DATASET" --seed "$i" --budget "$DE_BUDGET" \
+            --csv-out "$tuned_csv" \
+            > "$DATASET_OUT/tuned/run_${i}.log" 2>> "$TIME_LOG"
     fi
-    python posttune_de.py "$DATASET_OUT/more_functions/run_${i}.csv" \
-        --dataset "$DATASET" --seed "$i" --budget "$DE_BUDGET" \
-        --csv-out "$tuned_csv" \
-        > "$DATASET_OUT/tuned/run_${i}.log" 2>> "$TIME_LOG"
 
     i=$((i + 1))
 done
