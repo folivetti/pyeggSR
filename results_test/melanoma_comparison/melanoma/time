@@ -1,20 +1,10 @@
-/home/yurilavinas/pyeggSR/evaluate.py:603: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+/home/yurilavinas/pyeggSR/evaluate.py:625: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
   kur = np.mean(kurtosis(img, fisher=True))
-/home/yurilavinas/pyeggSR/evaluate.py:604: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+/home/yurilavinas/pyeggSR/evaluate.py:626: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
   skew1 = np.mean(skew(img))
-1912.09user 169.81system 29:23.43elapsed 118%CPU (0avgtext+0avgdata 808556maxresident)k
-0inputs+1736outputs (0major+216214minor)pagefaults 0swaps
-/home/yurilavinas/pyeggSR/evaluate.py:603: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+1915.39user 344.87system 27:30.78elapsed 136%CPU (0avgtext+0avgdata 809504maxresident)k
+0inputs+1504outputs (0major+221288minor)pagefaults 0swaps
+/home/yurilavinas/pyeggSR/evaluate.py:625: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
   kur = np.mean(kurtosis(img, fisher=True))
-/home/yurilavinas/pyeggSR/evaluate.py:604: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+/home/yurilavinas/pyeggSR/evaluate.py:626: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
   skew1 = np.mean(skew(img))
-14318.22user 136.94system 3:58:06elapsed 101%CPU (0avgtext+0avgdata 805344maxresident)k
-0inputs+2120outputs (0major+218673minor)pagefaults 0swaps
-Traceback (most recent call last):
-  File "/home/yurilavinas/pyeggSR/posttune_de.py", line 47, in <module>
-    import benchmark_optimizers as B
-  File "/home/yurilavinas/pyeggSR/benchmark_optimizers.py", line 40, in <module>
-    import sensitivity as sens
-  File "/home/yurilavinas/pyeggSR/sensitivity.py", line 45, in <module>
-    from SALib.analyze import sobol as sobol_analyze
-ModuleNotFoundError: No module named 'SALib'

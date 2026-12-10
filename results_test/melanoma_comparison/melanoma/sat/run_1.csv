@@ -261,6 +261,6 @@ score: 0.0
 199000 78586
 200000 78754
 FINAL_MODEL {"output": 0, "root": 347943, "expr": "InRange(Min(Max(X0, Pyr(BitwiseOr(X3, X0))), BitwiseOr(((FillHoles(X4)) + (BitwiseOr(X3, X0))) - (InRange(Pyr(BitwiseOr(X3, X0)))), X5)))", "params": [5, 227, 223, 49, 49, 122], "function_set": "old", "train_scale": 0.25}
-Equality saturation: 79051 roots, 79.999s total (exact)
+Equality saturation: 79051 roots, 77.340s total (exact)
 Final training score: 0.8410162434678824
 Final test score: 0.8463728518269754 with 78754 evaluations
