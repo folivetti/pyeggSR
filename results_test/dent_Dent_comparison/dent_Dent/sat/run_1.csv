@@ -22,3 +22,16 @@ score: 0.0
 >> 324 InRange(X1)
 352,0.2692382460631063
 >> 1034 BitwiseOr(Erode(SquareRoot(InRange(X1))), SquareRoot(InRange(X1)))
+1000 712
+848,0.3116643814833004
+>> 2046 Erode(Square(X4))
+850,0.3625715899434385
+>> 2325 Min(Square(X4), Erode(Square(X4)))
+934,0.3798635260155292
+>> 1605 Erode(Embossing(X4))
+978,0.3984116038896192
+>> 2673 Min(Embossing(X4), Erode(Embossing(X4)))
+987,0.4004052169442063
+>> 2851 Kirsch(Erode(Embossing(X4)))
+1232,0.4167053882773751
+>> 3617 Erode(Embossing(Max(X4, X4)))

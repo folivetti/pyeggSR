@@ -29,3 +29,11 @@ score: 0.0
 >> 2103 RelativeDifference(Close(Min(GaborFilter(BinaryInRange(X2)), X2)))
 792,0.08108733281124271
 >> 3576 MorphGradient(exp(BinaryInRange(X2)))
+2000 1141
+3000 1399
+4000 1571
+5000 1761
+1910,0.08620011682951162
+>> 8634 Kirsch(Threshold(RobertCross(Mean(Mean(X3, X3), BinaryInRange(X2)))))
+6000 2077
+7000 2764

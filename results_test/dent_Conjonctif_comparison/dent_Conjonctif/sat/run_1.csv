@@ -34,3 +34,6 @@ score: 0.0
 >> 459 ThresholdOtsu(MorphGradient(X2))
 517,0.3637269774499504
 >> 1164 ThresholdOtsu(MorphBlackHat(X4))
+1000 693
+2000 1083
+3000 1524
