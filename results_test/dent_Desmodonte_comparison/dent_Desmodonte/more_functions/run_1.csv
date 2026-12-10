@@ -1,0 +1,92 @@
+Function set: old_new
+Training image scale: 0.2
+score: 0.03480026353337469
+>> 19 Sobel(X1)
+6,0.03652969421764935
+>> 12 FillHoles(X2)
+9,0.037951046699084195
+>> 40 Laplacian(Laplacian(X2))
+35,0.06447255396237388
+>> 28 InRange(X5)
+1000 704
+1062,0.06907097353697311
+>> 3487 ThresholdOtsu(Kirsch(Max(X0, BitwiseXor(X3, X5))))
+1245,0.07245915756076403
+>> 4534 BinaryInRange(Close(RobertCross(Max(X0, SquareRoot(X3)))))
+1400,0.087879064447901
+>> 5481 Min(BinaryInRange(Close(MorphTopHat(Max(X0, SquareRoot(X4))))), (BitwiseOr(X0, X0)) + (X3))
+2000 1419
+1984,0.10184954173342994
+>> 8083 GaussianBlur(Canny((X3) + (X2)))
+3000 2127
+4000 2788
+3303,0.10486202034471123
+>> 14317 Embossing(MorphGradient(InRange((FluoTopHat(X4)) + (X1))))
+5000 3425
+4073,0.12292521145991134
+>> 18201 FluoTopHat(Laplacian(Canny((FluoTopHat(Max(X4, X3))) + (X1))))
+6000 4134
+4198,0.12483593064742497
+>> 18200 Laplacian(Canny((FluoTopHat(Max(X4, X3))) + (X1)))
+4298,0.13414475609898
+>> 20385 ThresholdAt1(Close(Canny((BitwiseAndMask(Max(X4, X3), X0)) + (X1))))
+4438,0.1549348435262384
+>> 21413 MedianBlur(Max(MorphBlackHat(Canny((BitwiseAndMask(Max(X4, X3), X5)) + (X1))), MorphBlackHat(Canny((BitwiseAndMask(Max(X4, X3), X5)) + (X1)))))
+4449,0.19719813325681448
+>> 21618 Dilate(MedianBlur(Max(MorphBlackHat(Canny((BitwiseAndMask(Max(X4, X3), X5)) + (X1))), MorphBlackHat(Canny((BitwiseAndMask(Max(X4, X3), X5)) + (X1))))))
+4664,0.210064295166014
+>> 23277 Sharpen(ContourArea(BitwiseAnd(SquareRoot(MorphBlackHat(Canny((BitwiseAndMask(Max(X4, X3), X5)) + (X1)))), X5)))
+4698,0.22137190219052003
+>> 22795 ContourArea(BitwiseAnd(SquareRoot(MorphBlackHat(Canny((BitwiseAndMask(Max(X4, X3), X5)) + (X1)))), X5))
+7000 4818
+8000 5488
+5940,0.23240169132568858
+>> 32675 BitwiseAnd(Close(MorphBlackHat(Canny((BitwiseAndMask(FluoTopHat(X4), X4)) + (X0)))), X1)
+5984,0.24678252086679525
+>> 32671 Close(MorphBlackHat(Canny((BitwiseAndMask(FluoTopHat(X4), X4)) + (X0))))
+9000 6162
+10000 6828
+7129,0.2922222486218122
+>> 45476 Square(Close(FluoTopHat(Laplacian(Threshold(MorphBlackHat(DistanceTransformAndThresh(Canny((BitwiseOr(FluoTopHat(X4), X4)) + (X0)))))))))
+11000 7516
+12000 8187
+13000 8757
+14000 9448
+15000 10127
+16000 10744
+17000 11196
+18000 11616
+19000 12233
+20000 12801
+21000 13358
+22000 13803
+23000 14446
+24000 15037
+25000 15544
+26000 16052
+27000 16588
+28000 17244
+29000 17809
+18116,0.29470963970527686
+>> 144717 BitwiseAndMask(Min(X0, Erode(MorphGradient(Square(Canny((FluoTopHat(log(X4))) + (X1)))))), Min(X0, Erode(MorphGradient(Square(Canny((FluoTopHat(log(X4))) + (X1)))))))
+30000 18331
+18667,0.29833056970028626
+>> 148943 RemoveSmallObjects(Erode(MorphGradient(MorphBlackHat(Canny((FluoTopHat(log(X4))) + (X1))))))
+18667,0.29833056970028626
+>> 149045 RemoveSmallObjects(RemoveSmallObjects(Erode(MorphGradient(MorphBlackHat(Canny((FluoTopHat(log(X4))) + (X1)))))))
+18834,0.29833056970028626
+>> 148943 RemoveSmallObjects(Erode(MorphGradient(MorphBlackHat(Canny((FluoTopHat(log(X4))) + (X1))))))
+31000 18951
+32000 19426
+33000 19880
+20314,0.3257770117132878
+>> 162443 RemoveSmallObjects(RemoveSmallObjects(Erode(MorphGradient((Canny((FluoTopHat(SquareRoot(X4))) + (X1))) - (X1)))))
+34000 20383
+20489,0.3257770117132878
+>> 161213 RemoveSmallObjects(Erode(MorphGradient((Canny((FluoTopHat(SquareRoot(X4))) + (X1))) - (X1))))
+35000 20928
+36000 21497
+37000 22114
+38000 22774
+39000 23464
+40000 23970
