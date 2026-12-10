@@ -1,0 +1,24 @@
+Function set: old
+Training image scale: 0.2
+score: 0.0
+>> 24 RobertCross(FillHoles(X2))
+6,0.17118563395875272
+>> 48 RelativeDifference(Max(X0, X5))
+10,0.17118563395875272
+>> 41 Max(X0, X5)
+20,0.17144258614690716
+>> 125 Max(AbsoluteDifference(X2), AbsoluteDifference(X2))
+53,0.17699794137723787
+>> 182 ThresholdOtsu(RemoveSmallHoles(Threshold(X1)))
+81,0.18661564946402973
+>> 281 FluoTopHat(MorphTopHat(BitwiseXor(Close(X1), X2)))
+90,0.1870336579415679
+>> 273 exp(BitwiseXor(Close(X1), X2))
+112,0.19548152037045044
+>> 271 MorphTopHat(BitwiseXor(Close(X1), X2))
+182,0.19852959514441926
+>> 530 BitwiseAnd(Pyr(X2), X4)
+352,0.24494830701775694
+>> 324 InRange(X1)
+352,0.2692382460631063
+>> 1034 BitwiseOr(Erode(SquareRoot(InRange(X1))), SquareRoot(InRange(X1)))

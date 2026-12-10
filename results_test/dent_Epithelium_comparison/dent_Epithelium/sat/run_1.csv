@@ -1,0 +1,20 @@
+Function set: old
+Training image scale: 0.2
+score: 0.0
+>> 24 RobertCross(FillHoles(X2))
+6,0.24430306482344516
+>> 48 RelativeDifference(Max(X0, X5))
+10,0.24430306482344516
+>> 41 Max(X0, X5)
+17,0.24430306482344516
+>> 6 RemoveSmallHoles(X5)
+20,0.24430306482344516
+>> 79 ContourArea(RemoveSmallHoles(X0))
+24,0.33259300777119927
+>> 109 log(BinaryInRange(X5))
+43,0.4540819144884981
+>> 23 ThresholdOtsu(X4)
+419,0.4540819144884981
+>> 23 ThresholdOtsu(X4)
+450,0.4543543748306682
+>> 739 MorphTopHat(ThresholdOtsu(X4))

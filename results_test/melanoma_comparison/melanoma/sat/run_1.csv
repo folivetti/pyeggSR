@@ -1,0 +1,48 @@
+Function set: old
+Training image scale: 0.25
+score: 0.0
+>> 24 RobertCross(FillHoles(X2))
+6,0.10534703351449276
+>> 48 RelativeDifference(Max(X0, X5))
+10,0.10534703351449276
+>> 41 Max(X0, X5)
+19,0.10534703351449276
+>> 22 log(RemoveSmallHoles(X5))
+23,0.10534703351449276
+>> 67 RemoveSmallHoles(Erode(X2))
+32,0.10534703351449276
+>> 168 (X5) + (RemoveSmallHoles(X2))
+34,0.10534703351449276
+>> 6 RemoveSmallHoles(X5)
+36,0.10534703351449276
+>> 181 SquareRoot(RemoveSmallHoles(X1))
+40,0.10534703351449276
+>> 9 RemoveSmallHoles(X0)
+42,0.10534703351449276
+>> 79 ContourArea(RemoveSmallHoles(X0))
+43,0.10587781824085592
+>> 195 AbsoluteDifference(BitwiseXor(X5, RemoveSmallHoles(X0)))
+54,0.41261846032358207
+>> 196 log(BitwiseXor(X5, RemoveSmallHoles(X0)))
+98,0.486536847861423
+>> 150 RemoveSmallHoles(X4)
+176,0.4870200458128517
+>> 763 Min(FluoTopHat(X3), X1)
+271,0.516610320177843
+>> 501 ContourArea(X4)
+300,0.5809921795649166
+>> 1295 Square(exp(X4))
+430,0.5845163967639898
+>> 2154 Open(InRange(X4))
+559,0.6651391974034538
+>> 2874 Square(BitwiseOr(InRange(FluoTopHat(X4)), (DistanceTransform(X2)) + (FluoTopHat(X4))))
+626,0.6835377687792336
+>> 3178 ThresholdOtsu(Max(DistanceTransform(X0), X4))
+1000 723
+922,0.6863896611614516
+>> 4516 ThresholdOtsu(Max(MorphBlackHat(X0), X4))
+1300,0.7864004478140548
+>> 5866 exp(Square(InRange(BitwiseOr(X0, X0))))
+2000 1421
+3000 2044
+4000 2420

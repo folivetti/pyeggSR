@@ -1,9 +1,0 @@
-Function set: old
-score: 0.17154748379051404
->> 13 SquareRoot(X5)
-6,0.17154748379051404
->> 12 Pyr(X0)
-FINAL_MODEL {"output": 0, "root": 39, "expr": "SquareRoot(MorphTopHat(X0))", "params": [75, 8], "function_set": "old"}
-Equality saturation: 10 roots, 0.001s total (exact)
-Final training score: 0.17154748379051404
-Final test score: 0.18057583650327283 with 10 evaluations

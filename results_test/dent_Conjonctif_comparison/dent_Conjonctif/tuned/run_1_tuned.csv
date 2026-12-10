@@ -1,2 +1,0 @@
-dataset,source_run,output,expression,constants_before,constants_after,train_loss_before,train_loss_after,test_loss_before,test_loss_after,seed,budget,evals,note
-dent_Conjonctif,run_1.csv,0,Canny(X3),"[96, 13]","[102, 20]",0.8170916558398849,0.8158122572049128,0.8893123274584206,0.8913381330292204,1,150,150,"unknown expression: tuning all 2 constants in [0, 255]"

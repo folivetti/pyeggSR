@@ -22,7 +22,15 @@ score: 0.0
 >> 180 Max(X0, RemoveSmallHoles(X1))
 45,0.16346600850451293
 >> 187 RelativeDifference(RemoveSmallHoles(X0))
-FINAL_MODEL {"output": 0, "root": 31, "expr": "RobertCross(Erode(X2))", "params": [25, 111], "function_set": "old", "train_scale": 0.2}
-Equality saturation: 50 roots, 0.025s total (exact)
-Final training score: 0.16346600850451293
-Final test score: 0.2268205651592634 with 50 evaluations
+51,0.16346600850451293
+>> 226 Erode(X0)
+89,0.16346600850451293
+>> 373 Max(X0, Close(MorphTopHat(X2)))
+114,0.16346600850451293
+>> 380 Close(X1)
+130,0.16346600850451293
+>> 375 BitwiseOr(X5, Min(X2, X0))
+137,0.28047556898945547
+>> 459 ThresholdOtsu(MorphGradient(X2))
+517,0.3637269774499504
+>> 1164 ThresholdOtsu(MorphBlackHat(X4))

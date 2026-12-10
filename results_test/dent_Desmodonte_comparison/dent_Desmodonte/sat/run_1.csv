@@ -1,0 +1,31 @@
+Function set: old
+Training image scale: 0.2
+score: 0.0
+>> 24 RobertCross(FillHoles(X2))
+6,0.03652969421764935
+>> 48 RelativeDifference(Max(X0, X5))
+10,0.03652969421764935
+>> 41 Max(X0, X5)
+19,0.03652969421764935
+>> 22 log(RemoveSmallHoles(X5))
+23,0.03652969421764935
+>> 67 RemoveSmallHoles(Erode(X2))
+31,0.051608334144406805
+>> 19 Canny(X1)
+136,0.05711436009436284
+>> 551 SquareRoot(BinaryInRange(X5))
+145,0.05711436009436284
+>> 550 BinaryInRange(X5)
+183,0.06250876430130789
+>> 593 MorphGradient(BinaryInRange(X5))
+381,0.06476292028656747
+>> 1248 Canny(X2)
+529,0.06641951609766993
+>> 1916 RelativeDifference(exp(Min(GaborFilter(BinaryInRange(X2)), X2)))
+1000 544
+561,0.07184524153449191
+>> 2102 Close(Min(GaborFilter(BinaryInRange(X2)), X2))
+637,0.07332694726168199
+>> 2103 RelativeDifference(Close(Min(GaborFilter(BinaryInRange(X2)), X2)))
+792,0.08108733281124271
+>> 3576 MorphGradient(exp(BinaryInRange(X2)))
