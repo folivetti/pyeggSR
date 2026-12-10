@@ -322,6 +322,64 @@ def evaluate_egraph(root : int, egraph : EGraph, consts = [], data=None, useCach
             consts = consts[1:]
             child_val, consts = evaluate_egraph(x, egraph, consts, data)
             egraph.map_class[root].cache = f_contour_area([child_val], const_params)
+        case CLAHE(x):
+            const_params = consts[:2]
+            child_val, consts = evaluate_egraph(x, egraph, consts, data)
+            egraph.map_class[root].cache = f_clahe([child_val], const_params)
+        case AdaptiveThreshold(x):
+            const_params = consts[:3]
+            child_val, consts = evaluate_egraph(x, egraph, consts, data)
+            egraph.map_class[root].cache = f_adaptive_threshold(
+                [child_val], const_params
+            )
+        case LocalBinaryPattern(x):
+            const_params = consts[:2]
+            child_val, consts = evaluate_egraph(x, egraph, consts, data)
+            egraph.map_class[root].cache = f_local_binary_pattern(
+                [child_val], const_params
+            )
+        case ContourContrast(x):
+            const_params = consts[:2]
+            child_val, consts = evaluate_egraph(x, egraph, consts, data)
+            egraph.map_class[root].cache = f_contour_contrast(
+                [child_val], const_params
+            )
+        case ContourDissimilarity(x):
+            const_params = consts[:2]
+            child_val, consts = evaluate_egraph(x, egraph, consts, data)
+            egraph.map_class[root].cache = f_contour_dissimilarity(
+                [child_val], const_params
+            )
+        case ContourHomogeneity(x):
+            const_params = consts[:2]
+            child_val, consts = evaluate_egraph(x, egraph, consts, data)
+            egraph.map_class[root].cache = f_contour_homogeneity(
+                [child_val], const_params
+            )
+        case ContourASM(x):
+            const_params = consts[:2]
+            child_val, consts = evaluate_egraph(x, egraph, consts, data)
+            egraph.map_class[root].cache = f_contour_ASM(
+                [child_val], const_params
+            )
+        case ContourEnergy(x):
+            const_params = consts[:2]
+            child_val, consts = evaluate_egraph(x, egraph, consts, data)
+            egraph.map_class[root].cache = f_contour_energy(
+                [child_val], const_params
+            )
+        case ContourCorrelation(x):
+            const_params = consts[:2]
+            child_val, consts = evaluate_egraph(x, egraph, consts, data)
+            egraph.map_class[root].cache = f_contour_correlation(
+                [child_val], const_params
+            )
+        case BilateralFilter(x):
+            const_params = consts[:3]
+            child_val, consts = evaluate_egraph(x, egraph, consts, data)
+            egraph.map_class[root].cache = f_bilateral_filter(
+                [child_val], const_params
+            )
         # Leaf nodes
         case Var(idx):
             return data[idx], consts
@@ -364,133 +422,97 @@ def f_contour_area(args, const_params):
 
 	return cv2.threshold(_fill_cnt(image, final_contours), IMAGE_UINT8_POSITIVE-1, IMAGE_UINT8_POSITIVE, cv2.THRESH_BINARY)[1]
 
+def _contour_glcm_filter(args, const_params, property_name):
+    """Keep contours whose scikit-image GLCM property passes a parameterized cut."""
+    image = np.asarray(args[0]).astype(np.uint8, copy=True)
+    if image.ndim != 2:
+        image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    distance = 1 + int(const_params[0]) % 8
+    threshold = (128 - int(const_params[1])) / 128.0
+    angles = [i * np.pi / 8 for i in range(8)]
+    contours = cv2.findContours(
+        image.copy(), cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE
+    )[0]
+    output = np.zeros_like(image, dtype=np.uint8)
+    for contour in contours:
+        x, y, w, h = cv2.boundingRect(contour)
+        roi = image[y:y + h, x:x + w]
+        if roi.size == 0:
+            continue
+        glcm = feature.graycomatrix(
+            roi, [distance], angles, levels=256, symmetric=True, normed=True
+        )
+        value = float(feature.graycoprops(glcm, property_name).mean())
+        keep = value > threshold if threshold >= 0 else value < -threshold
+        if keep:
+            cv2.drawContours(output, [contour], -1, 255, thickness=-1)
+    return output
+
+
 def f_contour_contrast(args, const_params):
-	image = args[0].copy()
-	method = cv2.CHAIN_APPROX_SIMPLE
-	mode = cv2.RETR_LIST
-	contours = cv2.findContours(image.copy(), mode, method)[0]
-	final_contours = []
-	for cnt in contours:
-		x,y,w,h = cv2.boundingRect(cnt)
-		masked_img = _fill_cnt(image.copy(), [cnt]) * image
-		sub_img = masked_img[y:y+h, x:x+w]
-		graycom = feature.graycomatrix(sub_img, [const_params[0]], [i*np.pi/8 for i in range(8)], levels=256)
-		contrast = feature.graycoprops(graycom, 'contrast').mean()
-		threshold = (128-const_params[1]) / 128
-		if threshold > 0:
-			if contrast > threshold:
-				final_contours.append(cnt)
-		else:
-			if contrast < -threshold:
-				final_contours.append(cnt)
-	return cv2.threshold(_fill_cnt(image, final_contours), IMAGE_UINT8_POSITIVE-1, IMAGE_UINT8_POSITIVE, cv2.THRESH_BINARY)[1]
+    return _contour_glcm_filter(args, const_params, "contrast")
+
 
 def f_contour_dissimilarity(args, const_params):
-	image = args[0].copy()
-	method = cv2.CHAIN_APPROX_SIMPLE
-	mode = cv2.RETR_LIST
-	contours = cv2.findContours(image.copy(), mode, method)[0]
-	final_contours = []
-	for cnt in contours:
-		x,y,w,h = cv2.boundingRect(cnt)
-		sub_img = image[y:y+h, x:x+w]
-		graycom = feature.graycomatrix(sub_img, [const_params[0]], [i*np.pi/8 for i in range(8)], levels=256)
-		dissimilarity = feature.graycoprops(graycom, 'dissimilarity').mean()
-		threshold = (128-const_params[1]) / 128
-		if threshold > 0:
-			if dissimilarity > threshold:
-				final_contours.append(cnt)
-		else:
-			if dissimilarity < -threshold:
-				final_contours.append(cnt)
-	return cv2.threshold(_fill_cnt(image, final_contours), IMAGE_UINT8_POSITIVE-1, IMAGE_UINT8_POSITIVE, cv2.THRESH_BINARY)[1]
+    return _contour_glcm_filter(args, const_params, "dissimilarity")
+
 
 def f_contour_homogeneity(args, const_params):
-	image = args[0].copy()
-	method = cv2.CHAIN_APPROX_SIMPLE
-	mode = cv2.RETR_LIST
-	contours = cv2.findContours(image.copy(), mode, method)[0]
-	final_contours = []
-	for cnt in contours:
-		x,y,w,h = cv2.boundingRect(cnt)
-		sub_img = image[y:y+h, x:x+w]
-		graycom = feature.graycomatrix(sub_img, [const_params[0]], [i * np.pi / 8 for i in range(8)], levels=256)
-		homogeneity = feature.graycoprops(graycom, 'homogeneity').mean()
-		threshold = (128 - const_params[1]) / 128
-		if threshold > 0:
-			if homogeneity > threshold:
-				final_contours.append(cnt)
-		else:
-			if homogeneity < -threshold:
-				final_contours.append(cnt)
-	return cv2.threshold(_fill_cnt(image, final_contours), IMAGE_UINT8_POSITIVE-1, IMAGE_UINT8_POSITIVE, cv2.THRESH_BINARY)[1]
+    return _contour_glcm_filter(args, const_params, "homogeneity")
+
 
 def f_contour_ASM(args, const_params):
-	image = args[0].copy()
-	method = cv2.CHAIN_APPROX_SIMPLE
-	mode = cv2.RETR_LIST
-	contours = cv2.findContours(image.copy(), mode, method)[0]
-	final_contours = []
-	for cnt in contours:
-		x,y,w,h = cv2.boundingRect(cnt)
-		sub_img = image[y:y+h, x:x+w]
-		graycom = feature.graycomatrix(sub_img, [const_params[0]], [i * np.pi / 8 for i in range(8)], levels=256)
-		asm = feature.graycoprops(graycom, 'ASM').mean()
-		threshold = (128 - const_params[1]) / 128
-		if threshold > 0:
-			if asm > threshold:
-				final_contours.append(cnt)
-		else:
-			if asm < -threshold:
-				final_contours.append(cnt)
-	return cv2.threshold(_fill_cnt(image, final_contours), IMAGE_UINT8_POSITIVE-1, IMAGE_UINT8_POSITIVE, cv2.THRESH_BINARY)[1]
+    return _contour_glcm_filter(args, const_params, "ASM")
+
 
 def f_contour_energy(args, const_params):
-	image = args[0].copy()
-	method = cv2.CHAIN_APPROX_SIMPLE
-	mode = cv2.RETR_LIST
-	contours = cv2.findContours(image.copy(), mode, method)[0]
-	final_contours = []
-	for cnt in contours:
-		x,y,w,h = cv2.boundingRect(cnt)
-		sub_img = image[y:y+h, x:x+w]
-		graycom = feature.graycomatrix(sub_img, [const_params[0]], [i * np.pi / 8 for i in range(8)], levels=256)
-		energy = feature.graycoprops(graycom, 'energy').mean()
-		threshold = (128 - const_params[1]) / 128
-		if threshold > 0:
-			if energy > threshold:
-				final_contours.append(cnt)
-		else:
-			if energy < -threshold:
-				final_contours.append(cnt)
-	return cv2.threshold(_fill_cnt(image, final_contours), IMAGE_UINT8_POSITIVE-1, IMAGE_UINT8_POSITIVE, cv2.THRESH_BINARY)[1]
+    return _contour_glcm_filter(args, const_params, "energy")
 
 
 def f_contour_correlation(args, const_params):
-	image = args[0].copy()
-	method = cv2.CHAIN_APPROX_SIMPLE
-	mode = cv2.RETR_LIST
-	contours = cv2.findContours(image.copy(), mode, method)[0]
-	final_contours = []
-	for cnt in contours:
-		x,y,w,h = cv2.boundingRect(cnt)
-		sub_img = image[y:y+h, x:x+w]
-		graycom = feature.graycomatrix(sub_img, [const_params[0]], [i * np.pi / 8 for i in range(8)], levels=256)
-		correlation = feature.graycoprops(graycom, 'correlation').mean()
-		threshold = (128 - const_params[1]) / 128
-		if threshold > 0:
-			if correlation > threshold:
-				final_contours.append(cnt)
-		else:
-			if correlation < -threshold:
-				final_contours.append(cnt)
-	return cv2.threshold(_fill_cnt(image, final_contours), IMAGE_UINT8_POSITIVE-1, IMAGE_UINT8_POSITIVE, cv2.THRESH_BINARY)[1]
+    return _contour_glcm_filter(args, const_params, "correlation")
+
+
+def f_clahe(args, const_params):
+    image = np.asarray(args[0]).astype(np.uint8, copy=False)
+    clip_limit = 0.1 + (int(const_params[0]) / 255.0) * 9.9
+    grid_size = 2 + int(const_params[1]) % 15
+    clahe = cv2.createCLAHE(
+        clipLimit=clip_limit, tileGridSize=(grid_size, grid_size)
+    )
+    return clahe.apply(image)
+
+
+def f_adaptive_threshold(args, const_params):
+    image = np.asarray(args[0]).astype(np.uint8, copy=False)
+    method = (
+        cv2.ADAPTIVE_THRESH_MEAN_C
+        if int(const_params[0]) < 128
+        else cv2.ADAPTIVE_THRESH_GAUSSIAN_C
+    )
+    block_size = 3 + 2 * (int(const_params[1]) % 15)
+    offset = (int(const_params[2]) - 128) / 16.0
+    return cv2.adaptiveThreshold(
+        image, 255, method, cv2.THRESH_BINARY, block_size, offset
+    )
 
 
 def f_local_binary_pattern(args, const_params):
-	point_scaler = 0.2 # max point 51
-	radius_scaler = 0.04 # max radius 10
-	return feature.local_binary_pattern(args[0].copy(), const_params[0], const_params[1])
+    image = np.asarray(args[0]).astype(np.uint8, copy=False)
+    points = 1 + int(const_params[0]) % 24
+    radius = max(0.5, (int(const_params[1]) + 1) / 16.0)
+    lbp = feature.local_binary_pattern(image, points, radius, method="uniform")
+    return np.clip(lbp * (255.0 / (points + 2)), 0, 255).astype(np.uint8)
+
+
+def f_bilateral_filter(args, const_params):
+    image = np.asarray(args[0]).astype(np.uint8, copy=False)
+    diameter = 3 + 2 * (int(const_params[0]) % 7)
+    sigma_color = 1.0 + int(const_params[1])
+    sigma_space = 1.0 + int(const_params[2])
+    return cv2.bilateralFilter(
+        image, diameter, sigma_color, sigma_space
+    )
 
 def f_add(args, const_params):
 	return cv2.add(args[0], args[1])

@@ -132,10 +132,15 @@ def get_search_functions():
     """Return terminals and operators for the selected function grammar."""
     terminals, operators = get_terminals_and_operators(Expr)
     if FUNCTION_SET == "old":
-        denoising_operators = {MedianBlur, GaussianBlur, Denoizing}
+        new_operators = {
+            MedianBlur, GaussianBlur, Denoizing, CLAHE, AdaptiveThreshold,
+            LocalBinaryPattern, ContourContrast, ContourDissimilarity,
+            ContourHomogeneity, ContourASM, ContourEnergy,
+            ContourCorrelation, BilateralFilter,
+        }
         operators = [
             operator for operator in operators
-            if operator not in denoising_operators
+            if operator not in new_operators
         ]
     return terminals, operators
 
@@ -557,8 +562,9 @@ if __name__ == "__main__":
         choices=("old", "new", "old_new"),
         default="old",
         help=(
-            "old uses arithmetic and image operators except MedianBlur, "
-            "GaussianBlur, and Denoizing (default); new/old_new enables all"
+            "old uses the established arithmetic/image operators (default); "
+            "new/old_new also enables denoising, CLAHE, adaptive threshold, "
+            "LBP/GLCM, and bilateral filtering"
         ),
     )
     parser.add_argument("--seed", type=int, default=None)

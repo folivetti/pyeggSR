@@ -492,12 +492,53 @@ def test_cegg_function_sets_select_old_and_new_grammars(monkeypatch):
     _, old_operators = cegg.get_search_functions()
     monkeypatch.setattr(cegg, "FUNCTION_SET", "old_new")
     _, all_operators = cegg.get_search_functions()
-    denoising_operators = {MedianBlur, GaussianBlur, Denoizing}
-    assert set(old_operators) == set(all_operators) - denoising_operators
+    new_operators = {
+        MedianBlur, GaussianBlur, Denoizing, CLAHE, AdaptiveThreshold,
+        LocalBinaryPattern, ContourContrast, ContourDissimilarity,
+        ContourHomogeneity, ContourASM, ContourEnergy,
+        ContourCorrelation, BilateralFilter,
+    }
+    assert set(old_operators) == set(all_operators) - new_operators
 
     monkeypatch.setattr(cegg, "FUNCTION_SET", "new")
     _, new_operators = cegg.get_search_functions()
     assert set(new_operators) == set(all_operators)
+
+
+def test_new_cv2_and_skimage_operators_preserve_image_shape_and_dtype():
+    image = np.zeros((40, 48), dtype=np.uint8)
+    cv2.rectangle(image, (3, 4), (20, 28), 170, -1)
+    cv2.circle(image, (32, 18), 9, 255, -1)
+    cv2.line(image, (0, 35), (47, 35), 90, 2)
+    data = {0: image}
+    cases = [
+        (CLAHE(Var(0)), [32, 5]),
+        (AdaptiveThreshold(Var(0)), [12, 4, 128]),
+        (LocalBinaryPattern(Var(0)), [8, 24]),
+        (ContourContrast(Var(0)), [2, 128]),
+        (ContourDissimilarity(Var(0)), [2, 128]),
+        (ContourHomogeneity(Var(0)), [2, 128]),
+        (ContourASM(Var(0)), [2, 128]),
+        (ContourEnergy(Var(0)), [2, 128]),
+        (ContourCorrelation(Var(0)), [2, 128]),
+        (BilateralFilter(Var(0)), [2, 24, 32]),
+    ]
+
+    for expr, params in cases:
+        result, _ = search_eval_tree(expr, data, params)
+        assert result.shape == image.shape, type(expr).__name__
+        assert result.dtype == np.uint8, type(expr).__name__
+
+
+def test_exact_saturation_can_rewrite_around_new_operator(monkeypatch):
+    expr = FillHoles(FillHoles(CLAHE(Var(0))))
+    graph = EGraph()
+    root = expr_to_egraph(expr, graph)
+    monkeypatch.setattr(cegg, "ACTIVE_RULES", EXACT_RULES)
+
+    saturated = cegg.canonicalize_root(graph, root)
+
+    assert showTree(saturated) == "FillHoles(CLAHE(X0))"
 
 
 def test_training_scale_defaults_follow_dataset_collection():

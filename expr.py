@@ -232,6 +232,47 @@ class ThresholdOtsu:
 class ContourArea:
     child: Any
 
+# Additional community-library image operators exposed to the CGP grammar.
+@dataclass(unsafe_hash=True)
+class CLAHE:
+    child: Any
+
+@dataclass(unsafe_hash=True)
+class AdaptiveThreshold:
+    child: Any
+
+@dataclass(unsafe_hash=True)
+class LocalBinaryPattern:
+    child: Any
+
+@dataclass(unsafe_hash=True)
+class ContourContrast:
+    child: Any
+
+@dataclass(unsafe_hash=True)
+class ContourDissimilarity:
+    child: Any
+
+@dataclass(unsafe_hash=True)
+class ContourHomogeneity:
+    child: Any
+
+@dataclass(unsafe_hash=True)
+class ContourASM:
+    child: Any
+
+@dataclass(unsafe_hash=True)
+class ContourEnergy:
+    child: Any
+
+@dataclass(unsafe_hash=True)
+class ContourCorrelation:
+    child: Any
+
+@dataclass(unsafe_hash=True)
+class BilateralFilter:
+    child: Any
+
 # Update Expr union to include the expanded operators
 Expr = (
     Add
@@ -283,6 +324,16 @@ Expr = (
     | Mean
     | ThresholdOtsu
     | ContourArea
+    | CLAHE
+    | AdaptiveThreshold
+    | LocalBinaryPattern
+    | ContourContrast
+    | ContourDissimilarity
+    | ContourHomogeneity
+    | ContourASM
+    | ContourEnergy
+    | ContourCorrelation
+    | BilateralFilter
 )
 
 def showTree(t: Expr) -> str:
@@ -385,6 +436,26 @@ def showTree(t: Expr) -> str:
             return f"ThresholdOtsu({showTree(x)})"
         case ContourArea(x):
             return f"ContourArea({showTree(x)})"
+        case CLAHE(x):
+            return f"CLAHE({showTree(x)})"
+        case AdaptiveThreshold(x):
+            return f"AdaptiveThreshold({showTree(x)})"
+        case LocalBinaryPattern(x):
+            return f"LocalBinaryPattern({showTree(x)})"
+        case ContourContrast(x):
+            return f"ContourContrast({showTree(x)})"
+        case ContourDissimilarity(x):
+            return f"ContourDissimilarity({showTree(x)})"
+        case ContourHomogeneity(x):
+            return f"ContourHomogeneity({showTree(x)})"
+        case ContourASM(x):
+            return f"ContourASM({showTree(x)})"
+        case ContourEnergy(x):
+            return f"ContourEnergy({showTree(x)})"
+        case ContourCorrelation(x):
+            return f"ContourCorrelation({showTree(x)})"
+        case BilateralFilter(x):
+            return f"BilateralFilter({showTree(x)})"
         # Leaf nodes
         case Var(x):
             return f"X{x}"
@@ -493,6 +564,26 @@ def showEGraph(e, root) -> str:
             return f"ThresholdOtsu({showEGraph(e, x)})"
         case ContourArea(x):
             return f"ContourArea({showEGraph(e, x)})"
+        case CLAHE(x):
+            return f"CLAHE({showEGraph(e, x)})"
+        case AdaptiveThreshold(x):
+            return f"AdaptiveThreshold({showEGraph(e, x)})"
+        case LocalBinaryPattern(x):
+            return f"LocalBinaryPattern({showEGraph(e, x)})"
+        case ContourContrast(x):
+            return f"ContourContrast({showEGraph(e, x)})"
+        case ContourDissimilarity(x):
+            return f"ContourDissimilarity({showEGraph(e, x)})"
+        case ContourHomogeneity(x):
+            return f"ContourHomogeneity({showEGraph(e, x)})"
+        case ContourASM(x):
+            return f"ContourASM({showEGraph(e, x)})"
+        case ContourEnergy(x):
+            return f"ContourEnergy({showEGraph(e, x)})"
+        case ContourCorrelation(x):
+            return f"ContourCorrelation({showEGraph(e, x)})"
+        case BilateralFilter(x):
+            return f"BilateralFilter({showEGraph(e, x)})"
         # Leaf nodes
         case Var(x):
             return f"X{x}"
@@ -603,6 +694,26 @@ def replaceChildren(t: Expr, cs: [Any]) -> Expr:
             return ThresholdOtsu(*cs)
         case ContourArea(n):
             return ContourArea(*cs)
+        case CLAHE(n):
+            return CLAHE(*cs)
+        case AdaptiveThreshold(n):
+            return AdaptiveThreshold(*cs)
+        case LocalBinaryPattern(n):
+            return LocalBinaryPattern(*cs)
+        case ContourContrast(n):
+            return ContourContrast(*cs)
+        case ContourDissimilarity(n):
+            return ContourDissimilarity(*cs)
+        case ContourHomogeneity(n):
+            return ContourHomogeneity(*cs)
+        case ContourASM(n):
+            return ContourASM(*cs)
+        case ContourEnergy(n):
+            return ContourEnergy(*cs)
+        case ContourCorrelation(n):
+            return ContourCorrelation(*cs)
+        case BilateralFilter(n):
+            return BilateralFilter(*cs)
         # Leaf nodes - no children to replace
         case _ as n:
             return n
@@ -633,7 +744,12 @@ def children(t: Expr) -> [Any]:
             return [n]
         case InRange(n) | BitwiseNot(n) | SquareRoot(n) | Square(n):
             return [n]
-        case ThresholdOtsu(n) | ContourArea(n):
+        case (
+            ThresholdOtsu(n) | ContourArea(n) | CLAHE(n) | AdaptiveThreshold(n)
+            | LocalBinaryPattern(n) | ContourContrast(n) | ContourDissimilarity(n)
+            | ContourHomogeneity(n) | ContourASM(n) | ContourEnergy(n)
+            | ContourCorrelation(n) | BilateralFilter(n)
+        ):
             return [n]
         # Leaf nodes - no children
         case _:
@@ -699,6 +815,14 @@ def costFun(n):
         # Complex analysis
         case ContourArea(x):
             return 4
+        case CLAHE(x) | AdaptiveThreshold(x) | LocalBinaryPattern(x):
+            return 4
+        case (
+            ContourContrast(x) | ContourDissimilarity(x) | ContourHomogeneity(x)
+            | ContourASM(x) | ContourEnergy(x) | ContourCorrelation(x)
+            | BilateralFilter(x)
+        ):
+            return 5
         # Default for unmatched patterns
         case _:
             return 0
@@ -709,6 +833,10 @@ def number_of_consts(t: Expr) -> int:
             return 2 
         case RemoveSmallHoles(_) | RemoveSmallObjects(_) | MedianBlur(_) | GaussianBlur(_) | Pyr(_) | Denoizing(_) | RelativeDifference(_) | DistanceTransformAndThresh(_) | ContourArea(_):
             return 1
+        case CLAHE(_) | LocalBinaryPattern(_) | ContourContrast(_) | ContourDissimilarity(_) | ContourHomogeneity(_) | ContourASM(_) | ContourEnergy(_) | ContourCorrelation(_):
+            return 2
+        case AdaptiveThreshold(_) | BilateralFilter(_):
+            return 3
         case _:
             return 0
 

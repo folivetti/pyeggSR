@@ -126,6 +126,16 @@ def _function_table() -> dict[type, Any]:
         Mean: ev.f_mean,
         ThresholdOtsu: ev.f_threshold_otsu,
         ContourArea: ev.f_contour_area,
+        CLAHE: ev.f_clahe,
+        AdaptiveThreshold: ev.f_adaptive_threshold,
+        LocalBinaryPattern: ev.f_local_binary_pattern,
+        ContourContrast: ev.f_contour_contrast,
+        ContourDissimilarity: ev.f_contour_dissimilarity,
+        ContourHomogeneity: ev.f_contour_homogeneity,
+        ContourASM: ev.f_contour_ASM,
+        ContourEnergy: ev.f_contour_energy,
+        ContourCorrelation: ev.f_contour_correlation,
+        BilateralFilter: ev.f_bilateral_filter,
     }
 
 
