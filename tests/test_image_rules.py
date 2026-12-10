@@ -485,3 +485,16 @@ def test_novelty_checks_later_outputs_after_a_cached_output(monkeypatch):
     assert not cegg.check_novelty(
         graph, eids, 1, [1, 3], BitwiseNot(variable), [1, 2, 3]
     )
+
+
+def test_cegg_function_sets_select_old_and_new_grammars(monkeypatch):
+    monkeypatch.setattr(cegg, "FUNCTION_SET", "old")
+    _, old_operators = cegg.get_search_functions()
+    monkeypatch.setattr(cegg, "FUNCTION_SET", "old_new")
+    _, all_operators = cegg.get_search_functions()
+    denoising_operators = {MedianBlur, GaussianBlur, Denoizing}
+    assert set(old_operators) == set(all_operators) - denoising_operators
+
+    monkeypatch.setattr(cegg, "FUNCTION_SET", "new")
+    _, new_operators = cegg.get_search_functions()
+    assert set(new_operators) == set(all_operators)

@@ -32,6 +32,7 @@ canonical_expr_cache = {}
 compiled_expr_cache = {}
 RULE_MODE = "none"
 ACTIVE_RULES = []
+FUNCTION_SET = "old"
 DATASET_NAME = None
 SATURATION_SECONDS = 0.0
 SATURATION_CALLS = 0
@@ -117,8 +118,19 @@ def create_operator(op, children):
         field_values[f.name] = c 
     return op(**field_values)
 
-def get_fst_rnd_egraph(size, n_outputs, egraph=None):
+def get_search_functions():
+    """Return terminals and operators for the selected function grammar."""
     terminals, operators = get_terminals_and_operators(Expr)
+    if FUNCTION_SET == "old":
+        denoising_operators = {MedianBlur, GaussianBlur, Denoizing}
+        operators = [
+            operator for operator in operators
+            if operator not in denoising_operators
+        ]
+    return terminals, operators
+
+def get_fst_rnd_egraph(size, n_outputs, egraph=None):
+    terminals, operators = get_search_functions()
     if egraph is None:
         egraph = EGraph()
     # insert all variables up to d
@@ -226,7 +238,7 @@ def apply_change(egraph, old_eids, column, new_enode):
     return egraph, eids
 
 def mutation(egraph, eids, outs, atNode=True):
-    terminals, operators = get_terminals_and_operators(Expr)
+    terminals, operators = get_search_functions()
     active, inactive = get_active_nodes(egraph, eids, outs)
     if random.random() < P_INTRON and inactive:
         column = np.random.choice(inactive)
@@ -495,6 +507,7 @@ def test_evo(n_nodes, p_node, p_edge, n_evals, max_iter, dataset=None):
             "root": int(root),
             "expr": showTree(expr),
             "params": list(map(int, cache_params[ix][root])),
+            "function_set": FUNCTION_SET,
         }))
     # Must stay above the two score lines: parse.sh reads the last line as the
     # test score and the second-to-last as the training score.
@@ -527,6 +540,16 @@ if __name__ == "__main__":
         default="none",
         help="rewrite rules to use (default: none, matching the original runs)",
     )
+    parser.add_argument(
+        "--functions", "--function-set",
+        dest="function_set",
+        choices=("old", "new", "old_new"),
+        default="old",
+        help=(
+            "old uses arithmetic and image operators except MedianBlur, "
+            "GaussianBlur, and Denoizing (default); new/old_new enables all"
+        ),
+    )
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--nodes", type=int, default=20)
     parser.add_argument("--p-node", type=float, default=0.5)
@@ -537,6 +560,7 @@ if __name__ == "__main__":
 
     DATASET_NAME = args.dataset
     RULE_MODE = args.rules
+    FUNCTION_SET = "old_new" if args.function_set == "new" else args.function_set
     ACTIVE_RULES = (
         []
         if RULE_MODE == "none"
@@ -547,6 +571,7 @@ if __name__ == "__main__":
     if args.seed is not None:
         random.seed(args.seed)
         np.random.seed(args.seed)
+    print(f"Function set: {FUNCTION_SET}")
 
     if args.mode == "optuna":
         try:
