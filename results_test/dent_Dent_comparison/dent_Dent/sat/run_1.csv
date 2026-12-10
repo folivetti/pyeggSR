@@ -38,3 +38,11 @@ score: 0.0
 2000 1415
 3000 2139
 4000 2866
+5000 3389
+3584,0.5154335638000322
+>> 15400 DistanceTransformAndThresh(DistanceTransformAndThresh(BitwiseXor(X5, X0)))
+3616,0.5173960541745106
+>> 13734 DistanceTransformAndThresh(BitwiseXor(X5, X0))
+3666,0.5290067715370289
+>> 15566 DistanceTransformAndThresh(BitwiseAndMask(BitwiseXor(X5, X0), X4))
+6000 3882

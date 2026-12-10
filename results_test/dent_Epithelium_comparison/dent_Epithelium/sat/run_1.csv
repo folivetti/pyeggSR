@@ -30,3 +30,4 @@ score: 0.0
 >> 4797 BitwiseAnd(X1, RemoveSmallObjects(ThresholdOtsu(FluoTopHat(X4))))
 1694,0.673262668546165
 >> 4795 RemoveSmallObjects(ThresholdOtsu(FluoTopHat(X4)))
+3000 1881
