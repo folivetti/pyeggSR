@@ -1,0 +1,17 @@
+Function set: old
+Training image scale: 0.2
+score: 0.0
+>> 24 RobertCross(FillHoles(X2))
+6,0.16346600850451293
+>> 48 RelativeDifference(Max(X0, X5))
+10,0.16346600850451293
+>> 41 Max(X0, X5)
+17,0.1736527861136324
+>> 16 ThresholdAt1(X1)
+24,0.17366905739151314
+>> 107 log(Canny(X3))
+36,0.177358275680247
+>> 19 Canny(X1)
+FINAL_MODEL {"output": 0, "root": 144, "expr": "RobertCross(BitwiseAnd(X5, Canny(X3)))", "params": [42, 202], "function_set": "old", "train_scale": 0.2}
+Final training score: 0.177358275680247
+Final test score: 0.18922525500747842 with 50 evaluations

@@ -29,8 +29,7 @@ if [ "$START" -lt 1 ] || [ "$END" -lt "$START" ] \
 fi
 
 DATASET_OUT="$OUT_DIR/$DATASET"
-mkdir -p "$DATASET_OUT/paper" "$DATASET_OUT/sat" \
-    "$DATASET_OUT/more_functions" "$DATASET_OUT/tuned"
+mkdir -p "$DATASET_OUT/sat" "$DATASET_OUT/more_functions" "$DATASET_OUT/tuned"
 
 TIME_LOG="$DATASET_OUT/time"
 
@@ -58,11 +57,10 @@ run_arm() {
 
 i=$START
 while [ "$i" -le "$END" ]; do
-    # Paper baseline -> SAT: old function grammar, with/without exact SAT.
-    run_arm paper none old "$i"
+    # SAT-only baseline using the old function set.
     run_arm sat exact old "$i"
 
-    # SAT -> expanded grammar: keep SAT fixed, add the new image operators.
+    # Keep SAT fixed and add the new image operators.
     run_arm more_functions exact new "$i"
 
     # Expanded grammar -> tuned: paired run seed, with DE over the same model.
