@@ -2,8 +2,8 @@
   kur = np.mean(kurtosis(img, fisher=True))
 /home/yurilavinas/pyeggSR/evaluate.py:626: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
   skew1 = np.mean(skew(img))
-1915.39user 344.87system 27:30.78elapsed 136%CPU (0avgtext+0avgdata 809504maxresident)k
-0inputs+1504outputs (0major+221288minor)pagefaults 0swaps
+1912.62user 343.21system 27:28.44elapsed 136%CPU (0avgtext+0avgdata 808768maxresident)k
+0inputs+1512outputs (0major+216980minor)pagefaults 0swaps
 /home/yurilavinas/pyeggSR/evaluate.py:625: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
   kur = np.mean(kurtosis(img, fisher=True))
 /home/yurilavinas/pyeggSR/evaluate.py:626: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.

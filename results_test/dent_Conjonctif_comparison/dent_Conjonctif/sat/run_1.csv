@@ -154,3 +154,35 @@ score: 0.0
 78000 40499
 79000 41136
 80000 41765
+81000 42388
+82000 43052
+83000 43735
+84000 44334
+44382,0.6040896225227499
+>> 234505 Open(ThresholdAt1(FillHoles(RobertCross(BitwiseAnd((MorphTopHat(X2)) - (X4), FluoTopHat((X2) - (X0)))))))
+85000 44954
+86000 45383
+87000 45839
+45925,0.6184661864464026
+>> 246003 Open(Open(ThresholdAt1(FillHoles(RobertCross(BitwiseAnd((MorphTopHat(X2)) - ((FluoTopHat((X2) - (X0))) - (MorphTopHat(X2))), FluoTopHat((X2) - (X0))))))))
+45947,0.6184661864464026
+>> 245453 Open(ThresholdAt1(FillHoles(RobertCross(BitwiseAnd((MorphTopHat(X2)) - ((FluoTopHat((X2) - (X0))) - (MorphTopHat(X2))), FluoTopHat((X2) - (X0)))))))
+88000 46438
+89000 46920
+90000 47462
+47465,0.6186284549181661
+>> 256870 SquareRoot(Open((FillHoles(RobertCross(BitwiseAnd((MorphTopHat(X2)) - ((FluoTopHat((X2) - (X0))) - (MorphTopHat(X2))), FluoTopHat((X2) - (X0)))))) - (X0)))
+47501,0.6186284549181661
+>> 254262 Open((FillHoles(RobertCross(BitwiseAnd((MorphTopHat(X2)) - ((FluoTopHat((X2) - (X0))) - (MorphTopHat(X2))), FluoTopHat((X2) - (X0)))))) - (X0))
+91000 47932
+92000 48280
+93000 48637
+94000 48939
+95000 49197
+96000 49418
+97000 49641
+98000 49858
+FINAL_MODEL {"output": 0, "root": 224784, "expr": "BitwiseAndMask(Open((FillHoles(RobertCross(BitwiseAnd((MorphTopHat(X5)) - (X4), Sharpen((X2) - (X0)))))) + (RobertCross(BitwiseAnd((MorphTopHat(X5)) - (X4), Sharpen((X2) - (X0)))))), ThresholdOtsu(Close(X0)))", "params": [154, 11, 133, 218, 35, 134, 116, 91], "function_set": "old", "train_scale": 0.2}
+Equality saturation: 51325 roots, 48.053s total (exact)
+Final training score: 0.6186284549181661
+Final test score: 0.02023646467640816 with 50000 evaluations

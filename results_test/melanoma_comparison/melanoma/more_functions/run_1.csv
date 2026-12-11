@@ -31,3 +31,18 @@ score: 0.10534703351449276
 351,0.7580275754735136
 >> 991 FluoTopHat(ContourContrast(ThresholdOtsu(X4)))
 1000 645
+2000 1296
+3000 1862
+4000 2443
+2886,0.7582276264891604
+>> 9081 (ContourDissimilarity(ThresholdOtsu(X4))) - (X5)
+5000 3035
+6000 3490
+7000 4126
+4509,0.7611159999356921
+>> 16046 RemoveSmallHoles((ContourContrast(ThresholdOtsu(X4))) - (BitwiseOr(X5, X2)))
+8000 4599
+4781,0.7617163988201411
+>> 17259 ContourASM(ThresholdOtsu((ContourHomogeneity(ThresholdOtsu(X4))) - (X0)))
+4981,0.7629950831691316
+>> 18594 BilateralFilter(ContourContrast(ThresholdOtsu((ContourArea(ThresholdOtsu(X4))) - (SquareRoot(X1)))))

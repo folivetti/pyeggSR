@@ -1,0 +1,24 @@
+Function set: old_new
+Training image scale: 0.2
+score: 0.16346600850451293
+>> 22 log((X5) + (FillHoles(X0)))
+6,0.16346600850451293
+>> 25 RemoveSmallHoles(SquareRoot(X0))
+9,0.16346600850451293
+>> 26 Square(X0)
+17,0.16346600850451293
+>> 6 RemoveSmallHoles(X5)
+20,0.16346600850451293
+>> 82 (X0) + (AbsoluteDifference(X5))
+33,0.16346600850451293
+>> 103 RemoveSmallHoles(AbsoluteDifference(X0))
+39,0.16389313462440966
+>> 89 RemoveSmallHoles(X3)
+86,0.16502811353499708
+>> 261 FillHoles(DistanceTransform(X4))
+104,0.17812419934687782
+>> 300 MorphBlackHat(AbsoluteDifference(AbsoluteDifference(X4)))
+116,0.18241721309604308
+>> 302 MorphTopHat(X4)
+132,0.219927188423401
+>> 359 DistanceTransformAndThresh(MorphBlackHat(Mean(ContourCorrelation(X4), X3)))

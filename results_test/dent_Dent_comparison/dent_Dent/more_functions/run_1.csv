@@ -1,0 +1,24 @@
+Function set: old_new
+Training image scale: 0.2
+score: 0.17118563395875272
+>> 22 log((X5) + (FillHoles(X0)))
+6,0.17118563395875272
+>> 25 RemoveSmallHoles(SquareRoot(X0))
+9,0.17118563395875272
+>> 26 Square(X0)
+17,0.17118563395875272
+>> 6 RemoveSmallHoles(X5)
+20,0.17118563395875272
+>> 82 (X0) + (AbsoluteDifference(X5))
+24,0.18112020089972636
+>> 99 log(AbsoluteDifference(AbsoluteDifference(X2)))
+38,0.19592456466961816
+>> 126 Kirsch(X0)
+54,0.22164430796404555
+>> 154 RemoveSmallObjects(InRange(X0))
+255,0.23385711487482347
+>> 703 ThresholdOtsu((X5) - (MorphGradient((X4) + (X3))))
+370,0.25565054546528193
+>> 1161 Square(exp(X4))
+406,0.2890835040158933
+>> 1163 ThresholdOtsu(Erode(Square(exp(X4))))

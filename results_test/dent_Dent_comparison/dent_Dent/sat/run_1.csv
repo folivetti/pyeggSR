@@ -105,3 +105,152 @@ score: 0.0
 51000 19588
 52000 19795
 53000 19996
+54000 20188
+55000 20405
+56000 20622
+57000 20847
+58000 21058
+21142,0.6165258641404529
+>> 81587 BitwiseAnd(BitwiseOr(BitwiseOr(BitwiseAndMask(BitwiseAnd(BitwiseAnd(X0, DistanceTransformAndThresh(BitwiseXor(X5, X0))), FluoTopHat(X0)), Threshold(BitwiseAnd(X0, DistanceTransformAndThresh(BitwiseXor(X5, X0))))), X2), X1), RemoveSmallHoles(BitwiseAndMask(DistanceTransformAndThresh(BitwiseXor(X5, X0)), FluoTopHat(X0))))
+59000 21538
+60000 22194
+61000 22856
+62000 23500
+63000 23904
+64000 24196
+65000 24458
+66000 24826
+67000 25424
+68000 26075
+69000 26725
+70000 27327
+71000 27838
+72000 28412
+73000 28969
+74000 29556
+75000 30174
+76000 30848
+77000 31549
+78000 32200
+79000 32870
+80000 33542
+33786,0.6418541546776112
+>> 152173 ThresholdOtsu(BitwiseAnd(DistanceTransformAndThresh(Embossing(X2)), X4))
+81000 34176
+82000 34707
+83000 35432
+35723,0.7127624054901379
+>> 169202 ThresholdAt1(BinaryInRange(BitwiseAnd(ThresholdAt1(DistanceTransformAndThresh(Embossing(X1))), X4)))
+35726,0.7127624054901379
+>> 169023 BinaryInRange(BitwiseAnd(ThresholdAt1(DistanceTransformAndThresh(Embossing(X1))), X4))
+84000 36050
+85000 36537
+36575,0.7127624054901379
+>> 174671 ThresholdOtsu(BinaryInRange(BitwiseAnd(ThresholdAt1(DistanceTransformAndThresh(Embossing(X1))), X4)))
+36610,0.7127624054901379
+>> 169023 BinaryInRange(BitwiseAnd(ThresholdAt1(DistanceTransformAndThresh(Embossing(X1))), X4))
+36618,0.7127624054901379
+>> 174671 ThresholdOtsu(BinaryInRange(BitwiseAnd(ThresholdAt1(DistanceTransformAndThresh(Embossing(X1))), X4)))
+36629,0.7127624054901379
+>> 169023 BinaryInRange(BitwiseAnd(ThresholdAt1(DistanceTransformAndThresh(Embossing(X1))), X4))
+36642,0.7127624054901379
+>> 174671 ThresholdOtsu(BinaryInRange(BitwiseAnd(ThresholdAt1(DistanceTransformAndThresh(Embossing(X1))), X4)))
+36645,0.7127624054901379
+>> 169023 BinaryInRange(BitwiseAnd(ThresholdAt1(DistanceTransformAndThresh(Embossing(X1))), X4))
+86000 36831
+87000 37094
+88000 37355
+89000 37649
+90000 37914
+91000 38167
+92000 38451
+93000 38786
+94000 39415
+95000 39958
+40505,0.73658330579474
+>> 198456 BitwiseAnd(ThresholdOtsu(BitwiseAnd(BitwiseAndMask(DistanceTransformAndThresh(Embossing(X1)), BitwiseOr(Max(X0, X1), Mean(Embossing(X1), Embossing(X1)))), X4)), X4)
+40524,0.7454812687173872
+>> 198429 ThresholdOtsu(BitwiseAnd(BitwiseAndMask(DistanceTransformAndThresh(Embossing(X1)), BitwiseOr(Max(X0, X1), Mean(Embossing(X1), Embossing(X1)))), X4))
+96000 40587
+97000 41075
+98000 41346
+99000 41581
+100000 41771
+101000 41947
+102000 42121
+103000 42290
+104000 42478
+105000 42641
+106000 42789
+107000 42952
+108000 43129
+109000 43288
+110000 43453
+111000 43621
+112000 43782
+113000 43957
+114000 44118
+115000 44303
+116000 44492
+117000 44650
+118000 44780
+119000 44912
+120000 45047
+121000 45192
+122000 45323
+123000 45453
+124000 45582
+125000 45733
+126000 45854
+127000 45983
+128000 46125
+129000 46250
+130000 46365
+131000 46474
+132000 46575
+133000 46677
+134000 46766
+135000 46878
+136000 46996
+137000 47100
+138000 47206
+139000 47323
+140000 47414
+141000 47523
+142000 47610
+143000 47672
+144000 47738
+145000 47813
+146000 47883
+147000 47959
+148000 48030
+149000 48093
+150000 48172
+151000 48245
+152000 48314
+153000 48400
+154000 48476
+155000 48549
+156000 48607
+157000 48673
+158000 48754
+159000 48824
+160000 48895
+161000 48967
+162000 49033
+163000 49092
+164000 49148
+165000 49213
+166000 49276
+167000 49349
+168000 49412
+169000 49464
+170000 49518
+171000 49568
+172000 49621
+49624,0.747725034229393
+>> 243180 BitwiseOr(ThresholdOtsu(BitwiseAnd(BitwiseAndMask(DistanceTransformAndThresh(Embossing(X1)), BitwiseOr(Max(X0, X1), Mean(Embossing(X1), Embossing(X1)))), X4)), RelativeDifference(Dilate(ThresholdOtsu(BitwiseAndMask(ThresholdOtsu(BitwiseAnd(BitwiseAndMask(DistanceTransformAndThresh(Embossing(X1)), BitwiseOr(Max(X0, X1), Mean(Embossing(X1), Embossing(X1)))), X4)), BitwiseAndMask(X3, AbsoluteDifference2(X3, BitwiseAndMask(DistanceTransformAndThresh(Embossing(X1)), BitwiseOr(Max(X0, X1), Mean(Embossing(X1), Embossing(X1)))))))))))
+FINAL_MODEL {"output": 0, "root": 165420, "expr": "Square(BitwiseAnd(Dilate(AbsoluteDifference2(RemoveSmallHoles(ContourArea(X5)), DistanceTransformAndThresh(Embossing(X1)))), X4))", "params": [226, 36, 93, 61, 46], "function_set": "old", "train_scale": 0.2}
+Equality saturation: 50554 roots, 43.772s total (exact)
+Final training score: 0.747725034229393
+Final test score: 0.5709829941427053 with 50000 evaluations
