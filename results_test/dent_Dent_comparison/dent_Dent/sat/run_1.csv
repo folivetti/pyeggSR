@@ -33,9 +33,3 @@ score: 0.0
 >> 2673 Min(Embossing(X4), Erode(Embossing(X4)))
 987,0.4004052169442063
 >> 2851 Kirsch(Erode(Embossing(X4)))
-1232,0.4167053882773751
->> 3617 Erode(Embossing(Max(X4, X4)))
-2000 1415
-3000 2139
-4000 2866
-5000 3389
