@@ -62,3 +62,17 @@ score: 0.0
 >> 28287 RelativeDifference(Dilate(DistanceTransformAndThresh(BitwiseXor(X5, X0))))
 13000 6942
 14000 7482
+7881,0.591791697813043
+>> 32507 FillHoles(RelativeDifference(Dilate(DistanceTransformAndThresh(BitwiseXor(X5, X0)))))
+15000 7924
+16000 8580
+17000 9064
+18000 9633
+19000 10193
+20000 10694
+21000 11293
+22000 11833
+23000 12352
+12740,0.6135617673130099
+>> 50913 RemoveSmallHoles(BitwiseAndMask(DistanceTransformAndThresh(BitwiseXor(X5, X0)), FluoTopHat(X0)))
+24000 12902
