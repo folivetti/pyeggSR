@@ -37,3 +37,82 @@ score: 0.0
 1000 693
 2000 1083
 3000 1524
+1728,0.4126664373760836
+>> 6812 FillHoles(ThresholdOtsu(MorphTopHat(BitwiseAnd(X0, FillHoles(X0)))))
+1772,0.4197301540169935
+>> 698 ThresholdOtsu(MorphTopHat(X1))
+1796,0.436198054027667
+>> 7230 FillHoles(ThresholdOtsu(MorphTopHat(X1)))
+4000 2163
+5000 2743
+6000 3224
+7000 3586
+3732,0.4604449289877402
+>> 18305 log(MorphTopHat((Mean(MorphTopHat(X2), X4)) - (X4)))
+3878,0.47083016676025063
+>> 10128 (ThresholdOtsu(MorphTopHat(X2))) - (X4)
+8000 4053
+9000 4443
+10000 4760
+11000 5057
+12000 5326
+13000 5587
+14000 5792
+15000 6132
+16000 6502
+17000 6939
+7176,0.4711214266515391
+>> 40550 Min((X1) + ((X3) + (X5)), (Mean(AbsoluteDifference2((X1) + ((X3) + (X5)), X4), ThresholdOtsu(MorphTopHat(X2)))) - (AbsoluteDifference2((X1) + ((X3) + (X5)), X4)))
+7177,0.4727116470437931
+>> 40543 (Mean(AbsoluteDifference2((X1) + ((X3) + (X5)), X4), ThresholdOtsu(MorphTopHat(X2)))) - (AbsoluteDifference2((X1) + ((X3) + (X5)), X4))
+18000 7544
+19000 7818
+20000 7990
+21000 8101
+22000 8204
+23000 8312
+24000 8406
+8439,0.5180616556712351
+>> 50824 DistanceTransform(RemoveSmallHoles(Min((Mean(AbsoluteDifference2(((X3) + (X5)) + ((X3) + (X5)), X4), ThresholdOtsu(MorphTopHat(X2)))) - (AbsoluteDifference2(((X3) + (X5)) + ((X3) + (X5)), X4)), X4)))
+8457,0.5685234963179385
+>> 50828 Sharpen(Open(DistanceTransform(RemoveSmallHoles(Min((Mean(AbsoluteDifference2(((X3) + (X5)) + ((X3) + (X5)), X4), ThresholdOtsu(MorphTopHat(X2)))) - (AbsoluteDifference2(((X3) + (X5)) + ((X3) + (X5)), X4)), X4)))))
+25000 8904
+26000 9598
+27000 10275
+10555,0.5716154344162133
+>> 66770 Open(Square(RemoveSmallHoles((Mean(AbsoluteDifference2(((X1) + (X1)) + (X5), X4), Sharpen(MorphTopHat(X1)))) - (AbsoluteDifference2(((X1) + (X1)) + (X5), X4)))))
+28000 10958
+11172,0.5768671929945112
+>> 71723 exp(Open(FillHoles(RemoveSmallObjects((Mean(BitwiseAnd(AbsoluteDifference2(X5, X2), X4), MorphTopHat(X2))) - (BitwiseAnd(AbsoluteDifference2(X5, X2), X4))))))
+11214,0.5799271428989579
+>> 70799 Open(FillHoles(RemoveSmallObjects((Mean(BitwiseAnd(AbsoluteDifference2(X5, X2), X4), MorphTopHat(X2))) - (BitwiseAnd(AbsoluteDifference2(X5, X2), X4)))))
+29000 11661
+30000 12346
+31000 13051
+13521,0.5907673646334732
+>> 86440 BitwiseAnd(Open(FillHoles(RobertCross(BitwiseNot((MorphTopHat(X2)) - (X4))))), Min(BitwiseAnd(X2, Max(X2, X2)), X5))
+32000 13763
+33000 14386
+34000 14994
+35000 15547
+36000 16157
+37000 16757
+38000 17345
+39000 17919
+40000 18576
+41000 19160
+42000 19736
+43000 20306
+44000 20792
+45000 21325
+46000 21909
+47000 22510
+48000 23133
+49000 23711
+50000 24211
+51000 24663
+52000 25188
+53000 25815
+54000 26417
+55000 26930
+56000 27481
