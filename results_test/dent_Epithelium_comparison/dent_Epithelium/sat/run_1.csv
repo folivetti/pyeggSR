@@ -35,3 +35,4 @@ score: 0.0
 >> 7627 Threshold(RemoveSmallObjects(ThresholdOtsu(FluoTopHat(X4))))
 2069,0.6959461052623789
 >> 7631 Square(FillHoles(RemoveSmallObjects(ThresholdOtsu(FluoTopHat(X4)))))
+4000 2498
