@@ -31,3 +31,4 @@ score: 0.10534703351449276
 351,0.7580275754735136
 >> 991 FluoTopHat(ContourContrast(ThresholdOtsu(X4)))
 1000 645
+2000 1296

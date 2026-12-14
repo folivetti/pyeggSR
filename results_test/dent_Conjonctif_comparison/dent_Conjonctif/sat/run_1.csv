@@ -145,3 +145,16 @@ score: 0.0
 71000 36187
 72000 36703
 73000 37310
+74000 37923
+38257,0.6015197650969608
+>> 198761 Pyr(Open(BitwiseAndMask(Square(FillHoles(RobertCross(BitwiseAnd((MorphTopHat(X5)) - (X4), Min(Sharpen(Embossing(X2)), X4))))), X5)))
+75000 38546
+76000 39209
+77000 39852
+78000 40499
+79000 41136
+80000 41765
+FINAL_MODEL {"output": 0, "root": 206802, "expr": "ThresholdAt1(Open(exp(exp(SquareRoot(FillHoles(RobertCross(BitwiseAnd((MorphTopHat(X5)) - (X4), Min(Sharpen((X2) - (X0)), AbsoluteDifference((X2) - (X0)))))))))))", "params": [173, 14, 65, 110, 153, 202, 145, 234], "function_set": "old", "train_scale": 0.2}
+Equality saturation: 42764 roots, 40.544s total (exact)
+Final training score: 0.6015197650969608
+Final test score: 0.031129449625668368 with 41765 evaluations

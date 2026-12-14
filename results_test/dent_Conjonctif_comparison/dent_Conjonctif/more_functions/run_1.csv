@@ -1,0 +1,16 @@
+Function set: old_new
+Training image scale: 0.2
+score: 0.16346600850451293
+>> 22 log((X5) + (FillHoles(X0)))
+6,0.16346600850451293
+>> 25 RemoveSmallHoles(SquareRoot(X0))
+9,0.16346600850451293
+>> 26 Square(X0)
+17,0.16346600850451293
+>> 6 RemoveSmallHoles(X5)
+20,0.16346600850451293
+>> 82 (X0) + (AbsoluteDifference(X5))
+33,0.16346600850451293
+>> 103 RemoveSmallHoles(AbsoluteDifference(X0))
+39,0.16389313462440966
+>> 89 RemoveSmallHoles(X3)
