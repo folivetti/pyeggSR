@@ -64,9 +64,7 @@ run_arm() {
             echo "[$arm] seed $seed already complete; reusing $run_log"
             return 0
         fi
-        echo "Incomplete result exists; refusing to overwrite: $run_log" >&2
-        echo "Use a new OUT_DIR or remove that incomplete run before resuming." >&2
-        exit 1
+        echo "[$arm] restarting incomplete seed $seed; overwriting $run_log" >&2
     fi
     echo "[$arm] starting independent run seed $seed"
     if command -v gtime >/dev/null 2>&1; then
@@ -96,6 +94,11 @@ while [ "$i" -le "$END" ]; do
     if [ -e "$tuned_csv" ] && [ -e "$tuned_curve" ]; then
         echo "[tuned] seed $i already complete; reusing $tuned_csv"
     else
+        for partial in "$tuned_csv" "$tuned_curve"; do
+            if [ -e "$partial" ]; then
+                echo "[tuned] overwriting incomplete file $partial" >&2
+            fi
+        done
         echo "[tuned] starting DE tuning for seed $i"
         python posttune_de.py "$DATASET_OUT/more_functions/run_${i}.csv" \
             --dataset "$DATASET" --seed "$i" --budget "$DE_BUDGET" \
