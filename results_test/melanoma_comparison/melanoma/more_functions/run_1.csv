@@ -26,3 +26,5 @@ score: 0.10534703351449276
 >> 137 RemoveSmallObjects(BitwiseAndMask(X2, X4))
 178,0.6736601993700392
 >> 451 FluoTopHat(Threshold(X4))
+285,0.7564209546609183
+>> 766 ContourContrast(ThresholdOtsu(X4))
