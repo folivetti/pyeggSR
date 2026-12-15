@@ -16,3 +16,14 @@ score: 0.24430306482344516
 >> 240 RobertCross(Denoizing(X0))
 110,0.31504987946701524
 >> 257 InRange(X3)
+382,0.32618858878808915
+>> 530 FluoTopHat(X4)
+522,0.37275366267142107
+>> 1564 ThresholdAt1(AbsoluteDifference2(X4, X2))
+535,0.4068970831226473
+>> 1591 Dilate(ThresholdOtsu(RobertCross(X4)))
+1000 538
+690,0.45083205536643506
+>> 2163 ThresholdOtsu(GaussianBlur(X4))
+700,0.45442750824262645
+>> 2176 Square(ThresholdOtsu(GaussianBlur(X4)))
