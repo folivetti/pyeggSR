@@ -14,3 +14,11 @@ score: 0.16346600850451293
 >> 103 RemoveSmallHoles(AbsoluteDifference(X0))
 39,0.16389313462440966
 >> 89 RemoveSmallHoles(X3)
+86,0.16502811353499708
+>> 261 FillHoles(DistanceTransform(X4))
+104,0.17812419934687782
+>> 300 MorphBlackHat(AbsoluteDifference(AbsoluteDifference(X4)))
+116,0.18241721309604308
+>> 302 MorphTopHat(X4)
+132,0.219927188423401
+>> 359 DistanceTransformAndThresh(MorphBlackHat(Mean(ContourCorrelation(X4), X3)))
