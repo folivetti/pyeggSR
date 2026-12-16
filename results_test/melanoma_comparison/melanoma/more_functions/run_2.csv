@@ -12,3 +12,20 @@ score: 0.0
 >> 26 BitwiseNot(X2)
 40,0.500697463932139
 >> 66 ContourHomogeneity(X3)
+392,0.5995593739135083
+>> 1050 log(ContourCorrelation(ThresholdOtsu(X4)))
+427,0.6835377687792336
+>> 1153 log(ThresholdOtsu(X4))
+518,0.6835377687792336
+>> 259 ThresholdOtsu(X4)
+1000 675
+972,0.7047967975131965
+>> 3590 DistanceTransform(InRange(X0))
+2000 1183
+1238,0.7123076596860652
+>> 4196 ContourDissimilarity(RemoveSmallHoles(BinaryInRange(BitwiseAnd(X0, Close(Threshold(X2))))))
+3000 1863
+2132,0.7306199930899684
+>> 8933 RemoveSmallHoles(BinaryInRange((X5) - (X4)))
+2167,0.7354464317517574
+>> 9668 FillHoles(BinaryInRange((X0) - (X4)))
