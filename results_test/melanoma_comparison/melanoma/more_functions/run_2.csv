@@ -1,0 +1,14 @@
+Function set: old_new
+Training image scale: 0.25
+score: 0.0
+>> 15 log(ContourDissimilarity(X5))
+2,0.0
+>> 25 MorphTopHat(Embossing(MorphGradient(DistanceTransformAndThresh(X2))))
+3,0.0
+>> 14 ThresholdAt1(MorphGradient(X0))
+4,0.3237947661374308
+>> 12 Square(MorphGradient(X0))
+31,0.3759067139815173
+>> 26 BitwiseNot(X2)
+40,0.500697463932139
+>> 66 ContourHomogeneity(X3)

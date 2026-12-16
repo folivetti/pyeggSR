@@ -57,3 +57,100 @@ score: 0.10534703351449276
 29000 13694
 30000 14395
 31000 15082
+32000 15822
+33000 16576
+34000 17312
+17349,0.7933627898366521
+>> 93184 exp((RelativeDifference(Max(X4, X1))) - (BitwiseAnd(X5, X0)))
+17367,0.7949760818833501
+>> 93183 (RelativeDifference(Max(X4, X1))) - (BitwiseAnd(X5, X0))
+35000 18015
+36000 18727
+37000 19351
+38000 20070
+20397,0.8101213904047789
+>> 110527 FillHoles(Close((X4) - (X3)))
+20502,0.8152514845323545
+>> 111007 (Close((X4) - (X3))) - (ThresholdAt1(ThresholdOtsu(X1)))
+20703,0.8481209940208297
+>> 112308 FillHoles((Close((X4) - (X3))) - (ThresholdOtsu(X0)))
+39000 20765
+40000 21239
+41000 21571
+21575,0.8481209940208297
+>> 117184 FillHoles(FillHoles((Close((X4) - (X3))) - (ThresholdOtsu(X0))))
+21611,0.8481209940208297
+>> 112308 FillHoles((Close((X4) - (X3))) - (ThresholdOtsu(X0)))
+42000 21838
+43000 22122
+44000 22348
+45000 22578
+46000 22806
+47000 23009
+48000 23226
+49000 23438
+23619,0.8541973354310363
+>> 124315 (Pyr(Close((X4) - (X3)))) - (ThresholdOtsu(X0))
+50000 23858
+51000 24217
+52000 24402
+24719,0.8653726608959222
+>> 133997 Min(X5, (Close(Pyr(Close((X4) - (X3))))) - (ThresholdOtsu(X0)))
+24827,0.8744165644567682
+>> 135034 FillHoles((Close(Pyr(Close((X4) - (X3))))) - (ThresholdOtsu(X0)))
+53000 24849
+54000 25442
+55000 25827
+56000 26104
+26280,0.8770712912465709
+>> 150243 ContourArea(FillHoles((Close(Pyr(ThresholdOtsu(((X4) - (X3)) - (Threshold(X0)))))) - (Threshold(X0))))
+26291,0.8773760913845347
+>> 139115 FillHoles((Close(Pyr(ThresholdOtsu(((X4) - (X3)) - (Threshold(X0)))))) - (Threshold(X0)))
+57000 26292
+58000 26405
+59000 26492
+60000 26580
+61000 26672
+26673,0.8791578467378759
+>> 152613 BitwiseAnd(X1, FillHoles((Close(Pyr(ThresholdOtsu(((X4) - (X3)) - (Threshold(X0)))))) - (Threshold(X0))))
+27043,0.8823597283737902
+>> 155729 BitwiseAnd(BitwiseXor(((X4) - (X3)) - (ThresholdOtsu(X0)), BitwiseAnd(X4, FillHoles((Close(Kirsch(ThresholdOtsu(((X4) - (X3)) - (ThresholdOtsu(X0)))))) - (ThresholdOtsu(X0))))), BitwiseAnd(X4, FillHoles((Close(Kirsch(ThresholdOtsu(((X4) - (X3)) - (ThresholdOtsu(X0)))))) - (ThresholdOtsu(X0)))))
+27098,0.88301855569906
+>> 155523 BitwiseAnd(X4, FillHoles((Close(Kirsch(ThresholdOtsu(((X4) - (X3)) - (ThresholdOtsu(X0)))))) - (ThresholdOtsu(X0))))
+62000 27362
+27626,0.8834636846777347
+>> 160805 FillHoles((Close(Kirsch(BitwiseAnd(ThresholdOtsu((X4) - (X3)), X4)))) - (ThresholdOtsu(X0)))
+27633,0.8837819947870851
+>> 160806 BitwiseAnd(X3, FillHoles((Close(Kirsch(BitwiseAnd(ThresholdOtsu((X4) - (X3)), X4)))) - (ThresholdOtsu(X0))))
+63000 27984
+64000 28326
+65000 28563
+28603,0.8837819947870851
+>> 171938 Min(FillHoles((Close(Kirsch(BitwiseAnd(ThresholdOtsu((X4) - (X3)), X4)))) - (ThresholdOtsu(X0))), BitwiseAnd(X3, FillHoles((Close(Kirsch(BitwiseAnd(ThresholdOtsu((X4) - (X3)), X4)))) - (ThresholdOtsu(X0)))))
+28683,0.8837819947870851
+>> 160806 BitwiseAnd(X3, FillHoles((Close(Kirsch(BitwiseAnd(ThresholdOtsu((X4) - (X3)), X4)))) - (ThresholdOtsu(X0))))
+28690,0.8837819947870851
+>> 171938 Min(FillHoles((Close(Kirsch(BitwiseAnd(ThresholdOtsu((X4) - (X3)), X4)))) - (ThresholdOtsu(X0))), BitwiseAnd(X3, FillHoles((Close(Kirsch(BitwiseAnd(ThresholdOtsu((X4) - (X3)), X4)))) - (ThresholdOtsu(X0)))))
+28695,0.8837819947870851
+>> 160806 BitwiseAnd(X3, FillHoles((Close(Kirsch(BitwiseAnd(ThresholdOtsu((X4) - (X3)), X4)))) - (ThresholdOtsu(X0))))
+66000 28795
+67000 28898
+68000 29001
+69000 29084
+70000 29166
+71000 29250
+72000 29338
+29387,0.8852268701749245
+>> 177524 BitwiseOr(ThresholdOtsu((X4) - (X3)), BitwiseAnd(X3, FillHoles((Close(Kirsch(BitwiseAnd(ThresholdOtsu((X4) - (X3)), X4)))) - (ThresholdOtsu(X0)))))
+73000 29667
+74000 30130
+75000 30364
+76000 30580
+77000 30688
+78000 30782
+79000 30850
+80000 30938
+FINAL_MODEL {"output": 0, "root": 160089, "expr": "BitwiseAnd(X3, FillHoles((Close(Kirsch(ThresholdOtsu(ThresholdOtsu((X4) - (X3)))))) - (ThresholdOtsu(X0))))", "params": [244, 21], "function_set": "old", "train_scale": 0.25}
+Equality saturation: 31406 roots, 28.854s total (exact)
+Final training score: 0.8852268701749245
+Final test score: 0.8559139135265855 with 30938 evaluations
