@@ -1,0 +1,59 @@
+Function set: old
+Training image scale: 0.25
+score: 0.10534703351449276
+>> 15 Erode(X5)
+2,0.6835377687792336
+>> 12 ThresholdOtsu(X4)
+31,0.7000440337672601
+>> 24 RemoveSmallHoles(Square(X4))
+1000 672
+838,0.7395443426348
+>> 2061 FillHoles(ThresholdOtsu(AbsoluteDifference2(X4, RemoveSmallObjects(exp(X1)))))
+859,0.7395443426348
+>> 2176 Sharpen(FillHoles(ThresholdOtsu(BitwiseAnd(X4, RemoveSmallHoles(RemoveSmallObjects(X0))))))
+897,0.7395443426348
+>> 2252 FillHoles(ThresholdOtsu(FluoTopHat(X4)))
+1057,0.7441001015075663
+>> 2809 Min(ContourArea(BitwiseAnd(RemoveSmallObjects(AbsoluteDifference2(X3, X2)), ThresholdOtsu(FluoTopHat(X4)))), X5)
+1124,0.751795522372848
+>> 3073 ThresholdOtsu(Pyr(X4))
+1125,0.772615729065757
+>> 3127 Min(Min(X1, ThresholdOtsu(Pyr(X4))), X5)
+2000 1425
+3000 2130
+4000 2818
+5000 3423
+6000 3980
+7000 4396
+4897,0.773670116845189
+>> 25035 Square(Square(AbsoluteDifference2(ThresholdAt1(X0), Erode(Laplacian(X2)))))
+4940,0.7787824337621978
+>> 24104 Square(AbsoluteDifference2(ThresholdAt1(ThresholdAt1(X0)), Erode(Laplacian(X2))))
+8000 4980
+9000 5583
+5858,0.7831568868742615
+>> 30509 ThresholdAt1(BinaryInRange(BitwiseAndMask(X0, Mean(ThresholdAt1(X0), BitwiseAndMask(X0, ThresholdAt1(X0))))))
+5895,0.7863688968206103
+>> 29734 Square(AbsoluteDifference2(ThresholdAt1(X0), ThresholdOtsu(BitwiseXor(X2, X2))))
+10000 6178
+11000 6655
+12000 7206
+13000 7652
+14000 8326
+15000 8966
+16000 9592
+17000 10035
+18000 10276
+19000 10486
+20000 10689
+21000 10899
+22000 11098
+23000 11289
+24000 11480
+25000 11931
+26000 12620
+27000 13048
+28000 13284
+29000 13694
+30000 14395
+31000 15082

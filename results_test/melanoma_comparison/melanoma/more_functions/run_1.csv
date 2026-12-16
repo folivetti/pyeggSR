@@ -144,3 +144,15 @@ score: 0.10534703351449276
 70000 42956
 71000 43617
 72000 44093
+73000 44653
+74000 45247
+75000 45665
+76000 45966
+77000 46226
+78000 46472
+79000 46724
+80000 47117
+FINAL_MODEL {"output": 0, "root": 237620, "expr": "ContourArea(BitwiseAndMask(X0, BilateralFilter((Mean(X2, RelativeDifference(X5))) - (X0))))", "params": [135, 224, 91, 132, 130], "function_set": "old_new", "train_scale": 0.25}
+Equality saturation: 47270 roots, 31.706s total (exact)
+Final training score: 0.8703896676770874
+Final test score: 0.8962850569991633 with 47117 evaluations
