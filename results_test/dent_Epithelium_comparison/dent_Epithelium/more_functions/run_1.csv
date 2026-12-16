@@ -27,3 +27,9 @@ score: 0.24430306482344516
 >> 2163 ThresholdOtsu(GaussianBlur(X4))
 700,0.45442750824262645
 >> 2176 Square(ThresholdOtsu(GaussianBlur(X4)))
+961,0.45670101543771363
+>> 3080 ThresholdOtsu(BilateralFilter(X4))
+1082,0.46347680187909157
+>> 3779 exp(ThresholdOtsu(Denoizing((X4) + (X3))))
+2000 1228
+3000 1827
