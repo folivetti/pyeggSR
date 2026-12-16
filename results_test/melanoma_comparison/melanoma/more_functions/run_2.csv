@@ -29,3 +29,15 @@ score: 0.0
 >> 8933 RemoveSmallHoles(BinaryInRange((X5) - (X4)))
 2167,0.7354464317517574
 >> 9668 FillHoles(BinaryInRange((X0) - (X4)))
+2237,0.7354464317517574
+>> 9668 FillHoles(BinaryInRange((X0) - (X4)))
+4000 2515
+2660,0.7592984077882695
+>> 12076 BinaryInRange(BitwiseOr(X0, X3))
+2743,0.7603601047775417
+>> 12907 ThresholdAt1(BinaryInRange(BitwiseOr(X5, X3)))
+2927,0.7603601047775417
+>> 12304 BinaryInRange(BitwiseOr(X5, X3))
+2973,0.7758895860941482
+>> 13876 ContourEnergy(BinaryInRange(BitwiseOr(X5, X3)))
+5000 3171
