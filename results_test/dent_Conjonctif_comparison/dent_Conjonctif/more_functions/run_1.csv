@@ -24,3 +24,5 @@ score: 0.16346600850451293
 >> 359 DistanceTransformAndThresh(MorphBlackHat(Mean(ContourCorrelation(X4), X3)))
 163,0.2290735282361078
 >> 437 MorphBlackHat(Mean(ContourCorrelation(MorphTopHat(X3)), X3))
+231,0.255402030987827
+>> 878 MedianBlur(MorphBlackHat(Mean(ContourCorrelation(MorphTopHat(X3)), X3)))
