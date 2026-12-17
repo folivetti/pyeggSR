@@ -33,3 +33,10 @@ score: 0.24430306482344516
 >> 3779 exp(ThresholdOtsu(Denoizing((X4) + (X3))))
 2000 1228
 3000 1827
+2276,0.5011784060424117
+>> 7310 log(BitwiseAndMask(ThresholdOtsu(X4), Denoizing(Square(Sobel((X5) + (X4))))))
+4000 2336
+2417,0.5179473557407516
+>> 8168 Embossing(log(BitwiseAndMask(ThresholdOtsu(X4), Denoizing(MorphTopHat(FluoTopHat(Canny(Min(X2, X0))))))))
+2453,0.5460369196002903
+>> 8213 BitwiseAndMask(ThresholdOtsu(X4), Denoizing(MorphTopHat(SquareRoot(Canny(Min(X2, X0))))))
