@@ -1,138 +1,62 @@
 Function set: old
 Training image scale: 0.25
-score: 0.0
->> 24 RobertCross(FillHoles(X2))
-6,0.10534703351449276
->> 48 RelativeDifference(Max(X0, X5))
-10,0.10534703351449276
->> 41 Max(X0, X5)
-19,0.10534703351449276
->> 22 log(RemoveSmallHoles(X5))
-23,0.10534703351449276
->> 67 RemoveSmallHoles(Erode(X2))
-32,0.10534703351449276
->> 168 (X5) + (RemoveSmallHoles(X2))
-34,0.10534703351449276
->> 6 RemoveSmallHoles(X5)
-36,0.10534703351449276
->> 181 SquareRoot(RemoveSmallHoles(X1))
-40,0.10534703351449276
->> 9 RemoveSmallHoles(X0)
-42,0.10534703351449276
->> 79 ContourArea(RemoveSmallHoles(X0))
-43,0.10587781824085592
->> 195 AbsoluteDifference(BitwiseXor(X5, RemoveSmallHoles(X0)))
-54,0.41261846032358207
->> 196 log(BitwiseXor(X5, RemoveSmallHoles(X0)))
-98,0.486536847861423
->> 150 RemoveSmallHoles(X4)
-176,0.4870200458128517
->> 763 Min(FluoTopHat(X3), X1)
-271,0.516610320177843
->> 501 ContourArea(X4)
-300,0.5809921795649166
->> 1295 Square(exp(X4))
-430,0.5845163967639898
->> 2154 Open(InRange(X4))
-559,0.6651391974034538
->> 2874 Square(BitwiseOr(InRange(FluoTopHat(X4)), (DistanceTransform(X2)) + (FluoTopHat(X4))))
-626,0.6835377687792336
->> 3178 ThresholdOtsu(Max(DistanceTransform(X0), X4))
-1000 723
-922,0.6863896611614516
->> 4516 ThresholdOtsu(Max(MorphBlackHat(X0), X4))
-1300,0.7864004478140548
->> 5866 exp(Square(InRange(BitwiseOr(X0, X0))))
-2000 1421
-3000 2044
-4000 2420
-5000 2773
-6000 3053
-7000 3364
-8000 3653
-9000 3969
-10000 4261
-11000 4545
-12000 4808
-13000 5084
-14000 5360
-15000 5642
-16000 5946
-17000 6240
-18000 6539
-19000 6837
-20000 7125
-21000 7431
-22000 7791
-23000 8487
-24000 9185
-25000 9718
-26000 9996
-27000 10211
-28000 10359
-29000 11072
-11356,0.7961232216871664
->> 48922 Min(Max(Sobel(BitwiseNot(BitwiseXor(InRange(X0), X5))), X1), BitwiseAndMask(BitwiseAnd(InRange(X0), X2), BitwiseXor(InRange(X0), X5)))
-11361,0.7967012197566499
->> 48640 BitwiseAndMask(BitwiseAnd(InRange(X0), X2), BitwiseXor(InRange(X0), X5))
-30000 11706
-31000 12095
-32000 12795
-33000 13461
-34000 13885
-35000 14542
-36000 15243
-37000 15925
-38000 16596
-39000 17273
-40000 17943
-41000 18620
-42000 19282
-43000 19987
-44000 20710
-45000 21370
-46000 21803
-47000 22374
-48000 22793
-49000 23150
-50000 23433
-51000 23686
-52000 23915
-53000 24175
-54000 24414
-55000 24630
-56000 24837
-57000 25099
-58000 25718
-59000 26324
-60000 27002
-61000 27710
-28324,0.7988029083993505
->> 138529 BitwiseAndMask(Min(X1, X5), InRange(Pyr(BitwiseOr(X3, X5))))
-28331,0.7998973607672282
->> 138531 FillHoles(BitwiseAndMask(Min(X1, X5), InRange(Pyr(BitwiseOr(X3, X5)))))
-62000 28386
-28741,0.8321896315327693
->> 141526 FluoTopHat(FillHoles(BitwiseAndMask(FillHoles(X1), InRange(Pyr(BitwiseOr(X3, X0))))))
-63000 29052
-64000 29578
-65000 30028
-66000 30362
-67000 30647
-68000 31115
-69000 31598
-70000 31974
-71000 32259
-72000 32488
-73000 32721
-74000 32948
-75000 33179
-76000 33407
-77000 33624
-78000 33839
-79000 34074
-80000 34299
-FINAL_MODEL {"output": 0, "root": 150746, "expr": "Max(FillHoles(BitwiseAndMask(FillHoles(X1), InRange(Pyr(BitwiseOr(X3, X0))))), BitwiseAndMask(FillHoles(X1), InRange(Pyr(BitwiseOr(X3, X0)))))", "params": [224, 31, 113, 200, 74, 50], "function_set": "old", "train_scale": 0.25}
-Equality saturation: 34422 roots, 25.381s total (exact)
-Final training score: 0.8321896315327693
-Final test score: 0.8305533614911574 with 34299 evaluations
+score: 0.15014878558319736
+>> 25 Max(DistanceTransformAndThresh(FillHoles(X2)), Canny(X1))
+12,0.3829288505657749
+>> 72 MorphBlackHat(X2)
+19,0.3949567226396669
+>> 109 Pyr(DistanceTransformAndThresh(MorphBlackHat(X2)))
+114,0.45279131819227136
+>> 317 RobertCross(BitwiseOr(X4, GaborFilter(Embossing(X5))))
+135,0.4864606804126164
+>> 308 FluoTopHat(X3)
+142,0.5289646214974629
+>> 389 AbsoluteDifference2((X5) + (ThresholdOtsu(X0)), Laplacian(Close(X5)))
+148,0.5302937965627771
+>> 391 FillHoles(Laplacian(Close(X5)))
+182,0.549413881310962
+>> 469 BinaryInRange(X5)
+284,0.6959522211093429
+>> 966 RemoveSmallObjects(Square(X4))
+298,0.7024880549685624
+>> 983 (X2) - (X1)
+358,0.7314837123198467
+>> 1308 Sharpen(RemoveSmallHoles(Min(X4, (X2) - (X1))))
+385,0.732785537558077
+>> 1458 RelativeDifference(RelativeDifference(RemoveSmallHoles(Min(X2, (X2) - (X1)))))
+410,0.732785537558077
+>> 1449 RelativeDifference(RemoveSmallHoles(Min(X2, (X2) - (X1))))
+414,0.8091719126466064
+>> 1460 RemoveSmallObjects(RemoveSmallHoles(Min(X2, (X2) - (X1))))
+1000 588
+1202,0.819767484463865
+>> 5587 RemoveSmallHoles(ContourArea((X2) - (X1)))
+2000 1250
+3000 1791
+4000 2049
+5000 2647
+2815,0.8199206877332164
+>> 16574 RelativeDifference(BitwiseAndMask(ContourArea((X2) - (X1)), BitwiseOr(Laplacian(X4), X3)))
+6000 3308
+3448,0.8200762583938742
+>> 7487 BitwiseAnd(ContourArea((X2) - (X1)), X0)
+3458,0.8222693765917395
+>> 21049 FillHoles(BitwiseAnd(ContourArea((X2) - (X1)), X0))
+7000 3817
+4081,0.8351450763060021
+>> 26986 Min(X5, FillHoles(ThresholdOtsu(Min(RobertCross((X2) - (X1)), log(X4)))))
+4195,0.8396831101229562
+>> 27612 Sharpen(Min(X5, ContourArea(log(Min(RemoveSmallHoles((X2) - (X1)), log(X4))))))
+4260,0.8439677812108194
+>> 27610 Min(X5, ContourArea(log(Min(RemoveSmallHoles((X2) - (X1)), log(X4)))))
+8000 4505
+4962,0.8523372872590226
+>> 34593 RemoveSmallHoles(log(BitwiseAndMask(X5, ContourArea(log(Min(exp((X2) - (X0)), X4))))))
+9000 5156
+5681,0.868877562053702
+>> 42778 ContourArea(Min(FillHoles(exp(Pyr(exp((X2) - (X0))))), ContourArea(exp(Pyr(exp((X2) - (X0)))))))
+10000 5814
+FINAL_MODEL {"output": 0, "root": 43428, "expr": "ContourArea(Min(X0, ContourArea(exp(Pyr(exp((X2) - (X0)))))))", "params": [230, 251, 190], "function_set": "old", "train_scale": 0.25}
+Equality saturation: 5837 roots, 2.865s total (exact)
+Final training score: 0.868877562053702
+Final test score: 0.853269545151279 with 5814 evaluations

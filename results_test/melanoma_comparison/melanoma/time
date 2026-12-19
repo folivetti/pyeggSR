@@ -2,47 +2,5 @@
   kur = np.mean(kurtosis(img, fisher=True))
 /home/yurilavinas/pyeggSR/evaluate.py:626: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
   skew1 = np.mean(skew(img))
-699.01user 81.41system 10:23.94elapsed 125%CPU (0avgtext+0avgdata 446620maxresident)k
-0inputs+1216outputs (4major+130909minor)pagefaults 0swaps
-/home/yurilavinas/pyeggSR/evaluate.py:625: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
-  kur = np.mean(kurtosis(img, fisher=True))
-/home/yurilavinas/pyeggSR/evaluate.py:626: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
-  skew1 = np.mean(skew(img))
-/home/yurilavinas/pyeggSR/evaluate.py:625: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
-  kur = np.mean(kurtosis(img, fisher=True))
-/home/yurilavinas/pyeggSR/evaluate.py:626: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
-  skew1 = np.mean(skew(img))
-139419.62user 1047.39system 38:33:52elapsed 101%CPU (0avgtext+0avgdata 573704maxresident)k
-93000inputs+1880outputs (464major+156298minor)pagefaults 0swaps
-Traceback (most recent call last):
-  File "/home/yurilavinas/pyeggSR/posttune_de.py", line 47, in <module>
-    import benchmark_optimizers as B
-  File "/home/yurilavinas/pyeggSR/benchmark_optimizers.py", line 40, in <module>
-    import sensitivity as sens
-  File "/home/yurilavinas/pyeggSR/sensitivity.py", line 45, in <module>
-    from SALib.analyze import sobol as sobol_analyze
-ModuleNotFoundError: No module named 'SALib'
-/usr/bin/time: cannot run python: No such file or directory
-Command exited with non-zero status 127
-0.00user 0.00system 0:00.00elapsed 28%CPU (0avgtext+0avgdata 768maxresident)k
-0inputs+8outputs (0major+27minor)pagefaults 0swaps
-/home/yurilavinas/pyeggSR/evaluate.py:625: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
-  kur = np.mean(kurtosis(img, fisher=True))
-/home/yurilavinas/pyeggSR/evaluate.py:626: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
-  skew1 = np.mean(skew(img))
-609.75user 106.51system 8:44.78elapsed 136%CPU (0avgtext+0avgdata 508364maxresident)k
-0inputs+1352outputs (1major+141681minor)pagefaults 0swaps
-/home/yurilavinas/pyeggSR/evaluate.py:625: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
-  kur = np.mean(kurtosis(img, fisher=True))
-/home/yurilavinas/pyeggSR/evaluate.py:626: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
-  skew1 = np.mean(skew(img))
-273442.78user 563.25system 75:55:41elapsed 100%CPU (0avgtext+0avgdata 402212maxresident)k
-0inputs+1832outputs (0major+114712minor)pagefaults 0swaps
-Traceback (most recent call last):
-  File "/home/yurilavinas/pyeggSR/posttune_de.py", line 47, in <module>
-    import benchmark_optimizers as B
-  File "/home/yurilavinas/pyeggSR/benchmark_optimizers.py", line 40, in <module>
-    import sensitivity as sens
-  File "/home/yurilavinas/pyeggSR/sensitivity.py", line 45, in <module>
-    from SALib.analyze import sobol as sobol_analyze
-ModuleNotFoundError: No module named 'SALib'
+115.52user 18.50system 1:33.61elapsed 143%CPU (0avgtext+0avgdata 282888maxresident)k
+0inputs+1128outputs (0major+86001minor)pagefaults 0swaps
