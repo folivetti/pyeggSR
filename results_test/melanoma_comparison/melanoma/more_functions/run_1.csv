@@ -16,3 +16,5 @@ score: 0.10534703351449276
 >> 206 Min(X5, X3)
 75,0.6026185074973155
 >> 186 Mean(AdaptiveThreshold(AbsoluteDifference2(X0, X5)), exp(X4))
+210,0.6239353616698351
+>> 471 log(exp(X4))
