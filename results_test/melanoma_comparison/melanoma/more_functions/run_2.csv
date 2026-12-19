@@ -120,3 +120,9 @@ score: 0.0
 76000 23267
 77000 23747
 78000 24073
+79000 24318
+80000 24535
+FINAL_MODEL {"output": 0, "root": 100191, "expr": "Min(ContourASM(BinaryInRange(BitwiseOr(Max(X5, X2), X3))), BitwiseAndMask(ContourCorrelation(RemoveSmallObjects(BitwiseAndMask(X3, ContourASM(BinaryInRange(BitwiseOr(Max(X5, X2), X3)))))), BitwiseAndMask(X3, ContourASM(BinaryInRange(BitwiseOr(Max(X5, X2), X3))))))", "params": [61, 231, 128, 253, 133, 41, 37, 209, 104, 155, 48, 176, 139, 155, 184], "function_set": "old_new", "train_scale": 0.25}
+Equality saturation: 24677 roots, 20.360s total (exact)
+Final training score: 0.8208478892717412
+Final test score: 0.6957690378593723 with 24535 evaluations

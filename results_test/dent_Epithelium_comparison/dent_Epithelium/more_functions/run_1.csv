@@ -42,3 +42,4 @@ score: 0.24430306482344516
 >> 8213 BitwiseAndMask(ThresholdOtsu(X4), Denoizing(MorphTopHat(SquareRoot(Canny(Min(X2, X0))))))
 5000 3056
 6000 3720
+7000 4226
