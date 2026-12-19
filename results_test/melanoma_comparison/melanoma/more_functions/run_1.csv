@@ -1,0 +1,18 @@
+Function set: old_new
+Training image scale: 0.25
+score: 0.10534703351449276
+>> 21 BilateralFilter(SquareRoot(FillHoles(X0)))
+3,0.10534703351449276
+>> 6 RemoveSmallHoles(X5)
+6,0.10534703351449276
+>> 26 Mean(ContourContrast((X5) + (FillHoles(X0))), DistanceTransform(X1))
+11,0.10534703351449276
+>> 41 MedianBlur(X5)
+20,0.3631633733404526
+>> 52 RobertCross(ThresholdAt1(X1))
+68,0.4870200458128517
+>> 182 BitwiseOr(Min(X0, X3), X3)
+72,0.4870200458128517
+>> 206 Min(X5, X3)
+75,0.6026185074973155
+>> 186 Mean(AdaptiveThreshold(AbsoluteDifference2(X0, X5)), exp(X4))

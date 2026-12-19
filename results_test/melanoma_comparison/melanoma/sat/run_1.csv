@@ -29,3 +29,34 @@ score: 0.15014878558319736
 414,0.8091719126466064
 >> 1460 RemoveSmallObjects(RemoveSmallHoles(Min(X2, (X2) - (X1))))
 1000 588
+1202,0.819767484463865
+>> 5587 RemoveSmallHoles(ContourArea((X2) - (X1)))
+2000 1250
+3000 1791
+4000 2049
+5000 2647
+2815,0.8199206877332164
+>> 16574 RelativeDifference(BitwiseAndMask(ContourArea((X2) - (X1)), BitwiseOr(Laplacian(X4), X3)))
+6000 3308
+3448,0.8200762583938742
+>> 7487 BitwiseAnd(ContourArea((X2) - (X1)), X0)
+3458,0.8222693765917395
+>> 21049 FillHoles(BitwiseAnd(ContourArea((X2) - (X1)), X0))
+7000 3817
+4081,0.8351450763060021
+>> 26986 Min(X5, FillHoles(ThresholdOtsu(Min(RobertCross((X2) - (X1)), log(X4)))))
+4195,0.8396831101229562
+>> 27612 Sharpen(Min(X5, ContourArea(log(Min(RemoveSmallHoles((X2) - (X1)), log(X4))))))
+4260,0.8439677812108194
+>> 27610 Min(X5, ContourArea(log(Min(RemoveSmallHoles((X2) - (X1)), log(X4)))))
+8000 4505
+4962,0.8523372872590226
+>> 34593 RemoveSmallHoles(log(BitwiseAndMask(X5, ContourArea(log(Min(exp((X2) - (X0)), X4))))))
+9000 5156
+5681,0.868877562053702
+>> 42778 ContourArea(Min(FillHoles(exp(Pyr(exp((X2) - (X0))))), ContourArea(exp(Pyr(exp((X2) - (X0)))))))
+10000 5814
+FINAL_MODEL {"output": 0, "root": 43428, "expr": "ContourArea(Min(X0, ContourArea(exp(Pyr(exp((X2) - (X0)))))))", "params": [230, 251, 190], "function_set": "old", "train_scale": 0.25}
+Equality saturation: 5837 roots, 2.871s total (exact)
+Final training score: 0.868877562053702
+Final test score: 0.853269545151279 with 5814 evaluations
