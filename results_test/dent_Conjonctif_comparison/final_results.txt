@@ -1,0 +1,5 @@
+Final results
+==============
+
+task=default | dataset=dent_Conjonctif | method=more_functions | run=1 | train_fitness=0.255402030987827 | test_fitness=n/a | best_evolution_score=n/a | source=/Users/yurilavinas/Documents/coding/pyeggSR/results_test/dent_Conjonctif_comparison/dent_Conjonctif/more_functions/run_1.csv
+task=default | dataset=dent_Conjonctif | method=sat | run=1 | train_fitness=0.6015197650969608 | test_fitness=0.031129449625668368 | best_evolution_score=n/a | source=/Users/yurilavinas/Documents/coding/pyeggSR/results_test/dent_Conjonctif_comparison/dent_Conjonctif/sat/run_1.csv

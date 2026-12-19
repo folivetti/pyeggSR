@@ -1,0 +1,1 @@
+Min(ContourASM(BinaryInRange(BitwiseOr(Max(X5, X2), X3))), BitwiseAndMask(ContourCorrelation(RemoveSmallObjects(BitwiseAndMask(X3, ContourASM(BinaryInRange(BitwiseOr(Max(X5, X2), X3)))))), BitwiseAndMask(X3, ContourASM(BinaryInRange(BitwiseOr(Max(X5, X2), X3))))))

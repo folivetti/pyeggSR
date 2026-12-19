@@ -1,0 +1,2 @@
+dataset,source_run,output,expression,constants_before,constants_after,train_loss_before,train_loss_after,test_loss_before,test_loss_after,seed,budget,evals,note
+melanoma,run_1.csv,0,"Max(FillHoles(BitwiseAndMask(FillHoles(X1), InRange(Pyr(BitwiseOr(X3, X0))))), BitwiseAndMask(FillHoles(X1), InRange(Pyr(BitwiseOr(X3, X0)))))","[224, 31, 113, 200, 74, 50]","[224, 31, 113, 200, 74, 50]",0.1677489712298389,0.1677489712298389,0.16944663850884256,0.16944663850884256,1,150,150,"unknown expression: tuning all 6 constants in [0, 255]"

@@ -1,0 +1,7 @@
+Final results
+==============
+
+task=default | dataset=melanoma | method=more_functions | run=1 | train_fitness=0.8703896676770874 | test_fitness=0.8962850569991633 | best_evolution_score=n/a | source=/Users/yurilavinas/Documents/coding/pyeggSR/results_test/melanoma_comparison/melanoma/more_functions/run_1.csv
+task=default | dataset=melanoma | method=more_functions | run=2 | train_fitness=0.8208478892717412 | test_fitness=0.6957690378593723 | best_evolution_score=n/a | source=/Users/yurilavinas/Documents/coding/pyeggSR/results_test/melanoma_comparison/melanoma/more_functions/run_2.csv
+task=default | dataset=melanoma | method=sat | run=1 | train_fitness=0.8321896315327693 | test_fitness=0.8305533614911574 | best_evolution_score=n/a | source=/Users/yurilavinas/Documents/coding/pyeggSR/results_test/melanoma_comparison/melanoma/sat/run_1.csv
+task=default | dataset=melanoma | method=sat | run=2 | train_fitness=0.8852268701749245 | test_fitness=0.8559139135265855 | best_evolution_score=n/a | source=/Users/yurilavinas/Documents/coding/pyeggSR/results_test/melanoma_comparison/melanoma/sat/run_2.csv

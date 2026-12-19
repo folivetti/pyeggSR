@@ -568,11 +568,11 @@ if __name__ == "__main__":
         ),
     )
     parser.add_argument("--seed", type=int, default=None)
-    parser.add_argument("--nodes", type=int, default=20)
+    parser.add_argument("--nodes", type=int, default=30)
     parser.add_argument("--p-node", type=float, default=0.5)
-    parser.add_argument("--p-edge", type=float, default=0.3)
+    parser.add_argument("--p-edge", type=float, default=0.2)
     parser.add_argument("--evals", type=int, default=50000)
-    parser.add_argument("--max-iter", type=int, default=80000)
+    parser.add_argument("--max-iter", type=int, default=10000)
     parser.add_argument(
         "--train-scale", type=float,
         help="override training resize scale (defaults: melanoma 0.25, dent* 0.20)",

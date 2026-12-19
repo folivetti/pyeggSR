@@ -1,0 +1,1 @@
+MorphBlackHat(Mean(ContourCorrelation(MorphTopHat(X3)), X3))

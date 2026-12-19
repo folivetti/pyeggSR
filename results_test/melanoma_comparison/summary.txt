@@ -1,0 +1,4 @@
+Dataset/method summary (sample standard deviation; n=1 uses 0)
+dataset	method	runs	train_n	train_mean	train_std	test_n	test_mean	test_std
+melanoma	more_functions	2	2	0.84561878	0.035031327	2	0.79602705	0.14178624
+melanoma	sat	2	2	0.85870825	0.037502991	2	0.84323364	0.017932618
