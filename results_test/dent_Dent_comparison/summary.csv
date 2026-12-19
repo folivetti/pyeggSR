@@ -1,3 +1,0 @@
-dataset,method,runs,train_n,train_mean,train_std,test_n,test_mean,test_std
-dent_Dent,more_functions,1,1,0.4423909798436774,0.0,0,,
-dent_Dent,sat,1,1,0.6165258641404529,0.0,1,0.6713834038553833,0.0

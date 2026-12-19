@@ -1,2 +1,0 @@
-dataset,source_run,output,expression,constants_before,constants_after,train_loss_before,train_loss_after,test_loss_before,test_loss_after,seed,budget,evals,note
-melanoma,run_2.csv,0,"BitwiseAnd(X3, FillHoles((Close(Kirsch(ThresholdOtsu(ThresholdOtsu((X4) - (X3)))))) - (ThresholdOtsu(X0))))","[244, 21]","[244, 21]",0.11398408383447756,0.11398408383447756,0.14408608647341448,0.14408608647341448,2,150,150,"unknown expression: tuning all 2 constants in [0, 255]"

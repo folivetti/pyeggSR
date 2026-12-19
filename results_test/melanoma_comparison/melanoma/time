@@ -1,6 +1,8 @@
+/usr/bin/time: cannot run python: No such file or directory
+Command exited with non-zero status 127
+0.00user 0.00system 0:00.00elapsed 68%CPU (0avgtext+0avgdata 768maxresident)k
+0inputs+8outputs (0major+27minor)pagefaults 0swaps
 /home/yurilavinas/pyeggSR/evaluate.py:625: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
   kur = np.mean(kurtosis(img, fisher=True))
 /home/yurilavinas/pyeggSR/evaluate.py:626: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
   skew1 = np.mean(skew(img))
-115.52user 18.50system 1:33.61elapsed 143%CPU (0avgtext+0avgdata 282888maxresident)k
-0inputs+1128outputs (0major+86001minor)pagefaults 0swaps

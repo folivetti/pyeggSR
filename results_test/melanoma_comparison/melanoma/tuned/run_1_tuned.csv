@@ -1,2 +1,0 @@
-dataset,source_run,output,expression,constants_before,constants_after,train_loss_before,train_loss_after,test_loss_before,test_loss_after,seed,budget,evals,note
-melanoma,run_1.csv,0,"ContourArea(BitwiseAndMask(X0, BilateralFilter((Mean(X2, RelativeDifference(X5))) - (X0))))","[135, 224, 91, 132, 130]","[155, 210, 86, 71, 232]",0.13461812436982434,0.13050502127179098,0.09832662283643334,0.09682369915066202,1,150,150,"unknown expression: tuning all 5 constants in [0, 255]"

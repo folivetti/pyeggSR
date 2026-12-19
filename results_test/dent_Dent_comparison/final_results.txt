@@ -1,5 +1,0 @@
-Final results
-==============
-
-task=default | dataset=dent_Dent | method=more_functions | run=1 | train_fitness=0.4423909798436774 | test_fitness=n/a | best_evolution_score=n/a | source=/Users/yurilavinas/Documents/coding/pyeggSR/results_test/dent_Dent_comparison/dent_Dent/more_functions/run_1.csv
-task=default | dataset=dent_Dent | method=sat | run=1 | train_fitness=0.6165258641404529 | test_fitness=0.6713834038553833 | best_evolution_score=n/a | source=/Users/yurilavinas/Documents/coding/pyeggSR/results_test/dent_Dent_comparison/dent_Dent/sat/run_1.csv

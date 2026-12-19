@@ -1,1 +1,0 @@
-BitwiseAnd(X3, FillHoles((Close(Kirsch(ThresholdOtsu(ThresholdOtsu((X4) - (X3)))))) - (ThresholdOtsu(X0))))

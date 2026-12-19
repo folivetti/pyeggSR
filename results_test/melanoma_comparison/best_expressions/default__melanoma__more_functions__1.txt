@@ -1,1 +1,0 @@
-ContourArea(BitwiseAndMask(X0, BilateralFilter((Mean(X2, RelativeDifference(X5))) - (X0))))
