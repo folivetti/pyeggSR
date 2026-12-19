@@ -107,3 +107,16 @@ score: 0.0
 67000 20763
 68000 20881
 69000 21020
+70000 21143
+71000 21267
+72000 21811
+73000 22333
+22505,0.8180709962784026
+>> 95487 SquareRoot(RemoveSmallObjects(BitwiseAndMask(X3, ContourASM(BinaryInRange(BitwiseOr(Max(X5, X2), X3))))))
+22510,0.8208478892717412
+>> 91291 Min(ContourASM(BinaryInRange(BitwiseOr(Max(X5, X2), X3))), GaussianBlur(ContourCorrelation(RemoveSmallObjects(BitwiseAndMask(X3, ContourASM(BinaryInRange(BitwiseOr(Max(X5, X2), X3))))))))
+74000 22694
+75000 22985
+76000 23267
+77000 23747
+78000 24073
