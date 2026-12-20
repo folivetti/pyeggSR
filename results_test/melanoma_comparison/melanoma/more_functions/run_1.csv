@@ -16,3 +16,43 @@ score: 0.10534703351449276
 >> 206 Min(X5, X3)
 75,0.6026185074973155
 >> 186 Mean(AdaptiveThreshold(AbsoluteDifference2(X0, X5)), exp(X4))
+210,0.6239353616698351
+>> 471 log(exp(X4))
+485,0.6835377687792336
+>> 1360 ThresholdOtsu(X4)
+523,0.6835377687792336
+>> 1456 ThresholdOtsu(BitwiseAnd(X4, X4))
+529,0.6835377687792336
+>> 1601 Mean(DistanceTransformAndThresh(X0), ThresholdOtsu(BitwiseOr(X4, X4)))
+634,0.7170270086611733
+>> 2072 RobertCross((ThresholdOtsu(X4)) + (DistanceTransformAndThresh(X2)))
+1000 711
+821,0.7430465594183805
+>> 2916 ContourHomogeneity(RemoveSmallObjects(Min(X4, ThresholdOtsu(X4))))
+984,0.754939247070912
+>> 3939 ThresholdOtsu(BitwiseAndMask(ContourContrast(Min(X4, ThresholdOtsu(X4))), X4))
+984,0.7578609481331807
+>> 3990 ContourDissimilarity(BitwiseAndMask(ContourContrast(Min(X4, ThresholdOtsu(X4))), X4))
+2000 1366
+3000 2037
+4000 2732
+2897,0.7580082346043188
+>> 14976 Dilate(DistanceTransformAndThresh(MedianBlur(ThresholdOtsu(X4))))
+2940,0.7621861970062144
+>> 14834 RobertCross(DistanceTransform(MedianBlur(ThresholdOtsu(X4))))
+5000 3390
+6000 3966
+4395,0.7894316409958885
+>> 21115 MedianBlur(BitwiseXor(X1, Max(X2, X1)))
+7000 4416
+4936,0.8141964731880006
+>> 22254 ContourArea(BitwiseXor(X1, Max(X2, X1)))
+4979,0.8220452015996632
+>> 23274 ContourCorrelation(ContourArea(BitwiseXor(X1, Max(X2, X1))))
+8000 5080
+9000 5644
+10000 6118
+FINAL_MODEL {"output": 0, "root": 23274, "expr": "ContourCorrelation(ContourArea(BitwiseXor(X1, Max(X2, X1))))", "params": [232, 106, 171], "function_set": "old_new", "train_scale": 0.25}
+Equality saturation: 6137 roots, 2.996s total (exact)
+Final training score: 0.8220452015996632
+Final test score: 0.8330688367089047 with 6118 evaluations
